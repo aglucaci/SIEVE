@@ -1338,12 +1338,26 @@ candidates:
     # not public yet, so no `assessment:` field can honestly place it. This
     # declares why, with a date, so that "undetermined" is a recorded state
     # rather than a gap in the registry. Screen it once the date passes.
-    undetermined_until: 2026-12-31
+    #
+    # The date is the screening deadline, not the embargo date. Those were
+    # the same day until 2026-12-27, which left no room: the embargo lifts
+    # on 2026-12-31 and the entry would have gone stale on 2027-01-01,
+    # before anyone could download a file. Zenodo 19476382 was confirmed
+    # still embargoed on 2026-12-27 (embargo_date 2026-12-31, no files
+    # listed), so the original reason has not expired -- only the deadline
+    # moved, and it moved to leave two weeks for the screening itself.
+    undetermined_until: 2027-01-16
     undetermined_reason: >-
       Host overlap across arms cannot be counted until the consortium's site
       table publishes the interface label; the two mirrored tables carry
       coordinates rounded to 1-2 decimal places (1-11 km), which is too
-      coarse to assign the arm locally.
+      coarse to assign the arm locally. The deciding deposit (Zenodo
+      19476382) is embargoed until 2026-12-31; this date allows two weeks
+      after that to retrieve it, confirm the site table really does carry
+      the interface column -- which so far is only what the deposit
+      description claims -- and count the species present in both arms.
+      Moved from 2026-12-31 on 2026-12-27, because that date was the
+      embargo's and left no time to screen anything.
     urban_arm: true
     wild_arm: true
     note: >-
