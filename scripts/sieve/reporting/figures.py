@@ -247,6 +247,65 @@ def _dataset_label(store: ArtifactStore) -> str:
 
 
 
+def gate_stop_note(n_blocked: int, n_warned: int) -> str:
+    """The last sentence of Figure 1b's caption, from the gate verdicts.
+
+    This sentence used to be hard-coded to the stopped case. When
+    recalibration turned G4 and G5 from critical gates into warnings, the
+    figure went on asserting a stop that ``qc_gates.json`` no longer
+    recorded -- the caption contradicted the panel's own title. What the
+    gates did is a property of the artifacts, so read it from them.
+    """
+    # Two lines, whichever branch runs: a third pushes the caption into
+    # panel d's title. The footer carries the released-estimates wording.
+    if n_blocked:
+        return ("A red cell stops the primary\n"
+                f"model: {n_blocked} deposit{'' if n_blocked == 1 else 's'} "
+                f"{'was' if n_blocked == 1 else 'were'} fitted only by overriding "
+                "that stop.")
+    if n_warned:
+        return ("No cell is red: a warning\n"
+                "records a concern but does not withhold the fit.")
+    return ("Every cell passed, so nothing\n"
+            "here was produced by overriding a gate.")
+
+
+def gate_footer_note(n: int, n_gated: int, n_blocked: int, n_warned: int) -> str:
+    """Figure 1's footer, from the gate verdicts.
+
+    Same drift as :func:`gate_stop_note`, same fix. ``analyze.py`` already
+    reports this conditionally on ``primary_model_allowed``; this footer did
+    not, and so contradicted both the artifacts and panel b.
+    """
+    if not n_gated:
+        note = ""
+    elif n_blocked == n_gated:
+        note = ("Every gated deposit is stopped by a critical quality gate; "
+                "the posteriors shown were fitted under \u2010\u2010despite-gates "
+                "and are not released estimates.")
+    elif n_blocked:
+        note = (f"{n_blocked} of {n_gated} gated deposits "
+                f"{'is' if n_blocked == 1 else 'are'} stopped by a critical "
+                "quality gate; the posteriors shown for "
+                f"{'it' if n_blocked == 1 else 'them'} were fitted under "
+                "\u2010\u2010despite-gates and are not released estimates.")
+    else:
+        warned = (f" {n_warned} carr{'ies' if n_warned == 1 else 'y'} a warning, "
+                  "which is recorded but does not withhold the fit."
+                  if n_warned else "")
+        note = ("No gated deposit is stopped by a critical quality gate, so the "
+                "posteriors shown were fitted with the gates satisfied." + warned)
+    if n_gated < n:
+        ungated = n - n_gated
+        note += ((" " if note else "")
+                 + f"{ungated} deposit"
+                 + ("" if ungated == 1 else "s")
+                 + " published as strata "
+                 + ("does" if ungated == 1 else "do")
+                 + " not go through the quality gates.")
+    return note
+
+
 def _ink_on(fill: str) -> str:
     """Readable text colour for a filled cell.
 
@@ -455,11 +514,13 @@ def figure1(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
         title = (f"Quality gates: {n_admissible} of {n_gated} "
                  f"deposit{'s' if n_gated != 1 else ''} admissible")
     ax.set_title(title, fontsize=7)
+    n_blocked = n_gated - n_admissible
+    n_warned = sum(1 for r in rows if "warn" in r.values())
+    stop_note = gate_stop_note(n_blocked, n_warned)
     _caption(ax, "Seven checks run before any model is fitted. A failing cell carries\n"
                  "the value it reached and the bound it had to clear \u2014 where a gate\n"
                  "fails on several counts, the one it misses by most. A near miss can\n"
-                 "then be told from a structural gap. One red cell stops the primary\n"
-                 "model: panel a was produced only by overriding that stop.")
+                 "then be told from a structural gap. " + stop_note)
 
     # (c) which arms each deposit actually holds, against the target estimand
     ax = fig.add_subplot(gs[1, 0])
@@ -601,16 +662,7 @@ def figure1(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
 
     fig.suptitle("Figure 1 \u00b7 The result", fontsize=9, y=0.975)
     _takeaway(fig, f"{first}. {second} {third}")
-    gated_note = ("Every gated deposit is stopped by a critical quality gate; "
-                  "the posteriors shown were fitted under \u2010\u2010despite-gates "
-                  "and are not released estimates.")
-    if n_gated < n:
-        ungated = n - n_gated
-        gated_note += (f" {ungated} deposit"
-                       + ("" if ungated == 1 else "s")
-                       + " published as strata "
-                       + ("does" if ungated == 1 else "do")
-                       + " not go through those gates.")
+    gated_note = gate_footer_note(n, n_gated, n_blocked, n_warned)
     fig.text(0.5, 0.012, gated_note, ha="center", fontsize=5.5,
              style="italic", color="#555555")
     if store.is_synthetic():

@@ -521,3 +521,92 @@ def test_panel_d_draws_the_grid_whenever_any_deposit_has_one():
     failed = int((~grid["converged"]).sum())
     assert str(failed) in doc, (
         f"{failed} non-converged fits not stated in the legend")
+
+
+# ---------------------------------------------------------------------------
+# Figure 1's gate sentences must follow the gate verdicts.
+#
+# They were once hard-coded to the stopped case. When recalibration turned G4
+# and G5 from critical gates into warnings, the figure went on telling readers
+# that every deposit was stopped and that the posteriors were "not released
+# estimates" -- while the same panel's title said "2 of 2 deposits admissible"
+# and qc_gates.json recorded no critical failure at all.
+
+@pytest.mark.parametrize("n_blocked,n_warned,forbidden,required", [
+    (0, 0, "stops the primary", "Every cell passed"),
+    (0, 2, "stops the primary", "No cell is red"),
+    (1, 0, None, "1 deposit was fitted only by overriding"),
+    (2, 1, None, "2 deposits were fitted only by overriding"),
+])
+def test_the_panel_caption_follows_the_gate_verdicts(
+        n_blocked, n_warned, forbidden, required):
+    note = figures.gate_stop_note(n_blocked, n_warned)
+    assert required in note
+    if forbidden is not None:
+        assert forbidden not in note
+        assert "not released estimates" not in note
+
+
+def test_a_clean_run_never_claims_a_stop_in_the_footer():
+    """The defect, replayed: two gated deposits, no critical failure."""
+    note = figures.gate_footer_note(n=3, n_gated=2, n_blocked=0, n_warned=2)
+    assert "stopped by a critical quality gate" in note
+    assert note.startswith("No gated deposit is stopped")
+    assert "despite-gates" not in note
+    assert "not released estimates" not in note
+    assert "2 carry a warning" in note
+    # The ungated deposit is still accounted for.
+    assert "1 deposit published as strata does not go through" in note
+
+
+def test_a_stopped_run_still_says_so():
+    note = figures.gate_footer_note(n=2, n_gated=2, n_blocked=2, n_warned=0)
+    assert "Every gated deposit is stopped" in note
+    assert "are not released estimates" in note
+
+
+def test_a_partial_stop_names_how_many():
+    note = figures.gate_footer_note(n=2, n_gated=2, n_blocked=1, n_warned=1)
+    assert "1 of 2 gated deposits is stopped" in note
+    assert "the posteriors shown for it" in note
+
+
+def test_the_footer_reads_whole_when_no_deposit_is_gated():
+    note = figures.gate_footer_note(n=2, n_gated=0, n_blocked=0, n_warned=0)
+    # No dangling "those gates" with nothing to refer back to, and no
+    # leading space from an empty first clause.
+    assert note == ("2 deposits published as strata do not go through "
+                    "the quality gates.")
+
+
+def test_the_figure_module_holds_no_unconditional_stop_claim():
+    """Outside the helpers, no caption may assert a stop in plain text."""
+    src = Path(figures.__file__).read_text(encoding="utf-8")
+    body = src.split("def gate_stop_note", 1)[0] + \
+        src.split("def _ink_on", 1)[1]
+    assert "despite-gates" not in body
+    assert "not released estimates" not in body
+    assert "overriding that stop" not in body
+
+
+def test_the_gate_sentences_match_the_recorded_artifacts():
+    """If the run artifacts are present, the notes must agree with them."""
+    root = Path(__file__).resolve().parents[1] / "results"
+    deposits = sorted(p for p in root.glob("*/qc/qc_gates.json")) if root.exists() else []
+    if not deposits:
+        pytest.skip("no run artifacts in this checkout")
+    blocked = 0
+    warned = 0
+    for path in deposits:
+        qc = json.loads(path.read_text(encoding="utf-8"))
+        statuses = [g["status"] for g in (qc.get("gates") or [])]
+        if "fail" in statuses:
+            blocked += 1
+        elif "warn" in statuses:
+            warned += 1
+    note = figures.gate_footer_note(
+        n=len(deposits), n_gated=len(deposits), n_blocked=blocked, n_warned=warned)
+    claims_stop = "were fitted under" in note
+    assert claims_stop == (blocked > 0), (
+        f"footer claims a stop={claims_stop} but {blocked} of "
+        f"{len(deposits)} deposits have a failing gate")
