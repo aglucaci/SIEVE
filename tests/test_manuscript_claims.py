@@ -238,22 +238,32 @@ def test_the_words_the_check_emits_can_be_read_back(word):
     assert vm._in_words(vm._as_int(word)) == word
 
 
+def _reword_commit_count(text: str, replacement: str) -> str:
+    """Swap whatever floor the statement currently gives for `replacement`.
+
+    These two tests used to hardcode the floor, so every time the repository
+    crossed one they failed for a reason that had nothing to do with what
+    they check. The phrase is found rather than assumed; a statement that has
+    genuinely moved still fails loudly, because the pattern then matches
+    nothing.
+    """
+    reworded, n = re.subn(
+        r"more than [a-z ]+ commits", f"more than {replacement} commits", text
+    )
+    assert n == 1, "the AI statement's wording has moved"
+    return reworded
+
+
 def test_an_inflated_count_is_caught(manuscript_text, swapped_manuscript):
     """A claim above the true count is false, not merely stale."""
-    inflated = manuscript_text.replace(
-        "more than ninety commits", "more than two hundred commits"
-    )
-    assert inflated != manuscript_text, "the AI statement's wording has moved"
-    swapped_manuscript(inflated)
+    swapped_manuscript(_reword_commit_count(manuscript_text, "nine hundred"))
     failures = vm.check_ai_commit_count()
     assert any("false" in f for f in failures), failures
 
 
 def test_a_stale_count_is_caught(manuscript_text, swapped_manuscript):
     """A floor left behind by a decade of new commits is reported as stale."""
-    stale = manuscript_text.replace("more than ninety commits", "more than ten commits")
-    assert stale != manuscript_text, "the AI statement's wording has moved"
-    swapped_manuscript(stale)
+    swapped_manuscript(_reword_commit_count(manuscript_text, "ten"))
     failures = vm.check_ai_commit_count()
     assert any("stale" in f for f in failures), failures
 
