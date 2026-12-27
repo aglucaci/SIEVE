@@ -38,6 +38,7 @@ import yaml
 
 from sieve.bayesian.design import build_design
 from sieve.bayesian.fallback import sample
+from sieve.core.run_record import record_environment
 from sieve.simulation.generate import SimulationParameters, generate_deposit
 
 STUDIES = ("recover", "design")
@@ -213,9 +214,18 @@ def run_study(
     table = runner(cfg, priors, settings, progress)
 
     table.to_parquet(table_path, index=False)
+    # The simulation studies build their record by hand rather than through
+    # RunRecord, and for a long time that meant they recorded no provenance at
+    # all: no commit, no package versions, nothing to say which code produced
+    # the table. That is the wrong artifact to leave unattested, because
+    # design.parquet is the one every power claim in the manuscript rests on,
+    # and it is the most expensive one to reproduce. Record it the same way
+    # every other step does.
     record = {
         "synthetic": True,
         "study": study,
+        "sieve_version": __import__("sieve").__version__,
+        "environment": record_environment(),
         "replicates": settings.replicates,
         "sampler": {"engine": "polya_gamma_gibbs", "draws": settings.draws,
                     "tune": settings.tune, "chains": settings.chains},

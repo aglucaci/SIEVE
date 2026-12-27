@@ -130,6 +130,15 @@ sieve report --results-dir "$HE" \
   --compare "../$RESULTS/madagascar_marojejy_landuse" \
   --out-dir "../$RESULTS/report"
 
+# The per-deposit reports are a real product of the tool -- the strata deposits'
+# figures are read straight out of theirs -- but the pass only ever rebuilt the
+# combined one, so he2022's and Xiang's sat at whatever commit last touched them
+# and showed up as stale in the provenance table below. Rebuild them too; it
+# costs seconds.
+step "per-deposit reports"
+sieve report --results-dir "$HE" --out-dir "$HE/report"
+sieve report --results-dir "$XI" --out-dir "$XI/report"
+
 step "standalone figures, manuscript sync, calculator"
 "$PY" scripts/figure_shandong.py        >/dev/null
 "$PY" scripts/figure_simulation.py      >/dev/null
@@ -143,14 +152,25 @@ echo
 echo "done. every run record below should carry $COMMIT with git_dirty false:"
 "$PY" - <<PYEOF
 import json, pathlib
+# A record with no environment block used to print as "older format", which
+# reads like a harmless leftover. It is not: it means that step recorded no
+# provenance at all, so the artifact beside it cannot say which code produced
+# it. That is a defect in the step, and it is flagged as one.
+ok = diff = none = 0
 for f in sorted(pathlib.Path("$RESULTS").rglob("run_record*.json")):
     if "/test/" in str(f):
         continue
     try:
         e = json.load(open(f))["environment"]
     except (KeyError, ValueError):
-        print(f"  {f}: no environment block (older format)")
+        none += 1
+        print(f"  NO-PROV  {f}  <- step records no provenance")
         continue
-    flag = "ok " if (e["git_commit"] == "$COMMIT" and not e["git_dirty"]) else "DIFF"
+    good = e["git_commit"] == "$COMMIT" and not e["git_dirty"]
+    ok, diff = (ok + 1, diff) if good else (ok, diff + 1)
+    flag = "ok " if good else "DIFF"
     print(f"  {flag} {e['git_commit'][:8]} dirty={e['git_dirty']!s:5s} {f}")
+print(f"\n  {ok} from this commit and clean, {diff} from elsewhere, {none} unattested")
+if diff or none:
+    print("  NOT a clean regeneration: see the flagged records above")
 PYEOF
