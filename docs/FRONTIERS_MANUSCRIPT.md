@@ -758,7 +758,7 @@ M3's advantage arriving with the interaction.
 
 Every restriction that could be fitted leaves both estimates crossing zero
 (Figure 4). Restricting to host species present at both poles — the
-restriction answering He's G5 failure directly — moves neither estimate
+restriction answering He's G5 warning directly — moves neither estimate
 materially (He 0.0065, Xiang 0.0583). Depth-matching does not change the
 picture, which matters for Xiang in a specific way: its higher-detection arm
 is the shallower one, so the depth confound runs against the observed
