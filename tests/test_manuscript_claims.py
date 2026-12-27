@@ -271,3 +271,121 @@ def test_a_shallow_clone_skips_rather_than_lies(monkeypatch):
     """In a shallow clone the count is a fiction, so the check must not run."""
     monkeypatch.setattr(vm, "_git", lambda *a: "true\n" if a[:2] == ("rev-parse", "--is-shallow-repository") else "")
     assert vm.history_available() is False
+
+
+# ---------------------------------------------------------------------------
+# No results document may claim its posteriors were overridden past a gate
+# unless the gate artifacts record a stop.
+#
+# This drifted twice. Recalibration turned G4 and G5 from critical gates into
+# warnings; Figure 1's captions kept asserting a stop (fixed in figures.py,
+# guarded in test_figures.py) and RESULTS_DRAFT.md kept asserting one for
+# longer still, because nothing in this suite read that file. MANUSCRIPT.md is
+# exempt: it is banner-marked SUPERSEDED and deliberately preserves the old
+# wording as the record of what changed.
+
+_RESULT_DOCS = ("docs/RESULTS_DRAFT.md", "docs/FRONTIERS_MANUSCRIPT.md")
+
+# Phrases that assert an override happened. A document may mention the flag --
+# naming it, or denying it was used -- without claiming to have used it, so
+# match the claim rather than the flag.
+_OVERRIDE_CLAIMS = (
+    re.compile(r"stopped by a critical (?:quality |QC )?gate", re.I),
+    re.compile(r"(?:was|were|produced) .{0,40}under --despite-gates", re.I),
+    re.compile(r"fitted under --despite-gates", re.I),
+    re.compile(r"\bSTOP\b \((?:G\d)\)"),
+)
+
+# A claim can straddle a line break, and markdown emphasis can sit inside it:
+# the first version of this guard scanned line by line against the raw text
+# and so missed both "stopped by\na critical QC gate" and "**STOP** (G5)".
+# Normalize first, keeping an offset -> line map so failures still cite a line.
+_MARKUP = re.compile(r"[*`_]+")
+
+
+def _normalized(text: str) -> tuple[str, list[int]]:
+    """The document as one whitespace-collapsed line, plus a line number per
+    character, so a match can be reported where the author will find it."""
+    out: list[str] = []
+    lines: list[int] = []
+    pending_space = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        for ch in _MARKUP.sub("", line):
+            if ch.isspace():
+                pending_space = True
+                continue
+            if pending_space and out:
+                out.append(" ")
+                lines.append(line_no)
+            pending_space = False
+            out.append(ch)
+            lines.append(line_no)
+        pending_space = True
+    return "".join(out), lines
+
+
+def _deposits_with_a_failing_gate() -> list[str]:
+    import json
+    root = Path(__file__).resolve().parents[1] / "results"
+    blocked = []
+    for path in sorted(root.glob("*/qc/qc_gates.json")) if root.exists() else []:
+        qc = json.loads(path.read_text(encoding="utf-8"))
+        if any(g["status"] == "fail" for g in (qc.get("gates") or [])):
+            blocked.append(path.parts[-3])
+    return blocked
+
+
+def _override_claims_in(text: str) -> list[str]:
+    flat, lines = _normalized(text)
+    found = []
+    for pattern in _OVERRIDE_CLAIMS:
+        for m in pattern.finditer(flat):
+            # A denial is not a claim: "No fit reported here was produced
+            # with --despite-gates" must not trip the guard.
+            window = flat[max(0, m.start() - 60):m.start()]
+            if re.search(r"\b(no|neither|never|not)\b[^.]*$", window, re.I):
+                continue
+            found.append(f"line {lines[m.start()]}: {m.group(0)!r}")
+    return sorted(set(found))
+
+
+@pytest.mark.parametrize("doc", _RESULT_DOCS)
+def test_no_results_document_claims_an_override_that_did_not_happen(doc):
+    root = Path(__file__).resolve().parents[1]
+    path = root / doc
+    if not path.exists():
+        pytest.skip(f"{doc} is not in this checkout")
+    if not (root / "results").exists():
+        pytest.skip("no run artifacts in this checkout")
+    if _deposits_with_a_failing_gate():
+        return  # A stop really happened; the documents may say so.
+    offenders = _override_claims_in(path.read_text(encoding="utf-8"))
+    assert not offenders, (
+        f"no deposit has a failing gate, but {doc} still claims the analysis "
+        f"was overridden past one: {offenders}")
+
+
+def test_the_override_guard_catches_the_defect_it_was_written_for():
+    """Every stale assertion RESULTS_DRAFT.md carried until 2026-12-27."""
+    stale = (
+        "**Status: not a releasable result set.** Both analysed deposits "
+        "are stopped by\na critical QC gate, and every fit reported here was "
+        "produced with\n`--despite-gates`.\n\n"
+        "| QC verdict | **STOP** (G5) | **STOP** (G4) |\n\n"
+        "Every posterior in this document was therefore fitted under "
+        "`--despite-gates`.\n"
+    )
+    found = _override_claims_in(stale)
+    # The line-spanning phrase, the emphasised table verdict, and the flag.
+    assert any("stopped by a critical QC gate" in f for f in found), found
+    assert any("STOP (G5)" in f for f in found), found
+    assert any("despite-gates" in f for f in found), found
+
+
+def test_the_override_guard_allows_a_denial():
+    """Saying the override did NOT happen must not trip the guard."""
+    fixed = ("No fit reported here was produced with `--despite-gates`; each "
+             "was fitted with its warnings recorded. On each deposit's "
+             "declared contrast every shortfall is informational, so none "
+             "stops the primary model.")
+    assert _override_claims_in(fixed) == []

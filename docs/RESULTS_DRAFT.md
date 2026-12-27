@@ -1,13 +1,19 @@
 # Results — working draft
 
-**Status: not a releasable result set.** Both analysed deposits are stopped by
-a critical QC gate, and every fit reported here was produced with
-`--despite-gates`. The samplers now converge at the configured settings, so
-the numbers are no longer unreliable for *that* reason — but the deposits
-still fail the gates that decide whether the comparison is admissible at all,
-and that is not something more draws can fix. Every number below is a
-description of the data in hand. None of it is an estimate this project would
-publish.
+**Status: not a releasable result set.** Not, however, for the reason this
+draft first gave. Recalibrating the gate floors against the design sweep
+showed host overlap predicts bias and power smoothly, with no threshold
+effect, so G4 and G5 now report informational warnings rather than stop the
+analysis (see `FRONTIERS_MANUSCRIPT.md` section 2.7). No fit reported here
+was produced with `--despite-gates`; each was fitted with its warnings
+recorded. The samplers also converge at the configured settings, so the
+numbers are not unreliable for that reason either.
+
+What makes the set unreleasable is the estimand, not the gates. Neither
+deposit holds both arms of settlement versus wild, so every posterior below
+is a declared **fallback** contrast carrying at least one informational gate
+warning. Every number below is a description of the data in hand. None of it
+should be cited as an estimate of a settlement-versus-wild habitat effect.
 
 **Headline: neither contrast is distinguishable from zero.** He 0.0045
 [−0.0082, 0.0157]; Xiang 0.0590 [−0.0120, 0.1268]. Xiang's interval excluded
@@ -23,7 +29,8 @@ Two deposits were built and run:
 | cells | 10,094 | 703 |
 | lineage units | 49 | 19 |
 | host species | 18 | 3 |
-| QC verdict | **STOP** (G5) | **STOP** (G4) |
+| On the target estimand | **structural fail** (no settlement arm) | **structural fail** (no wild arm) |
+| On the declared contrast | **warn** (G5, G6) | **warn** (G4) |
 
 Neither reaches the project's shipped estimand, settlement versus wild: He has
 no settlement arm, Xiang no wild arm. The contrasts above are the nearest
@@ -49,15 +56,18 @@ and neither contrast is distinguishable from zero.
 p_direction 0.782. Xiang 2026, settlement minus greenspace: **0.0590
 [-0.0120, 0.1268]**, p_direction 0.954. Both 95% HDIs cross zero.
 
-**(b)** Seven gates against each deposit. He fails G5 (overlap), with 29.1%
-of libraries in host species present at both poles against a floor of 30%,
-and warns on G6 for having no batch variable. Xiang fails G4 (exposure) on
+**(b)** Seven gates against each deposit. He warns on G5 (overlap), with
+29.1% of libraries in host species present at both poles against a floor of
+30%, and on G6 for having no batch variable. Xiang warns on G4 (exposure) on
 two counts: 7 greenspace libraries against a floor of 15, and 66.2% of
-libraries carrying a classified habitat against a floor of 70%. Each
-failing cell prints the value it reached and the bound it had to clear, so
-He's one-point miss on G5 is distinguishable from Xiang's halved G4. Every
-posterior in this document was therefore fitted under `--despite-gates`.
-These are not released estimates.
+libraries carrying a classified habitat against a floor of 70%. Each cell
+short of its bound prints the value it reached and the bound it had to clear,
+so He's one-point miss on G5 is distinguishable from Xiang's halved G4. On
+each deposit's declared contrast every shortfall is informational, so none
+stops the primary model and no posterior here was fitted under
+`--despite-gates`. On the *target* contrast both deposits fail structurally
+instead, each missing one arm entirely, which is why none of these is a
+released estimate of the settlement-versus-wild effect.
 
 **(c)** The shipped estimand is settlement versus wild. He holds agricultural
 (175) and wild (31); Xiang holds settlement (30) and greenspace (7). **No
@@ -71,7 +81,7 @@ labelling is the lossy step in both.
 ## Figure 2 — Is the comparison admissible?
 
 **(a)** Libraries per habitat, with the unclassified fraction kept visible —
-the quantity behind Xiang's G4 failure.
+the quantity behind Xiang's G4 warning.
 
 **(b)** The decisive panel. He: only *Erinaceus amurensis* and *Hystrix
 brachyura* appear at both poles, 29.1% of libraries. Xiang: *Rattus
@@ -164,9 +174,10 @@ through the current acquisition path.
 
 ## What can be said
 
-Neither deposit supports a released estimate. He fails on host overlap,
-Xiang on exposure, and the target settlement-versus-wild contrast exists in
-neither. Where estimates were produced under `--despite-gates`, both cross
-zero and stay crossing zero under every restriction that could be fitted.
-The one result that appeared to exclude zero did so because the sampler had
-not converged.
+Neither deposit supports a released estimate of the target effect. He warns
+on host overlap, Xiang on exposure — informational in both cases, so neither
+stopped its fit — but the target settlement-versus-wild contrast exists in
+neither deposit, and that is structural. On the fallback contrasts actually
+fitted, both estimates cross zero and stay crossing zero under every
+restriction that could be fitted. The one result that appeared to exclude
+zero did so because the sampler had not converged.
