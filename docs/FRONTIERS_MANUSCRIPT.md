@@ -45,8 +45,9 @@ either contributing genus but averaging over genera whose effects span an
 order of magnitude; one shows lower detection in settlement on the strength
 of a single reservoir; the third holds both poles within one host species and
 returns a null. Calibrating the gates against 864 simulated
-designs shows host overlap predicts bias and power strongly but smoothly,
-with no defensible cliff: such floors are margins to report, not stops. The binding constraint is deposit design: habitat
+designs shows host overlap predicts bias clearly and power weakly, and in
+both cases smoothly, with no defensible cliff: such floors are margins to
+report, not stops. The binding constraint is deposit design: habitat
 labels at the sequencing unit, and explicit negatives.
 
 ---
@@ -385,14 +386,19 @@ because the imprecision they describe is already expressed in the posterior.
 The numeric floors are informational, and we tested whether they earn their
 place rather than asserting it. Using the 864-fit design sweep, which records
 each synthetic deposit's realized host overlap beside the estimate the model
-returned, overlap predicts estimator behaviour strongly: at a true effect of
-0.35 on the logit, designs above the 0.30 floor recover it in 26% of
-replicates against 8% below, and mean bias is −0.043 above against −0.116
-below. The gate is measuring something real. But sweeping the floor from 0.10
-to 0.80 shows the separation to be **smooth and without a knee** — the gap in
-power between the two sides is 0.21 at a floor of 0.10, 0.18 at 0.30 and 0.19
-at 0.45 — so no threshold in that range separates designs better than its
-neighbours. Host overlap is a continuous quantity and behaves like one.
+returned, overlap predicts estimator behaviour — but it predicts bias far
+more clearly than power. Mean bias is consistently smaller above the 0.30
+floor than below it: −0.144 against −0.259 at a true effect of 0.35 on the
+logit, −0.158 against −0.297 at 0.70. Power separates at the larger effect,
+where designs above the floor exclude zero in 44% of replicates against 21%
+below, but at 0.35 the two sides are 12% and 10% — a gap of two points, which
+24 replicates per cell cannot resolve. The gate is measuring something real
+in the bias, and little that we can demonstrate in the power at the smaller
+effect. Sweeping the floor from 0.10 to 0.80 shows what separation there is
+to be **smooth and without a knee** — at an effect of 0.70 the power gap runs
+0.33 at a floor of 0.10, 0.23 at 0.30 and 0.30 at 0.45 — so no threshold in
+that range separates designs better than its neighbours. Host overlap is a
+continuous quantity and behaves like one.
 
 We draw the conclusion this implies rather than the one that flatters the
 framework: a floor is a useful reported margin and a poor cliff. An earlier
@@ -682,30 +688,34 @@ Overlap is targeted rather than set, and the realized means are 20%, 41% and
 three bands.
 
 Three things follow. The false-positive rate is controlled across the grid:
-at a true effect of zero no cell exceeds 12.5%, which at 24 replicates is
-three deposits and a Wilson interval covering 5%. An earlier sweep at 8
+at a true effect of zero no cell exceeds 8.3%, which at 24 replicates is
+two deposits and a Wilson interval covering 5%. An earlier sweep at 8
 replicates appeared to show inflation at low overlap; it did not survive
 replication, and we record that because it is the kind of pattern a small
 simulation invents — a caution that applies to the cell-level rates here
 too, since 24 replicates resolve a proportion only coarsely.
 
-Second, library count dominates and host overlap modifies it. At an effect of
-0.70, moving from 60 to 120 libraries per arm is worth more than any move in
-overlap, but overlap is not free: at 60 libraries per arm the three bands run
-58%, 71% and 92%, so the top band reaches adequacy where the bottom does not.
-This is the design meaning of gate G5, and it is the reason the gate reports
-overlap even though it no longer stops on it.
+Second, library count and host overlap both matter, and neither substitutes
+for the other. At an effect of 0.70 the three overlap bands run 25%, 42% and
+75% at 60 libraries per arm, and 50%, 71% and 92% at 120. Moving up one
+overlap band buys about as much as doubling the libraries, and at 60 per arm
+no band reaches adequacy however good the overlap. This is the design meaning
+of gate G5, and it is the reason the gate reports overlap even though it no
+longer stops on it.
 
-Third, **no cell in this grid reaches 80% power at an effect the size of He's
-own.** The best, 120 libraries per arm at 80% overlap — 240 libraries, more
-than He deposited — excludes zero in 62.5% of replicates (42.7–78.8%), and
-the next best is 37.5%. Adequate power at that effect needs a deposit larger
-than anything in this grid, more lineages screened per library, or both.
+Third, **no cell in this grid comes close to 80% power at an effect the size
+of He's own.** The best two cells — 120 libraries per arm at 29% and at 80%
+overlap — exclude zero in 25.0% of replicates (12.0–44.9%), and the next is
+20.8%. Even 240 libraries, more than He deposited, leaves three quarters of
+such studies reporting a null when the effect is real. Adequate power at that
+effect needs a deposit larger than anything in this grid, more lineages
+screened per library, or both.
 
-At twice the effect the requirement is concrete and reachable: 80% power
-arrives at 60 libraries per arm with high overlap (91.7%, 74.2–97.7%) or at
-120 per arm in any overlap band (95.8–100%). We state it plainly because it
-is the most useful number here for anyone designing the next deposit, and
+At twice the effect the requirement becomes concrete, though not modest: 80%
+power arrives at one cell only, 120 libraries per arm at 80% overlap (91.7%,
+74.2–97.7%). Neither 240 libraries at lower overlap nor high overlap at 120
+libraries in total is enough on its own. We state it plainly because it is
+the most useful number here for anyone designing the next deposit, and
 because no reanalysis of existing deposits could have produced it.
 Supplementary Figure S3 plots the grid.
 
@@ -1331,7 +1341,7 @@ different grain from the two library deposits, and the two groups are never
 pooled; any comparison between them is a comparison of separate analyses, not
 of a common estimate.
 
-Two defects in our own pipeline were found while checking the above, and we
+Three defects in our own pipeline were found while checking the above, and we
 record them because they bear on what the reproducibility claim is worth. The
 design-sweep figures in an earlier draft of section 3.5 described 32
 replicates and 1,152 fits; the artifact holds 24 and 864, and the derived
@@ -1343,11 +1353,31 @@ reporting that it could not be evaluated, whenever the host table was
 unavailable; a pooled-library fit would then have been published under a
 label saying pools were excluded. Both deposits are 100% pooled, so the
 correct answer is the one the manuscript reports, but the failure was silent
-and is now an exception with a regression test. Neither defect was visible to
-the reviewer, and neither would have been caught by re-running the pipeline;
-both were caught by recomputing a published number from the stored artifact,
-which is the check we would now recommend to anyone making a claim of this
-kind.
+and is now an exception with a regression test.
+
+The third was found by regenerating every artifact in this paper from a
+single tagged commit, which we had not previously done. The design sweep on
+disk had been produced with 49 viral lineages per synthetic library; the
+configuration it was supposed to read declares 25, trimmed deliberately
+because the design question is about libraries and overlap rather than
+lineage breadth. The published sweep therefore described a richer deposit
+than the one specified, and every power figure derived from it was
+optimistic by 8 to 29 percentage points. Section 3.5 and the gate
+calibration of section 2.7 are now computed from a sweep that matches the
+declared configuration. One conclusion strengthens — no cell reaches 80%
+power at He's own estimated effect, and the best is now 25% rather than
+62.5% — and one weakens: at that smaller effect, host overlap no longer
+separates powered designs from unpowered ones by a margin this simulation
+can resolve, though it continues to separate them on bias. The simulation
+studies also recorded no provenance at all, so nothing in the artifact
+itself would have revealed the mismatch; they now record it.
+
+None of the three defects was visible to the reviewer, and none would have
+been caught by re-running the pipeline. The first two were caught by
+recomputing a published number from the stored artifact; the third only by
+rebuilding every artifact from one commit and comparing. Both are checks we
+would recommend to anyone making a claim of this kind, and the second is the
+more searching of them.
 
 ### 4.5 Conclusion
 

@@ -66,21 +66,36 @@ cannot silently change engines.
 The run records are honest about their own provenance, and it is worth stating
 plainly rather than leaving to be discovered:
 
-- All fifteen published analysis artifacts came from **one environment**:
-  Python 3.11.18, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, PyMC 5.28.5,
-  PyTensor 2.38.3, ArviZ 0.23.4 — the pins in `requirements-lock.txt`.
-- **Thirteen of the fifteen were written from a working tree holding
-  uncommitted changes** (`git_dirty: true` in the run record), at six commits
-  between 18 and 24 December 2026. The remaining two were written from a clean
-  tree.
+- All published analysis artifacts came from **one environment**: Python
+  3.11.18, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, PyMC 5.28.5, PyTensor
+  2.38.3, ArviZ 0.23.4 — the pins in `requirements-lock.txt`.
+- **Every analysis artifact was written from a clean tree at the tagged
+  commit.** `scripts/regenerate_all.sh` rebuilds the set in one pass and
+  prints each run record's commit and dirty flag at the end; the pass refuses
+  to start from a dirty tree unless `FORCE_DIRTY=1` is set. Before this,
+  thirteen of fifteen had been written from working trees holding uncommitted
+  changes, at six commits between 18 and 24 December 2026.
+- **The two simulation tables are the exception, and it is a real one.** The
+  simulation studies built their run record by hand and recorded no
+  provenance until December 2026, so `results/simulation/design.parquet` and
+  `recover.parquet` hold numbers produced by the tagged commit — the pass log
+  says so, and the sweep is deterministic — but the artifacts cannot attest
+  to it themselves. The code now records provenance; the tables will carry it
+  when they are next rebuilt, which costs about eight hours of sampling.
+  `verify_manuscript.py` reports the gap as a failure rather than letting it
+  pass quietly.
 - The nine artifacts under `results/test/` are synthetic smoke-test output from
   a different environment (Python 3.13.5, no PyMC). They are not science and
   nothing in the manuscript draws on them.
 
-So each artifact is traceable to a recorded environment and a named commit,
-but the set as a whole does not correspond to a single clean commit. The
-remedy is a one-pass regeneration from a tagged release; it is tracked as an
-open item in `REVIEW_RESPONSE.md` and has not been done.
+The regeneration was worth more than the tidiness it bought. It found that
+the pass was skipping the transcription steps the stratum analyses depend on,
+and that the published design sweep had been run under a configuration this
+repository does not declare — which moved every power figure in section 3.5.
+Neither was visible from the artifacts, and neither would have been caught by
+recomputing a published number, because the prose and the artifact agreed
+with each other. Rebuilding everything from one commit and comparing is the
+only check that reaches this class of error.
 
 ## Reproducing a release
 

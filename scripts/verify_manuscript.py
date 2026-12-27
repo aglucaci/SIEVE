@@ -508,6 +508,164 @@ def _in_words(value: int) -> str:
     return f"{head} {_in_words(rest)}" if rest else head
 
 
+# --------------------------------------------------------------------------
+# Check 7: the design sweep was run under the configuration the repo declares.
+# --------------------------------------------------------------------------
+
+DESIGN_SWEEP = ROOT / "results" / "simulation" / "design.parquet"
+DESIGN_RECORD = ROOT / "results" / "simulation" / "run_record_design.json"
+GATE_CALIBRATION = ROOT / "results" / "simulation" / "gate_calibration.json"
+
+
+def design_sweep_available() -> bool:
+    return DESIGN_SWEEP.exists() and DESIGN_RECORD.exists()
+
+
+def check_sweep_matches_declared_config() -> list[str]:
+    """The sweep on disk must have been run under config/simulation.yaml.
+
+    This is the general form of a defect that reached the manuscript: the
+    published sweep had been generated with 49 lineages per library while the
+    config declared 25, so every power figure derived from it was optimistic,
+    and nothing in the artifact said so. Recomputing a quoted number from the
+    artifact could not catch it, because the artifact and the prose agreed
+    with each other and both were wrong. Only comparing the artifact against
+    the configuration it claims to implement catches that class, so it is
+    checked here rather than left to the eye.
+    """
+    import json
+
+    failures: list[str] = []
+    record = json.loads(DESIGN_RECORD.read_text(encoding="utf-8"))
+    declared = yaml.safe_load((ROOT / "config" / "simulation.yaml").read_text())
+
+    recorded = (record.get("config") or {}).get("design")
+    if recorded is None:
+        return ["the design sweep's run record carries no config block; "
+                "it cannot say which configuration produced it"]
+
+    for key, want in (declared.get("design") or {}).items():
+        got = recorded.get(key)
+        if got != want:
+            failures.append(
+                f"the design sweep was run with design.{key}={got!r}; "
+                f"config/simulation.yaml declares {want!r}. The artifact does "
+                "not implement the configuration it claims to."
+            )
+
+    environment = record.get("environment")
+    if not environment or not environment.get("git_commit"):
+        failures.append(
+            "the design sweep's run record carries no provenance, so the "
+            "artifact cannot say which code produced it"
+        )
+    return failures
+
+
+# --------------------------------------------------------------------------
+# Check 8: the power figures in the prose are the ones in the sweep.
+# --------------------------------------------------------------------------
+
+def _excludes_zero(frame: pd.DataFrame) -> float:
+    hit = (frame["beta_lo"] > 0) | (frame["beta_hi"] < 0)
+    return float(hit.mean())
+
+
+def _cell_rate(sweep: pd.DataFrame, n_arm: int, overlap: float, effect: float) -> float:
+    cell = sweep[
+        (sweep["libraries_per_arm"] == n_arm)
+        & (sweep["host_overlap_target"] == overlap)
+        & (sweep["beta_U_true"] == effect)
+    ]
+    return _excludes_zero(cell) * 100.0
+
+
+def check_power_figures_trace_to_the_sweep() -> list[str]:
+    """Every percentage section 3.5 quotes must be recomputable from the sweep.
+
+    The manuscript has twice carried power figures across a re-run of the
+    sweep, which is the specific way this project has got a number wrong more
+    than once. The sentences are anchored on their surrounding words so that
+    rewording the prose fails loudly here rather than silently skipping the
+    check.
+    """
+    failures: list[str] = []
+    # The prose is hard-wrapped, so every quoted figure may straddle a line
+    # break. Match against a whitespace-normalised copy rather than teaching
+    # each pattern to expect newlines in arbitrary places.
+    text = " ".join(MANUSCRIPT.read_text(encoding="utf-8").split())
+    sweep = pd.read_parquet(DESIGN_SWEEP)
+
+    bands = re.search(
+        r"the three overlap bands run (\d+)%, (\d+)% and (\d+)% at 60 "
+        r"libraries per arm, and (\d+)%, (\d+)% and (\d+)% at 120",
+        text,
+    )
+    if bands is None:
+        failures.append(
+            "section 3.5's overlap-band sentence no longer matches the pattern "
+            "this check reads; update the check with the prose"
+        )
+    else:
+        quoted = [int(g) for g in bands.groups()]
+        for value, (n_arm, overlap) in zip(
+            quoted,
+            [(60, 0.29), (60, 0.50), (60, 0.80), (120, 0.29), (120, 0.50), (120, 0.80)],
+        ):
+            actual = _cell_rate(sweep, n_arm, overlap, 0.70)
+            if abs(actual - value) > 0.5:
+                failures.append(
+                    f"prose says {value}% at {n_arm} libraries per arm and "
+                    f"{overlap:.0%} overlap (effect 0.70); the sweep holds "
+                    f"{actual:.1f}%"
+                )
+
+    best = re.search(
+        r"exclude zero in ([\d.]+)% of replicates \([\d.]+–[\d.]+%\), and the "
+        r"next is ([\d.]+)%",
+        text,
+    )
+    if best is None:
+        failures.append(
+            "section 3.5's best-cell sentence no longer matches the pattern "
+            "this check reads; update the check with the prose"
+        )
+    else:
+        rates = sorted(
+            (
+                _cell_rate(sweep, n, ov, 0.35)
+                for n in sweep["libraries_per_arm"].unique()
+                for ov in sweep["host_overlap_target"].unique()
+            ),
+            reverse=True,
+        )
+        for label, value, actual in (
+            ("best cell", float(best.group(1)), rates[0]),
+            ("next cell", float(best.group(2)), next(r for r in rates if r < rates[0])),
+        ):
+            if abs(actual - value) > 0.5:
+                failures.append(
+                    f"prose says the {label} at He's own effect is {value}%; "
+                    f"the sweep holds {actual:.1f}%"
+                )
+
+    ceiling = re.search(r"no cell exceeds ([\d.]+)%", text)
+    if ceiling is not None:
+        null = sweep[sweep["beta_U_true"] == 0.0]
+        worst = max(
+            _cell_rate(sweep, n, ov, 0.0)
+            for n in null["libraries_per_arm"].unique()
+            for ov in null["host_overlap_target"].unique()
+        )
+        if abs(worst - float(ceiling.group(1))) > 0.5:
+            failures.append(
+                f"prose says no cell exceeds {ceiling.group(1)}% at a true "
+                f"effect of zero; the worst cell in the sweep is {worst:.1f}%"
+            )
+    return failures
+
+
+
 STATIC_CHECKS = (
     ("declared dimensions are delivered", check_declared_dimensions_are_delivered),
     ("unimplemented dimensions are disclosed", check_unimplemented_dimensions_are_disclosed),
@@ -521,6 +679,13 @@ HISTORY_CHECKS = (
 ARTIFACT_CHECKS = (
     ("prose counts trace to artifacts", check_prose_counts_trace_to_artifacts),
     ("registry counts match the manuscript", check_registry_counts),
+)
+
+# These need the simulation study, which a tree built only to the reporting
+# stage will not have, so they are gated separately from the rest.
+SWEEP_CHECKS = (
+    ("the sweep implements the declared config", check_sweep_matches_declared_config),
+    ("power figures trace to the sweep", check_power_figures_trace_to_the_sweep),
 )
 
 
@@ -547,6 +712,14 @@ def main() -> int:
             failures += found
     else:
         print("SKIP  artifact checks (results/ not built in this checkout)")
+
+    if design_sweep_available():
+        for label, check in SWEEP_CHECKS:
+            found = check()
+            print(f"{'FAIL' if found else 'PASS'}  {label}")
+            failures += found
+    else:
+        print("SKIP  sweep checks (results/simulation not built in this checkout)")
 
     if failures:
         print(f"\n{len(failures)} failure(s):")

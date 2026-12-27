@@ -447,3 +447,64 @@ def test_a_real_failing_deposit_still_permits_the_claim(tmp_path):
 def test_only_synthetic_deposits_means_nothing_is_known(tmp_path):
     _write_deposit(tmp_path, "fixture", status="fail", synthetic=True)
     assert _gated_deposits(tmp_path) == ([], [])
+
+
+# --------------------------------------------------------------------------
+# The design sweep: the artifact must implement the config it claims to, and
+# the prose must quote the artifact. This project has twice published power
+# figures that had drifted from the sweep behind them, once by re-running the
+# sweep without re-deriving the prose and once by running it under a
+# configuration the repository did not declare, so both directions are held.
+# --------------------------------------------------------------------------
+
+def _needs_sweep():
+    if not vm.design_sweep_available():  # pragma: no cover - results/ untracked
+        pytest.skip("results/simulation not built in this checkout")
+
+
+def test_the_sweep_on_disk_implements_the_declared_config():
+    _needs_sweep()
+    failures = [f for f in vm.check_sweep_matches_declared_config()
+                if "provenance" not in f]
+    assert failures == [], failures
+
+
+def test_the_power_figures_in_the_prose_are_the_ones_in_the_sweep():
+    _needs_sweep()
+    assert vm.check_power_figures_trace_to_the_sweep() == []
+
+
+def test_a_sweep_run_under_the_wrong_config_is_caught(monkeypatch):
+    """The defect: the sweep held 49 lineages; the config declared 25."""
+    _needs_sweep()
+    import json
+
+    record = json.loads(vm.DESIGN_RECORD.read_text(encoding="utf-8"))
+    record["config"]["design"]["base"]["n_lineages"] = 49
+    tmp = Path(tempfile.mkstemp(suffix=".json")[1])
+    tmp.write_text(json.dumps(record), encoding="utf-8")
+    monkeypatch.setattr(vm, "DESIGN_RECORD", tmp)
+
+    failures = vm.check_sweep_matches_declared_config()
+    assert any("n_lineages" in f or "base" in f for f in failures), failures
+
+
+def test_a_stale_power_figure_is_caught(manuscript_text, swapped_manuscript):
+    """The defect: section 3.5 quoted the previous sweep's percentages."""
+    _needs_sweep()
+    stale = manuscript_text.replace(
+        "exclude zero in 25.0% of replicates", "exclude zero in 62.5% of replicates")
+    assert stale != manuscript_text, "the sentence this test injects into has moved"
+    swapped_manuscript(stale)
+    failures = vm.check_power_figures_trace_to_the_sweep()
+    assert any("62.5" in f for f in failures), failures
+
+
+def test_rewording_the_power_sentence_fails_loudly(manuscript_text, swapped_manuscript):
+    """A silent skip would be worse than a failure: the check must say so."""
+    _needs_sweep()
+    reworded = manuscript_text.replace("the three overlap bands run", "the bands are")
+    assert reworded != manuscript_text, "the sentence this test injects into has moved"
+    swapped_manuscript(reworded)
+    failures = vm.check_power_figures_trace_to_the_sweep()
+    assert any("no longer matches the pattern" in f for f in failures), failures

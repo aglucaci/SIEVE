@@ -58,6 +58,21 @@ from the artifact. The substantive conclusion is unchanged — **no cell in the
 grid reaches 80% power at that effect** — and the recovery analysis behind
 Table 4 was checked the same way and matches its artifact exactly.
 
+**A later regeneration changed these numbers again, and the reason matters.**
+Rebuilding every artifact from one tagged commit showed the sweep on disk had
+been produced with 49 viral lineages per synthetic library, where the
+configuration it reads declares 25. The figures quoted in this section were
+therefore correct against the artifact of the day and still described a
+deposit richer than the one specified. Recomputed under the declared
+configuration, the best cell at He's own effect is 25.0% (12.0–44.9%), not
+62.5%, and the three overlap bands at 0.70 and 120 libraries per arm are
+50.0%, 70.8% and 91.7%, not 95.8%, 95.8% and 100%. The conclusion this
+section reports is unchanged and stronger. `verify_manuscript.py` now
+compares the sweep's recorded configuration against `config/simulation.yaml`,
+because recomputing a quoted number from the artifact — the check this
+section recommends — could not have caught it: the prose and the artifact
+agreed with each other, and both were wrong.
+
 We report this because the manuscript's claim to reproducibility is only
 worth the checking actually done, and this figure had evidently been carried
 across a re-run of the sweep.
@@ -525,15 +540,30 @@ We would rather name these than imply the revision is complete.
    travels without its legend. The grid had to follow, since it had reserved
    the space those boxes occupied and every figure would otherwise carry a band
    of dead paper across its middle.
-9. **One-pass regeneration of the artifacts from a tagged release.** Not
-   done, and not raised by the review — found while auditing the repository
-   against the PLOS Computational Biology guidance on trustworthy
-   AI-assisted tools (Avila et al. 2026, doi:10.1371/journal.pcbi.1015015).
-   The run records show that thirteen of the fifteen published analysis
-   artifacts were written from a working tree holding uncommitted changes,
-   at six commits between 18 and 24 December 2026. All fifteen came from one
-   environment, now pinned in `requirements-lock.txt`, so the numbers are
-   reproducible; what is missing is that no single clean commit produces the
-   whole set. Tagging a release and regenerating in one pass would close it.
-   See `docs/REPRODUCIBILITY.md`, "Provenance of the artifacts in this
-   repository".
+9. ~~**One-pass regeneration of the artifacts from a tagged release.**~~
+   **Done**, and it earned its cost twice over. Raised not by the review but
+   while auditing the repository against the PLOS Computational Biology
+   guidance on trustworthy AI-assisted tools (Avila et al. 2026,
+   doi:10.1371/journal.pcbi.1015015). Thirteen of the fifteen published
+   analysis artifacts had been written from a working tree holding
+   uncommitted changes, at six commits between 18 and 24 December 2026.
+   `scripts/regenerate_all.sh` now rebuilds the whole set in one pass, and
+   every analysis artifact carries the tagged commit with `git_dirty: false`.
+
+   Writing it exposed three defects that were invisible from outside. The
+   pass was silently skipping the transcription steps, so the stratum
+   analyses only succeeded because their inputs were already on disk — on a
+   fresh clone it would have failed. The recovery study defaulted to 30
+   replicates where the published artifact used 40, so an unguarded re-run
+   would have replaced it. And the design sweep had been produced under a
+   configuration the repository does not declare, which moved every power
+   figure in section 3.5; that is recorded above, under "An error the review
+   did not catch".
+
+   One gap remains and is stated rather than papered over: the simulation
+   studies recorded no provenance at all until this work, so the sweep and
+   recovery tables on disk carry correct numbers from a known commit but
+   cannot themselves attest to it. `verify_manuscript.py` reports this as a
+   failure. Closing it means re-running about eight hours of sampling for
+   metadata alone, and we have not spent it. See `docs/REPRODUCIBILITY.md`,
+   "Provenance of the artifacts in this repository".
