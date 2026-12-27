@@ -324,15 +324,31 @@ def _normalized(text: str) -> tuple[str, list[int]]:
     return "".join(out), lines
 
 
-def _deposits_with_a_failing_gate() -> list[str]:
+def _gated_deposits(root: Path | None = None) -> tuple[list[str], list[str]]:
+    """The real deposits that faced the gates, and those among them that failed.
+
+    Synthetic runs are excluded. The fixture under ``results/test`` passes all
+    seven gates today, so scanning it changed nothing -- but a fixture written
+    later to exercise a FAILING gate would have been read as evidence that a
+    real stop occurred, and would have switched this guard off for the real
+    documents without anyone noticing. A synthetic deposit is evidence about
+    the pipeline, never about the analysis the documents describe.
+    """
     import json
-    root = Path(__file__).resolve().parents[1] / "results"
-    blocked = []
+
+    from sieve.reporting.artifacts import ArtifactStore
+
+    root = root or Path(__file__).resolve().parents[1] / "results"
+    real, blocked = [], []
     for path in sorted(root.glob("*/qc/qc_gates.json")) if root.exists() else []:
+        deposit = path.parts[-3]
+        if ArtifactStore(str(path.parents[1])).is_synthetic():
+            continue
+        real.append(deposit)
         qc = json.loads(path.read_text(encoding="utf-8"))
         if any(g["status"] == "fail" for g in (qc.get("gates") or [])):
-            blocked.append(path.parts[-3])
-    return blocked
+            blocked.append(deposit)
+    return real, blocked
 
 
 def _override_claims_in(text: str) -> list[str]:
@@ -355,9 +371,12 @@ def test_no_results_document_claims_an_override_that_did_not_happen(doc):
     path = root / doc
     if not path.exists():
         pytest.skip(f"{doc} is not in this checkout")
-    if not (root / "results").exists():
-        pytest.skip("no run artifacts in this checkout")
-    if _deposits_with_a_failing_gate():
+    real, blocked = _gated_deposits()
+    if not real:
+        # Either no artifacts, or only synthetic ones. Nothing is known about
+        # what the real gates did, so there is nothing to hold the prose to.
+        pytest.skip("no real gated deposit in this checkout")
+    if blocked:
         return  # A stop really happened; the documents may say so.
     offenders = _override_claims_in(path.read_text(encoding="utf-8"))
     assert not offenders, (
@@ -389,3 +408,42 @@ def test_the_override_guard_allows_a_denial():
              "declared contrast every shortfall is informational, so none "
              "stops the primary model.")
     assert _override_claims_in(fixed) == []
+
+
+def _write_deposit(root: Path, name: str, *, status: str, synthetic: bool) -> None:
+    import json
+    qc = root / name / "qc"
+    qc.mkdir(parents=True, exist_ok=True)
+    doc = {"primary_model_allowed": status != "fail",
+           "gates": [{"gate_id": "G5", "status": status, "critical": True,
+                      "margins": []}]}
+    if synthetic:
+        doc["synthetic"] = True
+    (qc / "qc_gates.json").write_text(json.dumps(doc), encoding="utf-8")
+
+
+def test_a_synthetic_fixture_cannot_switch_the_override_guard_off(tmp_path):
+    """The hardening this function exists for.
+
+    A synthetic deposit whose gate FAILS used to count as evidence that a
+    real stop happened, which would have let every override claim through
+    unchecked. It must be ignored instead.
+    """
+    _write_deposit(tmp_path, "real_one", status="warn", synthetic=False)
+    _write_deposit(tmp_path, "fixture", status="fail", synthetic=True)
+    real, blocked = _gated_deposits(tmp_path)
+    assert real == ["real_one"]
+    assert blocked == []
+
+
+def test_a_real_failing_deposit_still_permits_the_claim(tmp_path):
+    """The other direction: a genuine stop must not be suppressed."""
+    _write_deposit(tmp_path, "real_one", status="fail", synthetic=False)
+    real, blocked = _gated_deposits(tmp_path)
+    assert real == ["real_one"]
+    assert blocked == ["real_one"]
+
+
+def test_only_synthetic_deposits_means_nothing_is_known(tmp_path):
+    _write_deposit(tmp_path, "fixture", status="fail", synthetic=True)
+    assert _gated_deposits(tmp_path) == ([], [])
