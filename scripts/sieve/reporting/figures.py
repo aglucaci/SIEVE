@@ -8,6 +8,7 @@ watermarked across every panel.
 
 from __future__ import annotations
 
+import json
 import textwrap
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -52,6 +53,39 @@ def _new_figure(style: dict[str, Any]) -> plt.Figure:
     )
 
 
+# ---------------------------------------------------------------------------
+# Panel prose: collected always, drawn only on request.
+#
+# The review asked for figures that read as publication figures rather than
+# slides, which means the explanatory callouts come off the canvas. They must
+# not simply vanish: a journal prints that text in the legend, so it is
+# collected here and written beside each figure as <Name>_notes.json, which
+# the legend builder reads. "publication" (the default) collects without
+# drawing; "explanatory" draws as before, for slides and for review copies.
+_ANNOTATION_MODE = "publication"
+_PENDING: list[dict[str, Any]] = []
+_PANEL_OF: dict[int, str] = {}
+
+
+def _set_annotation_mode(style: dict[str, Any]) -> None:
+    global _ANNOTATION_MODE
+    mode = str(style.get("annotations", "publication")).lower()
+    if mode not in ("publication", "explanatory"):
+        raise ValueError(
+            f"style.annotations must be 'publication' or 'explanatory', got {mode!r}")
+    _ANNOTATION_MODE = mode
+
+
+def _drawing_annotations() -> bool:
+    return _ANNOTATION_MODE == "explanatory"
+
+
+def _record(kind: str, text: str, ax: plt.Axes | None = None,
+            lead: str | None = None) -> None:
+    _PENDING.append({"kind": kind, "panel": _PANEL_OF.get(id(ax)) if ax is not None
+                     else None, "lead": lead, "text": text})
+
+
 def _grid(fig: plt.Figure, hspace: float = 0.55, wspace: float = 0.40) -> GridSpec:
     """A 2x2 grid that leaves room for the takeaway band and panel captions.
 
@@ -60,8 +94,14 @@ def _grid(fig: plt.Figure, hspace: float = 0.55, wspace: float = 0.40) -> GridSp
     paper across the middle of every figure and shrank the panels that carry
     the actual evidence.
     """
-    return GridSpec(2, 2, figure=fig, hspace=hspace, wspace=wspace,
-                    top=0.845, bottom=0.145, left=0.105, right=0.965)
+    if _drawing_annotations():
+        return GridSpec(2, 2, figure=fig, hspace=hspace, wspace=wspace,
+                        top=0.845, bottom=0.145, left=0.105, right=0.965)
+    # Publication mode draws neither band nor captions, so the space they
+    # occupied is dead paper. Give it back to the panels, and close the gap
+    # between the rows, which existed only to hold a three-line caption.
+    return GridSpec(2, 2, figure=fig, hspace=min(hspace, 0.30), wspace=wspace,
+                    top=0.925, bottom=0.075, left=0.105, right=0.965)
 
 
 def _takeaway(fig: plt.Figure, text: str) -> None:
@@ -71,6 +111,9 @@ def _takeaway(fig: plt.Figure, text: str) -> None:
     deliberately a sentence rather than a label: the panels already carry the
     labels, and what was missing was what they add up to.
     """
+    _record("takeaway", text)
+    if not _drawing_annotations():
+        return
     fig.text(0.5, 0.905, text, ha="center", va="center", fontsize=7.6,
              color="#1F3A44", wrap=True,
              bbox={"boxstyle": "round,pad=0.55", "facecolor": "#EEF3F5",
@@ -90,6 +133,9 @@ def _caption(ax: plt.Axes, text: str, lead: str | None = None,
     take away. It goes here rather than beside the title, where it printed on
     top of the title and neither string could be read.
     """
+    _record("caption", text, ax=ax, lead=lead)
+    if not _drawing_annotations():
+        return
     y = -0.235
     if lead:
         ax.text(0.0, y, lead, transform=ax.transAxes, fontsize=6.2,
@@ -100,6 +146,7 @@ def _caption(ax: plt.Axes, text: str, lead: str | None = None,
 
 
 def _panel_label(ax: plt.Axes, letter: str) -> None:
+    _PANEL_OF[id(ax)] = letter
     ax.text(-0.12, 1.08, letter, transform=ax.transAxes, fontsize=9, fontweight="bold",
             va="top", ha="left")
 
@@ -172,6 +219,14 @@ def _not_generated(fig: plt.Figure, title: str, missing: list[str],
 
 def _save(fig: plt.Figure, out_dir: Path, name: str, style: dict[str, Any]) -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Figures are built one at a time, so whatever prose has accumulated since
+    # the last save belongs to this figure. Written even when it was drawn, so
+    # the legend reads the same text either way.
+    if _PENDING:
+        (out_dir / f"{name}_notes.json").write_text(
+            json.dumps(_PENDING, indent=1, ensure_ascii=False), encoding="utf-8")
+        _PENDING.clear()
+    _PANEL_OF.clear()
     written: list[str] = []
     for fmt in style.get("formats", ["pdf"]):
         path = out_dir / f"{name}.{fmt}"
@@ -1919,6 +1974,9 @@ def build_figures(store: ArtifactStore, config: dict[str, Any],
     compare = _as_stores(compare)
     style = config.get("style", {}) or {}
     _apply_style(style)
+    _set_annotation_mode(style)
+    _PENDING.clear()
+    _PANEL_OF.clear()
     figures_dir = Path(out_dir) / "figures"
     tables_dir = Path(out_dir) / "tables"
     results: dict[str, Any] = {}

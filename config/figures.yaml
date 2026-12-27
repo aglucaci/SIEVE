@@ -12,6 +12,11 @@ style:
   dpi: 400
   font_family: ["Helvetica", "Arial", "DejaVu Sans"]
   font_size_pt: 7
+  # publication: the panel prose is collected into <Name>_notes.json and
+  # printed by the legend, not drawn on the canvas -- figures that read as
+  # figures. explanatory: drawn on the canvas as well, for slides and for
+  # review copies where the figure travels without its legend.
+  annotations: publication
   formats: [pdf, svg, png]
   # Colours come from config/palette.yaml, which records what each one means
   # and why the categorical order is what it is. tests/test_palette.py holds

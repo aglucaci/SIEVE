@@ -8,6 +8,7 @@ says so and states nothing further.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -183,6 +184,23 @@ def _statistics(store: ArtifactStore, figure: str) -> list[str]:
     return lines
 
 
+def _panel_notes(figure_results: dict[str, Any], name: str) -> list[dict[str, Any]]:
+    """The prose the figure collected instead of drawing on itself.
+
+    In publication mode the explanatory callouts come off the canvas, so the
+    legend is the only place that text survives. Read it from the sidecar the
+    figure module writes beside each figure.
+    """
+    for path in (figure_results.get(name, {}).get("files") or []):
+        notes = Path(path).with_name(f"{name}_notes.json")
+        if notes.exists():
+            try:
+                return json.loads(notes.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                return []
+    return []
+
+
 def build_legends(store: ArtifactStore, config: dict[str, Any],
                   figure_results: dict[str, Any], out_dir: str | Path) -> dict[str, Any]:
     out = Path(out_dir) / "figure_legends"
@@ -226,9 +244,25 @@ def build_legends(store: ArtifactStore, config: dict[str, Any],
         lines += observations or ["Observation counts were not available."]
         lines.append("")
 
+        notes = _panel_notes(figure_results, name)
+        by_panel = {n["panel"]: n for n in notes
+                    if n.get("kind") == "caption" and n.get("panel")}
+        takeaway = next((n["text"] for n in notes
+                         if n.get("kind") == "takeaway"), None)
+        if takeaway:
+            lines += ["## What the figure shows", "",
+                      " ".join(takeaway.split()), ""]
+
         lines += ["## Panels", ""]
         for panel in spec.get("panels", []):
-            lines.append(f"**({panel['id']})** {panel['name']}.")
+            pid = panel["id"]
+            entry = f"**({pid})** {panel['name']}."
+            note = by_panel.get(pid)
+            if note:
+                if note.get("lead"):
+                    entry += f" {' '.join(str(note['lead']).split())}."
+                entry += f" {' '.join(str(note['text']).split())}"
+            lines.append(entry)
         lines.append("")
 
         statistics = _statistics(store, name)
