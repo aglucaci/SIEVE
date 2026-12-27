@@ -375,10 +375,45 @@ We would rather name these than imply the revision is complete.
    claim, and we are not in a position to make it.
 2. **Evolutionary analysis** (Major 10, optional). Not done. The reviewer is
    right that He deposits sequences in GenBank, so this is an opportunity
-   rather than an impossibility; our subworkflow's acquisition path does not
-   reach them. Note that the PREDICT deposit in item 1 carries accessions in
-   the test table itself, so one acquisition path would serve both items. We have not moved Figure S2 out of the supplement pending that
-   decision.
+   rather than an impossibility. The original entry here said only that "our
+   subworkflow's acquisition path does not reach them", which was true but
+   too vague to act on. We ran the path on 2026-12-27 to find out where it
+   breaks, and report that instead.
+
+   The fetch itself works. `genbank_viral_homologs` is declared and enabled
+   in `config/datasets.yaml`, and running its branch of `sieve acquire`
+   resolved the 22 lines of `config/genbank_queries.txt` to 6,024 records
+   (57 MB). Four of those lines returned exactly `retmax_per_query`, so
+   their homolog sets are truncated and flagged as such in the run record —
+   a capped esearch result is a biased subset, not a smaller one, and a
+   selection analysis run on one would not be what it appears to be.
+
+   The break is one step later, at lineage assignment.
+   `select_lineages` (`scripts/sieve/evolution/sequences.py`) takes the
+   first token of each FASTA header as a lineage key and looks it up as a
+   `virus_id` in the deposit's viruses table. A GenBank defline's first
+   token is an accession — `PV605111.1` — which is no deposit's `virus_id`,
+   so every sequence becomes a one-member lineage of unknown family and the
+   focal-family filter drops it. On the fetched set that is all 6,024
+   records excluded for both library-level deposits, and zero lineages
+   selected. What is missing is therefore a **mapping from fetched sequence
+   to deposit lineage**, which is a taxonomic judgment someone has to
+   author, not a wiring job.
+
+   Two further prerequisites, recorded so the next attempt does not
+   rediscover them. The query file targets family-level homologs by taxid
+   plus one accession range, `PV605111-PV605345`, which is Xin et al.
+   2025's deposit — it does not target He's own accessions at all, so the
+   reviewer's specific point is untouched by it. And `evolution.yaml` names
+   `iqtree2` and `hyphy_gard`, neither of which is installed here; both
+   degrade to documented exclusions rather than failures, so Figure S2
+   would still not generate even with the mapping in place.
+
+   Note that the PREDICT deposit in item 1 carries accessions in the test
+   table itself, so one acquisition path would serve both items — and
+   because those accessions arrive already keyed to the deposit's own rows,
+   PREDICT may supply the mapping that this item lacks. We have not moved
+   Figure S2 out of the supplement pending that decision.
 3. ~~**Grouped cross-validation** at library or site level (Major 9)~~ —
    **done**. Every ladder is now scored a second way, holding out one whole
    library at a time, by running PSIS over the within-library sum of the
