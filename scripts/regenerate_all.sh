@@ -43,13 +43,13 @@ XI="../$RESULTS/wuhan_shenzhen_megacities"
 
 # --- the two library-level deposits, each through the full ladder ----------
 step "He 2022 - harmonize, qc, matrix"
-sieve build-he --out "$HE/processed"
+sieve build-he    ../data/external/he2022_game_animals --out "$HE/processed"
 sieve qc     --dataset he2022_game_animals --processed-dir "$HE/processed" --out-dir "$HE/qc"
 sieve matrix --dataset he2022_game_animals --processed-dir "$HE/processed" \
              --out-dir "$HE/matrix" --resolution lineage
 
 step "Xiang 2026 - harmonize, qc, matrix"
-sieve build-xiang --out "$XI/processed"
+sieve build-xiang ../data/external/wuhan_shenzhen_megacities --out "$XI/processed"
 sieve qc     --dataset wuhan_shenzhen_megacities --processed-dir "$XI/processed" --out-dir "$XI/qc"
 sieve matrix --dataset wuhan_shenzhen_megacities --processed-dir "$XI/processed" \
              --out-dir "$XI/matrix" --resolution lineage
