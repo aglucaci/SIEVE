@@ -312,6 +312,23 @@ QC report. Descriptive outputs still run, labelled as descriptive-only.
 | G6 | Repeated libraries and shared pools are representable | no |
 | G7 | Eligible mammal-associated RNA viral lineages are curated | yes |
 
+### Will my design clear them?
+
+Open [`docs/design_calculator.html`](docs/design_calculator.html) in a browser.
+Pick libraries per arm, host overlap and a true effect size, and it reports
+whether G4 and G5 would admit the deposit and what the model recovered. Every
+number is a count from a sweep of 864 fits, embedded in the page, so it needs
+no server and cannot drift from the artifact. It does not interpolate between
+the sweep's grid points, and every proportion carries its interval — at 24
+replicates per cell that interval is the number worth reading.
+
+From Python, the same thing:
+
+```python
+from sieve.design import assess_design
+assess_design(libraries_per_arm=60, host_overlap=0.5, effect_logit=0.35)
+```
+
 ---
 
 ## Outputs and the manuscript
