@@ -469,9 +469,29 @@ We would rather name these than imply the revision is complete.
    both: He's prior-implied marginal detection rate has median 12.2% (95%
    0.7–47.7%), Xiang's 12.4% (0.6–54.2%), both passing with no warnings,
    against observed raw rates of 1.9% and 10.1%.
-6. **A dated pre-specification** establishing what was fixed in advance
-   (Minor, Methods 2.7). The repository's commit history carries this, but we
-   have not extracted a dated protocol statement.
+6. ~~**A dated pre-specification** establishing what was fixed in advance
+   (Minor, Methods 2.7)~~ — **done**. Extracted to
+   [`PRE_SPECIFICATION.md`](PRE_SPECIFICATION.md), with a `git` command beside
+   every claim so a reader can check it rather than take it.
+
+   The substance: the gates, priors, model ladder and `primary_model: M3`
+   were committed on 2026-11-08, and the first real deposit was canonicalised
+   on 2026-12-17 — **39 days** later. Across that span not one numeric bound
+   moved. `git diff a31907f 85b5d2c~1 -- config/qc_gates.yaml` prints a single
+   comment line, `EvoNexus` → `Sieve`; the same diff on the priors and the
+   ladder prints only `bat` → `host`. That matters most for G5's 0.30
+   host-overlap floor, which He misses at 0.291: the floor was fixed well
+   before anyone had computed He's overlap.
+
+   The document also records what is **not** pre-specified, which is the half
+   that makes the other half worth reading. The study was repointed from bats
+   to rodents on 2026-12-17, taking `viral_filters.yaml` with it, so the
+   lineage panel is not pre-specified with respect to these deposits. The
+   deposit set, the fallback contrasts and the figure set were all chosen with
+   data in hand. And the reclassification of G4 and G5 from stops to warnings
+   was made on 2026-12-25, after He's 29.1% was known — justified by a
+   calibration against 864 synthetic fits rather than that one value, but made
+   in that order, and said so plainly.
 7. **Public study-design calculator** (optional). Not built.
 8. **Figure redesign** — removing the explanatory callout boxes so the
    figures read as publication figures rather than slides. Not done; this is

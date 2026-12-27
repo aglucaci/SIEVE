@@ -352,6 +352,8 @@ the one that determines what this design could resolve.
 
 ### 2.7 Quality gates
 
+The gates below, their numeric bounds, the priors and the primary model were committed 39 days before the first deposit was canonicalised, and no bound moved in between; `PRE_SPECIFICATION.md` in the repository dates each choice and gives the command that checks it, together with the choices that were made after the data were seen.
+
 Seven gates run before any model is fitted: G1 identifiers, G2 biological
 structure, G3 detection validity, G4 exposure, G5 host overlap, G6 sample
 dependence and G7 viral classification. A critical failure stops the primary
