@@ -76,21 +76,52 @@ sieve validate --frame "$HE/matrix/analysis_frame_lineage.parquet" \
 sieve validate --frame "$XI/matrix/analysis_frame_lineage.parquet" \
                --posterior-dir "$XI/bayesian" --out-dir "$XI/validation" --model M3 --cores 1
 
+# --- leave-one-library-out model comparison, from the stored draws ---------
+step "grouped cross-validation (section 3.8, Table 6)"
+"$PY" scripts/grouped_cv.py >/dev/null
+
 # --- the three published-as-strata deposits -------------------------------
-step "strata deposits"
+# Transcription first: these write the processed stratum tables the analyses
+# read. The first version of this script ran the analyses without them and
+# succeeded only because the tables were already on disk from an earlier run --
+# which is exactly the kind of hidden dependence this pass exists to expose.
+step "strata deposits - transcribe, then analyse"
+"$PY" scripts/transcribe_shandong_table1.py   >/dev/null
+"$PY" scripts/transcribe_cambodia_table1.py   >/dev/null
+"$PY" scripts/transcribe_madagascar_tables.py >/dev/null
 "$PY" scripts/analyze_shandong.py   >/dev/null
 "$PY" scripts/analyze_cambodia.py   >/dev/null
 "$PY" scripts/analyze_madagascar.py >/dev/null
 
-# --- the design sweep -----------------------------------------------------
-# `sieve simulate` is deliberately not here: it builds the synthetic smoke-test
-# deposit under results/test/, which is software validation, not a published
-# analysis artifact.
-step "simulation (recovery, then the 864-fit design sweep -- slow)"
-sieve design recover --out-dir "../$RESULTS/simulation"
-sieve design design  --out-dir "../$RESULTS/simulation" --overwrite
+step "cross-deposit heterogeneity, and the two bounding analyses"
+"$PY" scripts/analyze_heterogeneity.py   >/dev/null
+"$PY" scripts/analyze_urban_rat_prior.py >/dev/null
+"$PY" scripts/bound_guangdong.py         >/dev/null
 
-# --- everything downstream of the fits ------------------------------------
+# --- the simulation studies -----------------------------------------------
+# The replicate and sampler settings are the ones in the published run
+# records, passed explicitly. They are NOT the command defaults: recover was
+# run at 40 replicates and 800/800, the default is 30 and 600/600. Relying on
+# the default would have quietly replaced a published artifact with a
+# differently configured one -- run_study's own guard caught this, and the
+# settings are spelled out here so it cannot recur.
+#
+# `sieve simulate` is deliberately absent: it builds the synthetic smoke-test
+# deposit under results/test/, which is software validation, not a published
+# analysis artifact. So is find_rodent_candidates.py, which searches the
+# literature over the network and so cannot be part of a deterministic pass;
+# its output is a screening record, not an analysis result.
+step "simulation - recovery study (40 replicates)"
+sieve design recover --out-dir "../$RESULTS/simulation" \
+     --replicates 40 --draws 800 --tune 800 --chains 2 --overwrite
+
+step "simulation - the 864-fit design sweep (24 replicates, slow)"
+sieve design design --out-dir "../$RESULTS/simulation" \
+     --replicates 24 --draws 600 --tune 600 --chains 2 --overwrite
+
+step "gate calibration - does passing a gate predict the estimator behaves?"
+"$PY" scripts/calibrate_gates.py >/dev/null
+
 step "cross-deposit report, figures, tables, legends"
 sieve report --results-dir "$HE" \
   --compare "$XI" \
