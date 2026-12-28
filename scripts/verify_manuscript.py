@@ -666,6 +666,55 @@ def check_power_figures_trace_to_the_sweep() -> list[str]:
 
 
 
+# --------------------------------------------------------------------------
+# Check 9: section 3.6 counts its fits, so the table must hold that many.
+# --------------------------------------------------------------------------
+
+DRAW_SENSITIVITY = (ROOT / "results" / "wuhan_shenzhen_megacities" /
+                    "bayesian" / "draw_sensitivity.parquet")
+
+
+def draw_sensitivity_available() -> bool:
+    return DRAW_SENSITIVITY.exists()
+
+
+def check_draw_sensitivity_grid() -> list[str]:
+    """"Six seeds each, 24 fits" must be true of the table Figure 5D plots.
+
+    Running the script with the defaults of the day replaced the 24-fit grid
+    with a 16-fit one, because the default seed list had four entries and the
+    published artifact had been made by passing six. Nothing failed: the
+    table was smaller, the prose still said 24, and Figure 5D would have
+    plotted whatever was there. The count is cheap to check, so it is.
+    """
+    failures: list[str] = []
+    text = " ".join(MANUSCRIPT.read_text(encoding="utf-8").split())
+    table = pd.read_parquet(DRAW_SENSITIVITY)
+
+    claimed = re.search(r"four chains, six seeds each, (\d+) fits", text)
+    if claimed is None:
+        failures.append(
+            "section 3.6's fit-count sentence no longer matches the pattern "
+            "this check reads; update the check with the prose"
+        )
+    elif int(claimed.group(1)) != len(table):
+        failures.append(
+            f"section 3.6 says {claimed.group(1)} fits; "
+            f"draw_sensitivity.parquet holds {len(table)}"
+        )
+
+    none_exclude = re.search(r"\*\*None of the (\d+) fits excludes zero\*\*", text)
+    if none_exclude is not None:
+        n_excluding = int(table["excludes_zero"].sum())
+        if int(none_exclude.group(1)) != len(table) or n_excluding:
+            failures.append(
+                f"section 3.6 says none of {none_exclude.group(1)} fits "
+                f"excludes zero; the table holds {len(table)} fits of which "
+                f"{n_excluding} exclude zero"
+            )
+    return failures
+
+
 STATIC_CHECKS = (
     ("declared dimensions are delivered", check_declared_dimensions_are_delivered),
     ("unimplemented dimensions are disclosed", check_unimplemented_dimensions_are_disclosed),
@@ -686,6 +735,10 @@ ARTIFACT_CHECKS = (
 SWEEP_CHECKS = (
     ("the sweep implements the declared config", check_sweep_matches_declared_config),
     ("power figures trace to the sweep", check_power_figures_trace_to_the_sweep),
+)
+
+DRAW_CHECKS = (
+    ("section 3.6's fit count matches its table", check_draw_sensitivity_grid),
 )
 
 
@@ -720,6 +773,14 @@ def main() -> int:
             failures += found
     else:
         print("SKIP  sweep checks (results/simulation not built in this checkout)")
+
+    if draw_sensitivity_available():
+        for label, check in DRAW_CHECKS:
+            found = check()
+            print(f"{'FAIL' if found else 'PASS'}  {label}")
+            failures += found
+    else:
+        print("SKIP  draw-sensitivity check (table not built in this checkout)")
 
     if failures:
         print(f"\n{len(failures)} failure(s):")

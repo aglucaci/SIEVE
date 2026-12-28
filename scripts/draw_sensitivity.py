@@ -43,7 +43,38 @@ from sieve.core.io import read_table  # noqa: E402
 from sieve.core.run_record import record_environment  # noqa: E402
 
 DRAWS_GRID = [250, 500, 1000, 2000]
-SEEDS = [20250101, 20250202, 20250303, 20250404]
+# Six, not four. The published table and section 3.6 both describe 24 fits --
+# four chain lengths by six seeds -- but this default held four seeds, so the
+# artifact had been produced by passing the six explicitly and the default
+# silently disagreed with the paper. Running the script the obvious way then
+# overwrote a 24-fit artifact with a 16-fit one. The default now reproduces
+# what the manuscript describes.
+SEEDS = [20250101, 20250202, 20250303, 20250404, 20250505, 20250606]
+
+
+def _refuse_to_shrink(root: Path, n_fits: int, overwrite: bool) -> None:
+    """Do not replace a larger published grid with a smaller one in silence.
+
+    The simulation studies carry this guard because a longer run once
+    overwrote a shorter one and the manuscript carried the stale figure. The
+    same thing happened here in the other direction: run with the defaults of
+    the day, this script replaced a 24-fit table with a 16-fit one, and
+    nothing said so. Section 3.6 counts those fits out loud.
+    """
+    record_path = root / "bayesian" / "run_record_draw_sensitivity.json"
+    if not record_path.exists() or overwrite:
+        return
+    try:
+        previous = int(json.loads(record_path.read_text(encoding="utf-8"))["n_fits"])
+    except (ValueError, OSError, KeyError, TypeError):
+        return
+    if previous > n_fits:
+        raise SystemExit(
+            f"refusing to replace a {previous}-fit grid with a {n_fits}-fit "
+            f"one. Pass --overwrite if that is what you mean; otherwise give "
+            f"--draws and --seeds explicitly. Anything already written from "
+            f"the existing table is now stale and must be rechecked."
+        )
 
 
 def main() -> int:
@@ -55,6 +86,8 @@ def main() -> int:
     ap.add_argument("--cores", type=int, default=1)
     ap.add_argument("--draws", type=int, nargs="*", default=DRAWS_GRID)
     ap.add_argument("--seeds", type=int, nargs="*", default=SEEDS)
+    ap.add_argument("--overwrite", action="store_true",
+                    help="replace an existing table even if it holds more fits")
     args = ap.parse_args()
 
     root = ROOT / "results" / args.dataset
@@ -109,6 +142,7 @@ def main() -> int:
 
     table = pd.DataFrame(rows)
     out = root / "bayesian" / "draw_sensitivity.parquet"
+    _refuse_to_shrink(root, len(table), args.overwrite)
     table.to_parquet(out, index=False)
     # This table is the whole evidence for section 3.6 -- that the one
     # apparent positive was a property of the sampler and not of the data --

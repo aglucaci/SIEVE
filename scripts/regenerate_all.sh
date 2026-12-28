@@ -69,8 +69,13 @@ sieve bayesian --frame "$XI/matrix/analysis_frame_lineage.parquet" \
 # no draw_sensitivity.parquet and dropped the panel. It succeeded here only
 # because an older run had left the file on disk. 24 fits of the Xiang model.
 step "draw sensitivity - is the Xiang exclusion a result or a sampler artefact?"
+# The grid is spelled out rather than left to the script's defaults: section
+# 3.6 counts these fits out loud ("six seeds each, 24 fits"), so a drifting
+# default must not be able to change the artifact underneath the prose.
 "$PY" scripts/draw_sensitivity.py --dataset wuhan_shenzhen_megacities \
-      --cores 1 >/dev/null
+      --draws 250 500 1000 2000 \
+      --seeds 20250101 20250202 20250303 20250404 20250505 20250606 \
+      --cores 1 --overwrite >/dev/null
 
 step "connectivity"
 sieve connectivity --frame "$HE/matrix/analysis_frame_lineage.parquet" \
