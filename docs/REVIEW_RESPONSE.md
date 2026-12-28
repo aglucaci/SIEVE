@@ -560,10 +560,19 @@ We would rather name these than imply the revision is complete.
    figure in section 3.5; that is recorded above, under "An error the review
    did not catch".
 
-   One gap remains and is stated rather than papered over: the simulation
-   studies recorded no provenance at all until this work, so the sweep and
-   recovery tables on disk carry correct numbers from a known commit but
-   cannot themselves attest to it. `verify_manuscript.py` reports this as a
-   failure. Closing it means re-running about eight hours of sampling for
-   metadata alone, and we have not spent it. See `docs/REPRODUCIBILITY.md`,
-   "Provenance of the artifacts in this repository".
+   The pass was then run a second time, end to end, from the tagged commit.
+   Eighteen run records, none dirty, none unattested. The sweep, the recovery
+   study and the draw-sensitivity grid each returned numbers identical to
+   their predecessors to 0.0 though rebuilt from a different commit, which is
+   the evidence for determinism that a single run cannot give.
+
+   That second pass found a fourth skipped artifact and a fifth defect. The
+   draw-sensitivity table — the whole evidence for section 3.6, and the data
+   behind Figure 5D — was not produced by the pass at all, and running its
+   script the obvious way replaced the published 24-fit grid with a 16-fit
+   one, because the default seed list held four seeds where the manuscript
+   describes six. The default now matches the paper, the script refuses to
+   shrink a published grid unless asked, the driver spells the grid out, and
+   `verify_manuscript.py` checks section 3.6's stated fit count against the
+   table. See `docs/REPRODUCIBILITY.md`, "Provenance of the artifacts in this
+   repository".

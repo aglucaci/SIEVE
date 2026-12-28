@@ -69,21 +69,28 @@ plainly rather than leaving to be discovered:
 - All published analysis artifacts came from **one environment**: Python
   3.11.18, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, PyMC 5.28.5, PyTensor
   2.38.3, ArviZ 0.23.4 — the pins in `requirements-lock.txt`.
-- **Every analysis artifact was written from a clean tree at the tagged
-  commit.** `scripts/regenerate_all.sh` rebuilds the set in one pass and
-  prints each run record's commit and dirty flag at the end; the pass refuses
-  to start from a dirty tree unless `FORCE_DIRTY=1` is set. Before this,
+- **Every analysis artifact was written from a clean tree, and every one
+  records its own provenance.** Eighteen run records, none dirty, none
+  unattested. `scripts/regenerate_all.sh` rebuilds the set in one pass and
+  prints each record's commit and dirty flag at the end; the pass refuses to
+  start from a dirty tree unless `FORCE_DIRTY=1` is set. Before this,
   thirteen of fifteen had been written from working trees holding uncommitted
-  changes, at six commits between 18 and 24 December 2026.
-- **The two simulation tables are the exception, and it is a real one.** The
-  simulation studies built their run record by hand and recorded no
-  provenance until December 2026, so `results/simulation/design.parquet` and
-  `recover.parquet` hold numbers produced by the tagged commit — the pass log
-  says so, and the sweep is deterministic — but the artifacts cannot attest
-  to it themselves. The code now records provenance; the tables will carry it
-  when they are next rebuilt, which costs about eight hours of sampling.
-  `verify_manuscript.py` reports the gap as a failure rather than letting it
-  pass quietly.
+  changes, at six commits between 18 and 24 December 2026, and the simulation
+  studies recorded no provenance at all.
+- **They come from two commits, and the difference between those commits
+  cannot reach seventeen of them.** The nine-hour pass wrote seventeen
+  records at `f70d2e0`; the draw-sensitivity table was rebuilt afterwards at
+  `48736eb`, once that study was given a provenance block and a guard. Only
+  three files differ between the two commits — the draw-sensitivity producer,
+  the driver, and `verify_manuscript.py`, which is a checker and produces no
+  artifact. Nothing under `scripts/sieve/` changed, so regenerating the other
+  seventeen at the later commit would reproduce them exactly. `git diff
+  f70d2e0..HEAD -- scripts/ config/` is the whole of the claim.
+- **Determinism is demonstrated, not asserted.** The 864-fit design sweep,
+  the recovery study and the draw-sensitivity grid were each rebuilt from a
+  different commit than the one that first produced them, and each returned
+  numbers identical to its predecessor to 0.0. The figures' inline PNGs are
+  byte-identical across the rebuild; only embedded timestamps move.
 - The nine artifacts under `results/test/` are synthetic smoke-test output from
   a different environment (Python 3.13.5, no PyMC). They are not science and
   nothing in the manuscript draws on them.
