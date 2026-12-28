@@ -13,8 +13,6 @@ ORCID: [0000-0002-6632-6156](https://orcid.org/0000-0002-6632-6156)
 readiness, spillover risk, Bayesian hierarchical model, data deposition,
 study design
 
----
-
 ## Abstract
 
 One Health virology is limited less by a shortage of sequence than by the
@@ -49,8 +47,6 @@ designs shows host overlap predicts bias clearly and power weakly, and in
 both cases smoothly, with no defensible cliff: such floors are margins to
 report, not stops. The binding constraint is deposit design: habitat
 labels at the sequencing unit, and explicit negatives.
-
----
 
 ## 1 Introduction
 
@@ -130,8 +126,6 @@ result in themselves — each is reported in full, with what it can and cannot
 support, because a framework for deciding readiness is only worth as much as
 the cases it is tested on. What would have to change is, throughout, a matter
 of deposition rather than of analysis.
-
----
 
 ## 2 Materials and methods
 
@@ -491,8 +485,6 @@ This work is a reanalysis of previously published and publicly deposited
 data. No new animal sampling, no new sequencing and no human-subjects
 research were undertaken. Ethical approval for the original collections rests
 with the studies cited.
-
----
 
 ## 3 Results
 
@@ -1121,8 +1113,6 @@ mean log-predictive density −0.2655 over 703 cells. Cross-validated scores
 answer whether the model predicts detections at unseen locations; they do not
 validate the causal reading of any habitat difference.
 
----
-
 ## 4 Discussion
 
 The result of this work is a measurement about the literature rather than
@@ -1435,8 +1425,6 @@ offer that the checks described here do something.
 
 Bridging viral ecology and human health will take better-joined data before
 it takes better models, and the gap is measurable today.
-
----
 
 ## 5 Data availability statement
 
