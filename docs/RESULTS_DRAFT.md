@@ -5,7 +5,7 @@ draft first gave. Recalibrating the gate floors against the design sweep
 showed host overlap predicts bias clearly and power weakly, and in both
 cases smoothly, with no threshold effect, so G4 and G5 now report
 informational warnings rather than stop the analysis (see
-`FRONTIERS_MANUSCRIPT.md` section 2.7). No fit reported here
+`FRONTIERS_MANUSCRIPT.docx` section 2.7). No fit reported here
 was produced with `--despite-gates`; each was fitted with its warnings
 recorded. The samplers also converge at the configured settings, so the
 numbers are not unreliable for that reason either.

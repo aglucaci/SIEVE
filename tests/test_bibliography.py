@@ -295,9 +295,15 @@ def test_the_orcid_is_one_value_everywhere_and_checksums() -> None:
     root = Path(__file__).resolve().parent.parent
     pattern = re.compile(r"\b(\d{4}-\d{4}-\d{4}-\d{3}[\dX])\b")
     found: dict[str, set[str]] = {}
-    for rel in ("docs/MANUSCRIPT.md", "docs/COVER_LETTER.md",
+    from sieve.docx_text import read_docx_text
+
+    # The cover letter is a Word file now -- its Markdown source was
+    # removed -- so its ORCID is read out of the document itself.
+    for rel in ("docs/MANUSCRIPT.md", "docs/COVER_LETTER.docx",
                 "CITATION.cff", "pyproject.toml"):
-        hits = set(pattern.findall((root / rel).read_text()))
+        text = (read_docx_text(root / rel) if rel.endswith(".docx")
+                else (root / rel).read_text())
+        hits = set(pattern.findall(text))
         assert hits, f"no ORCID in {rel}"
         found[rel] = hits
 

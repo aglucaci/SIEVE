@@ -495,6 +495,33 @@ data files and formatted Markdown. **If an analysis is unavailable, the figure,
 table and legend say "NOT GENERATED" and name what is missing.** No sample
 size, interval or conclusion is ever fabricated.
 
+### The submission documents
+
+The four documents that go to the journal are Word files, and the Word file is
+the document — there is no Markdown source beside it:
+
+| File | What it is |
+| --- | --- |
+| [docs/FRONTIERS_MANUSCRIPT.docx](docs/FRONTIERS_MANUSCRIPT.docx) | The manuscript |
+| [docs/SUPPLEMENTARY.docx](docs/SUPPLEMENTARY.docx) | Supplementary figures and legends |
+| [docs/SUPPLEMENTARY_TABLE_S1.docx](docs/SUPPLEMENTARY_TABLE_S1.docx) | The screening registry, generated |
+| [docs/COVER_LETTER.docx](docs/COVER_LETTER.docx) | The cover letter |
+
+Three of them are edited in Word. The fourth is not written at all:
+`scripts/make_screening_table.py` builds Supplementary Table S1 from
+[config/screening_candidates.yaml](config/screening_candidates.yaml) on every
+run, so the table cannot drift from the registry the screening scan
+reproduces. Editing that `.docx` by hand loses the edit at the next rebuild.
+
+The manuscript's prose is still checked. `scripts/verify_manuscript.py` and
+`tests/test_manuscript_claims.py` read the text straight out of the Word file
+— `scripts/sieve/docx_text.py` unzips it with the standard library, so this
+works in CI, where neither pandoc nor python-docx is installed. All nine
+checks run against the document a reviewer actually receives.
+
+`docs/MANUSCRIPT.md` is not one of these. It is the superseded earlier draft,
+banner-marked as such and kept as a record of what changed.
+
 ---
 
 ## Figure colour

@@ -1,4 +1,4 @@
-"""Build docs/MANUSCRIPT.docx and docs/SUPPLEMENTARY.docx from Markdown.
+"""Build docs/MANUSCRIPT.docx from Markdown, and supply the Word typography.
 
 pandoc does the structure; this adds the manuscript typography pandoc has no
 opinion about (Letter, 1in margins, a serif body, journal-style table rules)
@@ -25,16 +25,20 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-#: Each document and the file it becomes. The supplementary one carries the
-#: figures the main text points to rather than holding them itself.
-DOCUMENTS = ((Path("docs/MANUSCRIPT.md"), Path("docs/MANUSCRIPT.docx")),
-             (Path("docs/SUPPLEMENTARY.md"), Path("docs/SUPPLEMENTARY.docx")),
-             (Path("docs/FRONTIERS_MANUSCRIPT.md"),
-              Path("docs/FRONTIERS_MANUSCRIPT.docx")),
-             (Path("docs/SUPPLEMENTARY_TABLE_S1.md"),
-              Path("docs/SUPPLEMENTARY_TABLE_S1.docx")),
-             (Path("docs/COVER_LETTER.md"),
-              Path("docs/COVER_LETTER.docx")))
+#: Each document still built from Markdown here, and the file it becomes.
+#:
+#: The four submission documents -- FRONTIERS_MANUSCRIPT, SUPPLEMENTARY,
+#: SUPPLEMENTARY_TABLE_S1 and COVER_LETTER -- are no longer in this list.
+#: Their Markdown has been removed from the repository, so for three of them
+#: the ``.docx`` in ``docs/`` is now the source: edit it in Word, not here.
+#: The fourth, SUPPLEMENTARY_TABLE_S1, is generated rather than written, and
+#: scripts/make_screening_table.py still builds it end to end from
+#: config/screening_candidates.yaml by calling ``build`` below on a Markdown
+#: file it writes to a temporary directory and throws away.
+#:
+#: MANUSCRIPT.md stays: it is the superseded draft kept as a record, not a
+#: submission document.
+DOCUMENTS = ((Path("docs/MANUSCRIPT.md"), Path("docs/MANUSCRIPT.docx")),)
 #: Image links are written relative to the Markdown file, but pandoc
 #: resolves them against the working directory, so it is told where to look.
 RESOURCE_PATH = Path("docs")

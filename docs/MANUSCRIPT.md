@@ -9,7 +9,7 @@
 > # ⚠ SUPERSEDED — do not cite from this document
 >
 > **This draft is superseded by
-> [`FRONTIERS_MANUSCRIPT.md`](FRONTIERS_MANUSCRIPT.md), which is the
+> [`FRONTIERS_MANUSCRIPT.docx`](FRONTIERS_MANUSCRIPT.docx), which is the
 > maintained version.** Peer review identified errors here that changed two
 > reported conclusions. They are listed below so that nobody acts on the
 > stale text; the corrections and their evidence are in
@@ -1372,7 +1372,7 @@ source tables: He Brier 0.0151–0.0195, mean lpd −0.0722 to −0.0920, AUC
 0.726–0.825; Xiang mean lpd −0.2655, Brier 0.0744, AUC 0.786.
 
 The supplementary figures are in a separate document,
-`docs/SUPPLEMENTARY.md`, with their legends: Figure S1, cross-host
+`docs/SUPPLEMENTARY.docx`, with their legends: Figure S1, cross-host
 connectivity; Figure S2, viral evolutionary structure, which was not
 generated and says so; Figure S3, the design requirement; and Figure S4,
 the Shandong strata.

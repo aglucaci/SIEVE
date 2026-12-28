@@ -31,7 +31,7 @@ import verify_manuscript as vm  # noqa: E402
 
 @pytest.fixture
 def manuscript_text() -> str:
-    return vm.MANUSCRIPT.read_text(encoding="utf-8")
+    return vm.manuscript_text()
 
 
 @pytest.fixture
@@ -87,7 +87,8 @@ def test_a_stale_variant_count_is_caught(manuscript_text, swapped_manuscript):
     """The defect: section 2.9 said twenty-nine; the artifacts held more."""
     if not vm.artifacts_available():  # pragma: no cover
         pytest.skip("results/ not built in this checkout")
-    stale = manuscript_text.replace("Thirty-seven\nvariants", "Twenty-nine\nvariants")
+    stale = re.sub(r"Thirty-seven(\s+)variants", r"Twenty-nine\1variants",
+                  manuscript_text)
     assert stale != manuscript_text, "the sentence this test injects into has moved"
     swapped_manuscript(stale)
     failures = vm.check_prose_counts_trace_to_artifacts()
@@ -123,7 +124,8 @@ def test_deleting_the_disclosure_is_caught(manuscript_text, swapped_manuscript):
     sense, so the check must look for the disclaimer, not just the phrase.
     """
     stripped = re.sub(
-        r"\n\nThe configuration also declares three alternative lineage.*?resolution\.\n",
+        r"\n+The configuration also declares three alternative lineage"
+        r".*?resolution\.\n",
         "\n",
         manuscript_text,
         flags=re.S,
@@ -192,9 +194,8 @@ def test_rewording_a_pinned_claim_is_caught(manuscript_text, swapped_manuscript)
 
 
 def test_a_wrong_registry_count_is_caught(manuscript_text, swapped_manuscript):
-    wrong = manuscript_text.replace(
-        "Twenty-five\ncandidates were screened", "Twenty-four\ncandidates were screened"
-    )
+    wrong = re.sub(r"Twenty-five(\s+)candidates were screened",
+                   r"Twenty-four\1candidates were screened", manuscript_text)
     assert wrong != manuscript_text, "the sentence this test injects into has moved"
     swapped_manuscript(wrong)
     failures = vm.check_registry_counts()
@@ -270,7 +271,8 @@ def test_a_stale_count_is_caught(manuscript_text, swapped_manuscript):
 
 def test_deleting_the_ai_disclosure_is_caught(manuscript_text, swapped_manuscript):
     """Dropping the statement must fail loudly rather than vacuously pass."""
-    stripped = manuscript_text.split("## 10 Generative AI statement")[0]
+    stripped = re.split(r"#*\s*10 Generative AI statement",
+                        manuscript_text)[0]
     assert stripped != manuscript_text, "the AI statement's heading has moved"
     swapped_manuscript(stripped)
     failures = vm.check_ai_commit_count()
@@ -294,7 +296,10 @@ def test_a_shallow_clone_skips_rather_than_lies(monkeypatch):
 # exempt: it is banner-marked SUPERSEDED and deliberately preserves the old
 # wording as the record of what changed.
 
-_RESULT_DOCS = ("docs/RESULTS_DRAFT.md", "docs/FRONTIERS_MANUSCRIPT.md")
+# The submission manuscript is a Word file: the Markdown it was built
+# from has been removed, so this guard reads the document a reviewer
+# receives. The draft beside it is still Markdown.
+_RESULT_DOCS = ("docs/RESULTS_DRAFT.md", "docs/FRONTIERS_MANUSCRIPT.docx")
 
 # Phrases that assert an override happened. A document may mention the flag --
 # naming it, or denying it was used -- without claiming to have used it, so
@@ -388,7 +393,11 @@ def test_no_results_document_claims_an_override_that_did_not_happen(doc):
         pytest.skip("no real gated deposit in this checkout")
     if blocked:
         return  # A stop really happened; the documents may say so.
-    offenders = _override_claims_in(path.read_text(encoding="utf-8"))
+    from sieve.docx_text import read_docx_text
+
+    text = (read_docx_text(path) if path.suffix == ".docx"
+            else path.read_text(encoding="utf-8"))
+    offenders = _override_claims_in(text)
     assert not offenders, (
         f"no deposit has a failing gate, but {doc} still claims the analysis "
         f"was overridden past one: {offenders}")

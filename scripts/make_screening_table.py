@@ -11,6 +11,7 @@ maintained by hand, so it cannot drift from the registry the scan reproduces.
 from __future__ import annotations
 
 import sys
+import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -18,7 +19,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "config" / "screening_candidates.yaml"
-OUT_MD = ROOT / "docs" / "SUPPLEMENTARY_TABLE_S1.md"
+#: The table is a submission document, and the submission documents are
+#: Word files: no Markdown for them is kept in the repository. The
+#: Markdown below is still how the table is composed -- it is written
+#: to a temporary file, converted, and discarded -- so the chain from
+#: the registry to the delivered .docx stays reproducible in one run.
+OUT_DOCX = ROOT / "docs" / "SUPPLEMENTARY_TABLE_S1.docx"
 OUT_CSV = ROOT / "docs" / "screening_registry.csv"
 
 # Why each status did or did not reach a model, in the reviewer's terms:
@@ -125,10 +131,17 @@ def main() -> int:
         if r.reason:
             lines.append(f"- Assessment: {r.reason}")
         lines.append("")
-    OUT_MD.write_text("\n".join(lines) + "\n")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from make_manuscript_docx import build
+
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "SUPPLEMENTARY_TABLE_S1.md"
+        src.write_text("\n".join(lines) + "\n")
+        if build(src, OUT_DOCX):
+            return 1
 
     counts = frame.status.value_counts().to_dict()
-    print(f"wrote {OUT_MD.relative_to(ROOT)} and "
+    print(f"wrote {OUT_DOCX.relative_to(ROOT)} and "
           f"{OUT_CSV.relative_to(ROOT)}: {len(frame)} candidates, "
           f"{fitted} fitted", file=sys.stderr)
     for k, v in sorted(counts.items()):

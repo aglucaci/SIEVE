@@ -6,6 +6,35 @@ All notable changes to Sieve are recorded here. The format follows
 
 ## [Unreleased]
 
+### The submission documents are Word files only
+
+The Markdown behind the four documents that go to the journal —
+`FRONTIERS_MANUSCRIPT`, `SUPPLEMENTARY`, `SUPPLEMENTARY_TABLE_S1` and
+`COVER_LETTER` — has been removed. The `.docx` in `docs/` is the document now.
+
+The nine verifier checks and the claim tests all read the prose, so they were
+repointed rather than dropped: `scripts/sieve/docx_text.py` reads the text out
+of `word/document.xml` with the standard library alone, which matters because
+CI installs neither pandoc nor python-docx. Every check still runs, now
+against the file a reviewer receives rather than against a source it was built
+from. The replay tests that corrupt a copy of the manuscript to prove each
+check still bites now match on whitespace instead of on line breaks, so
+neither form of the document can break the injection.
+
+Two consequences are worth stating plainly:
+
+- Three of the four are hand-edited in Word from here on. They can no longer
+  be rebuilt from the repository, and a change made to the prose is a change
+  made to a binary. The removed Markdown remains in git history.
+- Supplementary Table S1 is the exception: it was never written by hand.
+  `scripts/make_screening_table.py` still generates it end to end from
+  `config/screening_candidates.yaml`, composing Markdown in a temporary
+  directory and converting it, so the registry-to-table chain is intact and a
+  hand edit to that `.docx` is lost at the next rebuild.
+
+`docs/MANUSCRIPT.md` is untouched: it is the superseded draft kept as a
+record, not a submission document, and still builds its own `.docx`.
+
 ### One command, and the restriction that never ran
 
 `sieve analyze --dataset <id>` runs build, QC, matrix and the fit under one

@@ -42,8 +42,28 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from sieve.docx_text import read_docx_text
+
 ROOT = Path(__file__).resolve().parents[1]
-MANUSCRIPT = ROOT / "docs" / "FRONTIERS_MANUSCRIPT.md"
+#: The submission document itself. The Markdown it was built from has
+#: been removed from the repository, so every check below reads the Word
+#: file -- the artifact a reviewer actually receives. ``read_docx_text``
+#: needs only the standard library, so this still runs in CI.
+MANUSCRIPT = ROOT / "docs" / "FRONTIERS_MANUSCRIPT.docx"
+
+
+def manuscript_text() -> str:
+    """The manuscript's prose, read from whichever form MANUSCRIPT names.
+
+    Normally that is the Word file, which is unzipped. The replay tests in
+    tests/test_manuscript_claims.py point MANUSCRIPT at a temporary Markdown
+    file holding a deliberately corrupted copy of the same prose, to prove
+    each check still catches the defect it was written for; reading by
+    suffix lets them keep doing that without building a .docx per injection.
+    """
+    if MANUSCRIPT.suffix == ".docx":
+        return read_docx_text(MANUSCRIPT)
+    return MANUSCRIPT.read_text(encoding="utf-8")
 SOURCE_DIR = ROOT / "scripts" / "sieve"
 
 # Config mappings whose keys each declare an analysis dimension.  A key here
@@ -180,7 +200,7 @@ def check_unimplemented_dimensions_are_disclosed() -> list[str]:
     """
     if not MANUSCRIPT.exists():  # pragma: no cover
         return [f"{MANUSCRIPT} is missing"]
-    text = re.sub(r"\s+", " ", MANUSCRIPT.read_text(encoding="utf-8")).lower()
+    text = re.sub(r"\s+", " ", manuscript_text()).lower()
     failures = []
     for key in NOT_IMPLEMENTED:
         # The manuscript names the dimension in prose, not by its config key.
@@ -260,7 +280,7 @@ def check_prose_is_internally_consistent() -> list[str]:
     """
     if not MANUSCRIPT.exists():  # pragma: no cover
         return [f"{MANUSCRIPT} is missing"]
-    values, failures = _parse_prose_counts(MANUSCRIPT.read_text(encoding="utf-8"))
+    values, failures = _parse_prose_counts(manuscript_text())
 
     def compare(left: str, right: tuple[str, ...], why: str) -> None:
         """Fail when a stated total disagrees with the parts it is made of."""
@@ -355,7 +375,7 @@ def check_prose_counts_trace_to_artifacts() -> list[str]:
     # Parse failures are not repeated here: check_prose_is_internally_consistent
     # reports them, runs in every invocation, and needs no artifacts, so an
     # unparseable manuscript already fails loudly exactly once.
-    values, _ = _parse_prose_counts(MANUSCRIPT.read_text(encoding="utf-8"))
+    values, _ = _parse_prose_counts(manuscript_text())
     counts = sensitivity_counts()
 
     for key in ("attempted", "fitted", "not_estimable"):
@@ -387,7 +407,7 @@ def check_prose_counts_trace_to_artifacts() -> list[str]:
 def check_registry_counts() -> list[str]:
     """"Twenty-five candidates ... five reached a model" must match config."""
     failures: list[str] = []
-    text = MANUSCRIPT.read_text(encoding="utf-8")
+    text = manuscript_text()
     flat = re.sub(r"\s+", " ", text)
 
     spec = yaml.safe_load((ROOT / "config" / "screening_candidates.yaml").read_text())
@@ -472,7 +492,7 @@ def expected_floor(count: int) -> int:
 
 
 def check_ai_commit_count() -> list[str]:
-    text = MANUSCRIPT.read_text(encoding="utf-8")
+    text = manuscript_text()
     match = _AI_CLAIM.search(text)
     if match is None:
         return [
@@ -593,7 +613,7 @@ def check_power_figures_trace_to_the_sweep() -> list[str]:
     # The prose is hard-wrapped, so every quoted figure may straddle a line
     # break. Match against a whitespace-normalised copy rather than teaching
     # each pattern to expect newlines in arbitrary places.
-    text = " ".join(MANUSCRIPT.read_text(encoding="utf-8").split())
+    text = " ".join(manuscript_text().split())
     sweep = pd.read_parquet(DESIGN_SWEEP)
 
     bands = re.search(
@@ -688,7 +708,7 @@ def check_draw_sensitivity_grid() -> list[str]:
     plotted whatever was there. The count is cheap to check, so it is.
     """
     failures: list[str] = []
-    text = " ".join(MANUSCRIPT.read_text(encoding="utf-8").split())
+    text = " ".join(manuscript_text().split())
     table = pd.read_parquet(DRAW_SENSITIVITY)
 
     claimed = re.search(r"four chains, six seeds each, (\d+) fits", text)

@@ -338,9 +338,17 @@ def test_supplementary_figures_are_numbered_once_each_and_in_order() -> None:
     import re
     from pathlib import Path
 
+    from sieve.docx_text import read_docx_text
+
     docs = Path(__file__).resolve().parent.parent / "docs"
     doc = (docs / "MANUSCRIPT.md").read_text()
-    supp = (docs / "SUPPLEMENTARY.md").read_text()
+    # The supplementary document is now only a Word file: its Markdown
+    # source has been removed. Its text comes back one line per
+    # paragraph, so the line-anchored patterns below still hold -- with
+    # the bold markers gone, which is why the caption pattern no longer
+    # requires them. What this test pins is the numbering scheme, not
+    # the weight of the type.
+    supp = read_docx_text(docs / "SUPPLEMENTARY.docx")
 
     # One spelling only, in both documents. The other created the collision.
     assert "Supplementary Figure" not in doc
@@ -349,7 +357,7 @@ def test_supplementary_figures_are_numbered_once_each_and_in_order() -> None:
     # The legends live in the supplementary document, in order, and nowhere
     # else: a legend left behind in the manuscript would be a second copy
     # free to drift from this one.
-    captions = re.findall(r"^\*\*Figure (S\d+) \u2014 ", supp, re.M)
+    captions = re.findall(r"^\*{0,2}Figure (S\d+) \u2014 ", supp, re.M)
     assert captions == ["S1", "S2", "S3", "S4"], captions
     assert not re.findall(r"^\*\*Figure S\d+ \u2014 ", doc, re.M)
 
@@ -514,7 +522,9 @@ def test_panel_d_draws_the_grid_whenever_any_deposit_has_one():
         "a deposit has a draw-sensitivity grid but the combined report's "
         "panel d did not draw it")
 
-    doc = (root / "docs" / "FRONTIERS_MANUSCRIPT.md").read_text()
+    from sieve.docx_text import read_docx_text
+
+    doc = read_docx_text(root / "docs" / "FRONTIERS_MANUSCRIPT.docx")
     grid = pd.read_parquet(tables / "Figure5d_draw_sensitivity.parquet")
     # The legend's two headline counts must match the panel's own data.
     assert str(len(grid)) in doc, f"{len(grid)} fits not stated in the legend"
