@@ -31,13 +31,11 @@ For library *l* and lineage unit *v*:
 $$Y_{lv} \sim \mathrm{Bernoulli}(p_{lv})$$
 
 $$
-\mathrm{logit}(p_{lv}) = \alpha
-+ a_{f(v)} + a_v
-+ \beta_U U_l
-+ b_{h(l)} + \kappa_{h(l),f(v)} + c_{t(l)}
-+ g_{r(l)} + s_{\mathrm{batch}(l)}
-+ \gamma_D \log D_l + \gamma_N \log N_l + \gamma_T T_l
-+ \boldsymbol{\theta}^\top E_l
+\begin{aligned}
+\mathrm{logit}(p_{lv}) &= \alpha + a_{f(v)} + a_v + \beta_U U_l \\
+ &\quad + b_{h(l)} + \kappa_{h(l),f(v)} + c_{t(l)} + g_{r(l)} + s_{\mathrm{batch}(l)} \\
+ &\quad + \gamma_D \log D_l + \gamma_N \log N_l + \gamma_T T_l + \boldsymbol{\theta}^\top E_l
+\end{aligned}
 $$
 
 | Term | Meaning |

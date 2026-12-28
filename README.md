@@ -27,6 +27,70 @@ comparison is standardized to the same host species, tissues, sequencing
 effort and sampling design — and which host species are expected to co-detect
 the same lineages under that common design?
 
+### What that question is, and is not
+
+It is a question about **detection probability in a sequencing library**, not
+about infection prevalence in an animal. The unit is a library × lineage cell:
+*was this lineage found in this library, given that this library was screened
+for it at adequate depth?* Prevalence in a host population is a different
+quantity, and a virome deposit generally cannot support it — pooled libraries
+are not independently sampled animals, and the number of animals behind a
+detection is often unrecorded.
+
+Each clause in the question is there because the literature it speaks to
+makes it necessary:
+
+- **"between human-settlement and wild habitats"** — the expectation under
+  test. Zoonotic host diversity is higher in human-dominated ecosystems
+  ([Gibb et al., *Nature* 2020](https://doi.org/10.1038/s41586-020-2562-8)),
+  and the mammalian traits predicting spillover are themselves associated
+  with synanthropy ([Olival et al., *Nature*
+  2017](https://doi.org/10.1038/nature22975)). Virome surveys of game animals
+  and of urban rodents are routinely read against that expectation
+  ([He et al., *Cell* 2022](https://doi.org/10.1016/j.cell.2022.02.014);
+  [Xiang et al., *Commun Biol*
+  2026](https://doi.org/10.1038/s42003-026-10711-0)). Sieve asks whether the
+  deposits can actually carry that reading.
+
+- **"standardized to the same host species, tissues, sequencing effort and
+  sampling design"** — without this the contrast is not interpretable. A
+  habitat difference in raw detection rate is equally consistent with a
+  difference in which species were caught, which tissues were sequenced, or
+  how deeply. The standardization is g-computation over a common covariate
+  distribution ([Robins, *Math Model*
+  1986](https://doi.org/10.1016/0270-0255(86)90088-6); [Hernán & Robins,
+  *Causal Inference: What If*,
+  2020](https://miguelhernan.org/whatifbook)), which is why the estimand is
+  an average difference at a *new* site and batch rather than a raw
+  group contrast. It remains an observational association, not a causal
+  effect of urbanization.
+
+- **"the probability of detecting"** — this presupposes a denominator. A
+  detection matrix holding only positives cannot support a probability,
+  because every unobserved cell is consistent both with a true negative and
+  with a cell that was never screened. This is the decisive practical
+  constraint on reuse, and it is a property of how a dataset was deposited,
+  fixed at deposition and unrecoverable afterwards. Unbiased metagenomic
+  sequencing has made these surveys routine ([Zhang et al., *Cell*
+  2018](https://doi.org/10.1016/j.cell.2018.02.043)), but routine sequencing
+  does not produce a recoverable denominator.
+
+- **"which host species are expected to co-detect the same lineages"** — the
+  second half is a prediction under the fitted model, not an observed
+  network. Atlases such as [VIRION](https://doi.org/10.1128/mbio.02985-21)
+  record host–virus pairs that *have been observed*; the quantity here is
+  expected co-detection under a common sampling design, which is what makes
+  observed and unobserved pairs comparable.
+
+The design that makes this answerable is visible in environmental
+metatranscriptomics, where the exposure contrast is a sampling variable from
+the outset and every sequenced unit carries the setting it came from
+([Gao et al., *Nat Commun*
+2026](https://doi.org/10.1038/s41467-026-73605-z)). Animal-host surveys are
+where the gradient matters most for spillover ([Plowright et al., *Nat Rev
+Microbiol* 2017](https://doi.org/10.1038/nrmicro.2017.45)), and they are
+where that property is most often missing.
+
 ## What Sieve does not claim
 
 These limits are enforced in code, not only in prose. They appear in the QC
@@ -174,6 +238,87 @@ sieve engines
 
 ---
 
+## Demo
+
+One command, no downloads, no credentials, about a minute on a laptop. This
+is the same path CI runs on every push, so if it works here it works there.
+
+```bash
+bin/run_synthetic_pipeline.sh results/demo
+```
+
+It walks all nine stages and prints each as it goes:
+
+```
+=== Sieve synthetic pipeline -> results/demo ===
+--- 01 acquire (synthetic, offline) ---
+--- 02 harmonize ---
+--- 03 QC gates ---
+--- 04 detection matrix ---
+--- 05 Bayesian inference ---
+--- 06 connectivity ---
+--- 07 validation ---
+--- 08 evolution (no sequences supplied: expect a documented exclusion) ---
+--- 09 manuscript outputs ---
+=== done ===
+SYNTHETIC DATA — these outputs validate software only.
+```
+
+When it finishes, `results/demo/` holds the full artifact set the real
+analysis produces:
+
+| Path | What is in it |
+| --- | --- |
+| `figures/` | Figures 1–5 as PDF, PNG and SVG, plus a `_notes.json` per figure |
+| `tables/` | The source table behind every panel, one parquet each |
+| `qc/` | The seven-gate verdict, per deposit, with margins |
+| `bayesian/` | Posterior summaries and a `run_record_*.json` per fit |
+| `validation/` | Held-out calibration and leave-one-library-out CV |
+| `connectivity/` | Expected co-detection between host species |
+| `manuscript/` | Assembled figure legends and manuscript tables |
+
+Every panel is watermarked **SYNTHETIC** and every table and legend says so.
+These outputs validate the software; they are not results about any real
+deposit, and the pipeline will not let them be presented as such.
+
+Two things worth noticing in the log, because both are the pipeline working
+as designed rather than failing:
+
+- **Stage 08 reports a documented exclusion.** No sequences are supplied in
+  the demo, so the evolutionary analyses have nothing to run on and say so
+  rather than emitting an empty result.
+- **Stage 05 prints convergence warnings.** The demo samples 300 draws over
+  2 chains to stay fast, which is below what the convergence floors want:
+
+  ```
+  WARN M0 convergence: max R-hat 1.020 exceeds 1.01 (worst parameter: sigma_virus_family)
+  WARN M0 convergence: minimum bulk ESS 91 below 400
+  ```
+
+  The diagnostics are reported rather than suppressed, and they are recorded
+  in the run record. Raise them with `SIEVE_DRAWS`, `SIEVE_TUNE` and
+  `SIEVE_CHAINS` if you want a quiet run:
+
+  ```bash
+  SIEVE_DRAWS=1000 SIEVE_TUNE=1000 SIEVE_CHAINS=4 bin/run_synthetic_pipeline.sh results/demo
+  ```
+
+The same demo runs under Nextflow, if you would rather exercise the workflow
+engine than the CLI:
+
+```bash
+nextflow run . -profile test
+```
+
+To change the size of the synthetic deposit — 90 libraries and 24 viruses by
+default:
+
+```bash
+bin/run_synthetic_pipeline.sh results/demo 200 48
+```
+
+---
+
 ## Running on real data
 
 The real analysis is intentionally **not** a single command, because step 2
@@ -261,9 +406,12 @@ For library *l* and viral lineage unit *v*:
 
 $$Y_{lv} \sim \mathrm{Bernoulli}(p_{lv})$$
 
-$$\mathrm{logit}(p_{lv}) = \alpha + a_{f(v)} + a_v + \beta_U U_l + b_{h(l)}
-+ \kappa_{h(l),f(v)} + c_{t(l)} + g_{r(l)}
-+ \gamma_D \log D_l + \gamma_N \log N_l + \gamma_T T_l + \boldsymbol{\theta}^\top E_l$$
+$$
+\begin{aligned}
+\mathrm{logit}(p_{lv}) &= \alpha + a_{f(v)} + a_v + \beta_U U_l + b_{h(l)} + \kappa_{h(l),f(v)} \\
+ &\quad + c_{t(l)} + g_{r(l)} + \gamma_D \log D_l + \gamma_N \log N_l + \gamma_T T_l + \boldsymbol{\theta}^\top E_l
+\end{aligned}
+$$
 
 Viral family and lineage effects, host and tissue effects, a
 shrinkage-regularized host-by-family interaction, site and batch effects,

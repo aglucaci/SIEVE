@@ -878,9 +878,17 @@ def figure2(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
         y = np.arange(len(ov))
         ax.barh(y, ov["pct_in_both"], color=ov["colour"], height=0.5)
         ax.axvline(floor_pct, color="#999999", linewidth=0.9, linestyle="--")
-        ax.annotate(f"G5 floor {floor_pct:.0f}%", xy=(floor_pct, -0.55),
-                    fontsize=5, color="#50646C", ha="center", va="bottom",
-                    annotation_clip=False)
+        # Anchored in the x-axis transform -- x in data units, y as a
+        # fraction of the axes -- so the label sits inside the panel just
+        # above the top bar. Placing it at a data y of -0.55 with clipping
+        # off put it outside the axes entirely: in the assembled figure this
+        # panel is top-right, so the label was drawn up beside the figure
+        # title, detached from the line it annotates. An axes-fraction
+        # anchor is also immune to the invert_yaxis() below, which flips
+        # what "above" means in data coordinates.
+        ax.annotate(f"G5 floor {floor_pct:.0f}%",
+                    xy=(floor_pct, 0.98), xycoords=ax.get_xaxis_transform(),
+                    fontsize=5, color="#50646C", ha="center", va="top")
         ax.set_yticks(y)
         ax.set_yticklabels(ov["dataset"], fontsize=5.5)
         for label, colour in zip(ax.get_yticklabels(), ov["colour"]):
