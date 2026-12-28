@@ -166,7 +166,7 @@ discovery → download → harmonize → QC gates ─┬─ pass → inference �
 ## Quick start
 
 ```bash
-git clone https://github.com/aglucaci/Sieve.git
+git clone https://github.com/aglucaci/SIEVE.git
 cd Sieve
 ```
 

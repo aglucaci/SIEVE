@@ -1382,7 +1382,7 @@ the Shandong strata.
 ## Data and code availability
 
 All analysis code, gate thresholds, contrast declarations, priors and run
-records are in the project repository, https://github.com/aglucaci/Sieve,
+records are in the project repository, https://github.com/aglucaci/SIEVE,
 released under the MIT licence. The figure set is built in one pass over
 every deposit,
 

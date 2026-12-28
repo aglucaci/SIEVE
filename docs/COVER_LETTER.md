@@ -167,7 +167,9 @@ ORCID 0000-0002-6632-6156
    Still absent: a department or division line, if the journal requires
    one.
 
-5. **Repository.** Renamed to `aglucaci/Sieve` on 2026-12-19 so the code and
-   the project share a name; the old `aglucaci/EvoNexus` URL 301-redirects and
-   git clones through it still resolve. The manuscript's data availability
-   statement names https://github.com/aglucaci/Sieve directly.
+5. **Repository.** Renamed from `aglucaci/EvoNexus` to `aglucaci/Sieve` on
+   2026-12-19 so the code and the project share a name, and to
+   `aglucaci/SIEVE` on 2026-12-28. Both earlier URLs 301-redirect and git
+   clones through either still resolve. The manuscript's data availability
+   statement names https://github.com/aglucaci/SIEVE directly, so a reviewer
+   following it is not sent through a redirect.

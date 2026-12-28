@@ -42,7 +42,7 @@ all = ["sieve[bayes,docs,dev]"]
 sieve = "sieve.cli:main"
 
 [project.urls]
-Source = "https://github.com/aglucaci/Sieve"
+Source = "https://github.com/aglucaci/SIEVE"
 # PEP 621 gives an author a name and an email and nothing else, so the ORCID
 # goes here. CITATION.cff carries it in its own `orcid:` field, which is
 # what citation tooling actually reads.

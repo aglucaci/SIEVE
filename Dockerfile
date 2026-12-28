@@ -16,7 +16,7 @@ FROM mambaorg/micromamba:1.5.8
 
 LABEL org.opencontainers.image.title="Sieve" \
       org.opencontainers.image.description="Evolutionary and ecological networks of viral host sharing in small mammals" \
-      org.opencontainers.image.source="https://github.com/aglucaci/Sieve" \
+      org.opencontainers.image.source="https://github.com/aglucaci/SIEVE" \
       org.opencontainers.image.licenses="MIT"
 
 USER root
