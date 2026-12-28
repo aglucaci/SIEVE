@@ -40,6 +40,7 @@ from sieve.bayesian.diagnostics import convergence_report  # noqa: E402
 from sieve.bayesian.fit import fit_model  # noqa: E402
 from sieve.core.config import load_config, resolve_variant  # noqa: E402
 from sieve.core.io import read_table  # noqa: E402
+from sieve.core.run_record import record_environment  # noqa: E402
 
 DRAWS_GRID = [250, 500, 1000, 2000]
 SEEDS = [20250101, 20250202, 20250303, 20250404]
@@ -109,10 +110,16 @@ def main() -> int:
     table = pd.DataFrame(rows)
     out = root / "bayesian" / "draw_sensitivity.parquet"
     table.to_parquet(out, index=False)
+    # This table is the whole evidence for section 3.6 -- that the one
+    # apparent positive was a property of the sampler and not of the data --
+    # and it is read by Figure 5D. It built its record by hand and recorded no
+    # provenance, so nothing beside it could say which code produced it.
     record = {
         "synthetic": False,
         "dataset": args.dataset,
         "model": model,
+        "sieve_version": __import__("sieve").__version__,
+        "environment": record_environment(),
         "draws_grid": list(args.draws),
         "seeds": list(args.seeds),
         "chains": args.chains,

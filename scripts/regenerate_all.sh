@@ -64,6 +64,14 @@ step "Xiang 2026 - bayesian"
 sieve bayesian --frame "$XI/matrix/analysis_frame_lineage.parquet" \
                --processed-dir "$XI/processed" --out-dir "$XI/bayesian" --cores 1
 
+# Section 3.6 rests entirely on this table, and Figure 5D plots it, but the
+# pass never produced it: on a fresh clone the reporting stage would have found
+# no draw_sensitivity.parquet and dropped the panel. It succeeded here only
+# because an older run had left the file on disk. 24 fits of the Xiang model.
+step "draw sensitivity - is the Xiang exclusion a result or a sampler artefact?"
+"$PY" scripts/draw_sensitivity.py --dataset wuhan_shenzhen_megacities \
+      --cores 1 >/dev/null
+
 step "connectivity"
 sieve connectivity --frame "$HE/matrix/analysis_frame_lineage.parquet" \
                    --posterior-dir "$HE/bayesian" --out-dir "$HE/connectivity" --model M3
