@@ -357,9 +357,9 @@ def test_supplementary_figures_are_numbered_once_each_and_in_order() -> None:
     # The legends live in the supplementary document, in order, and nowhere
     # else: a legend left behind in the manuscript would be a second copy
     # free to drift from this one.
-    captions = re.findall(r"^\*{0,2}Figure (S\d+) \u2014 ", supp, re.M)
+    captions = re.findall(r"^\*{0,2}Figure (S\d+)\. ", supp, re.M)
     assert captions == ["S1", "S2", "S3", "S4"], captions
-    assert not re.findall(r"^\*\*Figure S\d+ \u2014 ", doc, re.M)
+    assert not re.findall(r"^\*\*Figure S\d+[.,:\u2014] ", doc, re.M)
 
     # Each must still be cited in the manuscript body, before the pointer
     # to the supplementary document, in the order a reader meets them.
@@ -449,7 +449,7 @@ def test_every_figure_is_embedded_beside_its_own_legend() -> None:
     root = Path(__file__).resolve().parent.parent
     # The prefix each picture's following paragraph must carry. The live
     # submission writes its legends in the Frontiers form, "FIGURE 1 | ",
-    # and the archived draft in the Markdown build's form, "Figure 1 \u2014 ",
+    # and the archived draft in the Markdown build's form, "Figure 1. ",
     # so the expectation is the whole prefix rather than the label alone.
     # FRONTIERS_MANUSCRIPT is the document a reviewer receives, and it was
     # the one this check did not cover while it named the draft instead.
@@ -457,12 +457,12 @@ def test_every_figure_is_embedded_beside_its_own_legend() -> None:
                 ["FIGURE 1 | ", "FIGURE 2 | ", "FIGURE 3 | ",
                  "FIGURE 4 | ", "FIGURE 5 | "],
                 "docs/archive/MANUSCRIPT.docx":
-                ["Figure 1 \u2014 ", "Figure 2 \u2014 ", "Figure 3 \u2014 ",
-                 "Figure 4 \u2014 ", "Figure 5 \u2014 "],
+                ["Figure 1. ", "Figure 2. ", "Figure 3. ",
+                 "Figure 4. ", "Figure 5. "],
                 # S2 was never generated, so it has a legend and no picture.
                 "docs/SUPPLEMENTARY.docx":
-                ["Figure S1 \u2014 ", "Figure S3 \u2014 ",
-                 "Figure S4 \u2014 "]}
+                ["Figure S1. ", "Figure S3. ",
+                 "Figure S4. "]}
     for name, want in expected.items():
         path = root / name
         assert path.exists(), name

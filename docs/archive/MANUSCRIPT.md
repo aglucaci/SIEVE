@@ -1242,7 +1242,7 @@ the third.
 
 ![Figure 1](figures/inline/Figure1.png)
 
-**Figure 1, The result.**
+**Figure 1. The result.**
 (a) Standardized habitat contrasts for all five deposits against zero. He,
 agricultural minus wild: 0.0045 (95% HDI −0.0082, 0.0157), p_direction 0.782.
 Xiang, settlement minus greenspace: 0.0590 (−0.0120, 0.1268), p_direction
@@ -1275,7 +1275,7 @@ across 206; Xiang from 2,380 across 68 to 1,575 across 45, and to 703 across
 
 ![Figure 2](figures/inline/Figure2.png)
 
-**Figure 2, Is the comparison admissible?** Sun's deposit is named in every
+**Figure 2. Is the comparison admissible?** Sun's deposit is named in every
 caption rather than dropped: as a table of habitat strata it has no libraries,
 so it can populate no panel here.
 (a) Site geography for every deposit that published coordinates. Xiang's 68
@@ -1297,7 +1297,7 @@ bracketed.
 
 ![Figure 3](figures/inline/Figure3.png)
 
-**Figure 3, How the estimate is built.**
+**Figure 3. How the estimate is built.**
 (a) Unadjusted per-library detection rates at each deposit's own poles.
 (b) The estimand itself: each deposit's posterior for its standardized
 habitat difference after g-computation to a common reference population at a
@@ -1317,7 +1317,7 @@ nothing. He: M0 −922.12, M1 −886.82, M2 −886.46, M3 −794.59; site alone 
 
 ![Figure 4](figures/inline/Figure4.png)
 
-**Figure 4, What could explain it away?**
+**Figure 4. What could explain it away?**
 (a) Every prior variant and restriction that could be fitted, in all five
 deposits: 29 rows over 5 deposits, grouped and coloured by deposit
 and separated by a rule. Each deposit is drawn against its own habitat poles,
@@ -1350,7 +1350,7 @@ so the rows above are not read as covering it.
 
 ![Figure 5](figures/inline/Figure5.png)
 
-**Figure 5, Is the model itself trustworthy?**
+**Figure 5. Is the model itself trustworthy?**
 (a) Convergence at the configured settings, every model of every deposit:
 9 fits, grouped by deposit. He M0, M1 and M3 pass; He M2 fails on R̂
 1.0122 against the 1.01 threshold despite clearing ESS, and is drawn in the
