@@ -104,6 +104,27 @@ def _grid(fig: plt.Figure, hspace: float = 0.55, wspace: float = 0.40) -> GridSp
                     top=0.925, bottom=0.075, left=0.105, right=0.965)
 
 
+def _grid_tall_left(fig: plt.Figure, rows: int = 3,
+                    hspace: float = 0.75, wspace: float = 0.42) -> GridSpec:
+    """A tall left column beside a stack of short right-hand panels.
+
+    Figure 4's panel a is a forest plot of every fitted variant -- 35 rows at
+    the time of writing -- and the square 2x2 grid gave it a quarter of the
+    canvas while giving a two-row panel the same. Worse, the fourth cell held
+    a restriction that could not be fitted, so a quarter of the figure was a
+    dashed box with one line of text floating in the middle of it. Here panel
+    a spans the whole left column and the small panels stack on the right,
+    each in a box the size of what it draws.
+    """
+    if _drawing_annotations():
+        return GridSpec(rows, 2, figure=fig, hspace=hspace, wspace=wspace,
+                        width_ratios=[1.5, 1], height_ratios=[1, 1, 0.7],
+                        top=0.845, bottom=0.145, left=0.105, right=0.965)
+    return GridSpec(rows, 2, figure=fig, hspace=min(hspace, 0.45), wspace=wspace,
+                    width_ratios=[1.5, 1], height_ratios=[1, 1, 0.7],
+                    top=0.925, bottom=0.075, left=0.105, right=0.965)
+
+
 def _takeaway(fig: plt.Figure, text: str) -> None:
     """The figure's single conclusion, in plain language, above the panels.
 
@@ -1282,7 +1303,7 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
     exposed, reference = store.contrast_levels()
     accent = palette.get("accent", "#2A9D8F")
     fig = _new_figure(style)
-    gs = _grid(fig)
+    gs = _grid_tall_left(fig)
     sources: dict[str, pd.DataFrame] = {"Figure4a_sensitivity": sensitivity}
 
     ok_rows = sensitivity[sensitivity["status"] == "ok"].copy()
@@ -1326,7 +1347,7 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
         ax.set_yticklabels([_pretty_variant(e[0]) for e in entries], fontsize=6)
         # Two rows in a tall panel otherwise sit pinned to its top and bottom
         # edges, which reads as missing data. Pad the axis so they group.
-        ax.set_ylim(len(entries) - 0.5 + 0.9, -0.5 - 0.9)
+        ax.set_ylim(len(entries) - 0.5 + 0.45, -0.5 - 0.45)
         ax.set_xlabel(f"{exposed.capitalize()} \u2212 {reference}")
         ax.set_title(title, fontsize=7)
         _caption(ax, "If the restricted estimate sits near the unrestricted one,\n"
@@ -1338,8 +1359,8 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
             ax.text(0.02, 0.1, f"{variant} not estimable", transform=ax.transAxes,
                     fontsize=5.5, color="#E76F51")
 
-    # (a) everything, against zero
-    ax = fig.add_subplot(gs[0, 0])
+    # (a) everything, against zero, down the whole left column
+    ax = fig.add_subplot(gs[:, 0])
     _panel_label(ax, "a")
     if len(pooled_rows):
         y = np.arange(len(pooled_rows))
@@ -1383,19 +1404,15 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
     _against_baseline(ax, "overlap_only",
                       "Is it a between-species comparison?", "Figure4b_overlap")
 
-    ax = fig.add_subplot(gs[1, 0])
+    ax = fig.add_subplot(gs[1, 1])
     _panel_label(ax, "c")
     _against_baseline(ax, "depth_matched",
                       "Is it sequencing effort?", "Figure4c_depth")
 
     # (d) what could not be run, and why
-    ax = fig.add_subplot(gs[1, 1])
+    ax = fig.add_subplot(gs[2, 1])
     _panel_label(ax, "d")
-    ax.set_xticks([])
-    ax.set_yticks([])
-    for spine in ax.spines.values():
-        spine.set_color("#C9C9C9")
-        spine.set_linestyle((0, (3, 3)))
+    ax.axis("off")
     if len(absent):
         lines = [f"{_pretty_variant(r['variant'])}: "
                  f"{r.get('reason') or 'not estimable'}"
@@ -1403,15 +1420,20 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
         sources["Figure4d_absent"] = absent
     else:
         lines = ["every declared restriction was estimable"]
-    ax.text(0.5, 0.74, "Not estimable", fontsize=8.5, va="center", ha="center",
+    # One bordered block that hugs its own text. The panel used to be a
+    # dashed rectangle the size of a quarter of the figure with two short
+    # lines floating in the middle of it, which read as a missing panel
+    # rather than as a reported result.
+    body = "\n".join("\n".join(textwrap.wrap(line, width=34) or [line])
+                     for line in lines)
+    ax.text(0.5, 0.62, "Not estimable", fontsize=7.5, va="bottom", ha="center",
             weight="bold", color=palette.get("settlement", "#E76F51"),
             transform=ax.transAxes)
-    y = 0.60
-    for line in lines:
-        wrapped = textwrap.wrap(line, width=44) or [line]
-        ax.text(0.5, y, "\n".join(wrapped), fontsize=6.4, va="top", ha="center",
-                color="#3A3A3A", transform=ax.transAxes, linespacing=1.5)
-        y -= 0.07 * len(wrapped) + 0.04
+    ax.text(0.5, 0.52, body, fontsize=6.2, va="top", ha="center",
+            color="#3A3A3A", transform=ax.transAxes, linespacing=1.45,
+            bbox={"boxstyle": "round,pad=0.5", "facecolor": "#FFFFFF",
+                  "edgecolor": "#C9C9C9", "linestyle": (0, (3, 3)),
+                  "linewidth": 0.7})
     _caption(ax, "An omitted analysis is not a passed one. These are named so the\n"
                  "panels above are not read as covering them: a restriction that\n"
                  "leaves no data cannot rule anything in or out.")
