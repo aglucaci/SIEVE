@@ -290,8 +290,8 @@ stopped by one:
 
 | | G4 Exposure | G5 Overlap | verdict |
 |---|---|---|---|
-| He 2022, agricultural vs wild | pass (175 / 31 libraries | **fail**) 29.1% of libraries in overlap-supported species, against a 30% floor | STOP |
-| Xiang 2026, settlement vs greenspace | **fail**, 7 greenspace libraries against a floor of 15; 66.2% habitat-classified against 70% |, | STOP |
+| He 2022, agricultural vs wild | pass: 175 / 31 libraries | **fail**: 29.1% of libraries in overlap-supported species, against a 30% floor | STOP |
+| Xiang 2026, settlement vs greenspace | **fail**: 7 greenspace libraries against a floor of 15; 66.2% habitat-classified against 70% | n/a | STOP |
 
 `primary_model_allowed` is `false` for both, so the pipeline routes to the
 descriptive branch and no habitat effect is claimed. Neither threshold was
