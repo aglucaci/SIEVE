@@ -341,7 +341,7 @@ def test_supplementary_figures_are_numbered_once_each_and_in_order() -> None:
     from sieve.docx_text import read_docx_text
 
     docs = Path(__file__).resolve().parent.parent / "docs"
-    doc = (docs / "MANUSCRIPT.md").read_text()
+    doc = (docs / "archive" / "MANUSCRIPT.md").read_text()
     # The supplementary document is now only a Word file: its Markdown
     # source has been removed. Its text comes back one line per
     # paragraph, so the line-anchored patterns below still hold -- with
@@ -447,11 +447,22 @@ def test_every_figure_is_embedded_beside_its_own_legend() -> None:
     from pathlib import Path
 
     root = Path(__file__).resolve().parent.parent
-    expected = {"docs/MANUSCRIPT.docx": ["Figure 1", "Figure 2", "Figure 3",
-                                         "Figure 4", "Figure 5"],
+    # The prefix each picture's following paragraph must carry. The live
+    # submission writes its legends in the Frontiers form, "FIGURE 1 | ",
+    # and the archived draft in the Markdown build's form, "Figure 1 \u2014 ",
+    # so the expectation is the whole prefix rather than the label alone.
+    # FRONTIERS_MANUSCRIPT is the document a reviewer receives, and it was
+    # the one this check did not cover while it named the draft instead.
+    expected = {"docs/FRONTIERS_MANUSCRIPT.docx":
+                ["FIGURE 1 | ", "FIGURE 2 | ", "FIGURE 3 | ",
+                 "FIGURE 4 | ", "FIGURE 5 | "],
+                "docs/archive/MANUSCRIPT.docx":
+                ["Figure 1 \u2014 ", "Figure 2 \u2014 ", "Figure 3 \u2014 ",
+                 "Figure 4 \u2014 ", "Figure 5 \u2014 "],
                 # S2 was never generated, so it has a legend and no picture.
-                "docs/SUPPLEMENTARY.docx": ["Figure S1", "Figure S3",
-                                            "Figure S4"]}
+                "docs/SUPPLEMENTARY.docx":
+                ["Figure S1 \u2014 ", "Figure S3 \u2014 ",
+                 "Figure S4 \u2014 "]}
     for name, want in expected.items():
         path = root / name
         assert path.exists(), name
@@ -469,8 +480,8 @@ def test_every_figure_is_embedded_beside_its_own_legend() -> None:
                     followed.append(text)
                     break
         assert len(followed) == len(want), (name, len(followed), len(want))
-        for text, label in zip(followed, want):
-            assert text.startswith(f"{label} \u2014 "), (name, label, text[:40])
+        for text, prefix in zip(followed, want):
+            assert text.startswith(prefix), (name, prefix, text[:40])
 
         # Sized to the text block this build sets, not to pandoc's default.
         widths = {int(m.group(1)) for m in

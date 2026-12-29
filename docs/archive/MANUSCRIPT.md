@@ -1412,7 +1412,7 @@ absent from that folder and listed there as missing rather than present as
 a placeholder. It also writes `docs/figures/inline/`, the page-width copies
 the documents embed; those are tracked, the 400 dpi originals are not, and
 the vector PDFs beside them are the submission-grade copies.
-`python scripts/make_manuscript_docx.py` builds `docs/MANUSCRIPT.docx` and
+`python scripts/make_manuscript_docx.py` builds `docs/archive/MANUSCRIPT.docx` and
 `docs/SUPPLEMENTARY.docx` from the Markdown, and fails rather than
 publishing a document with a figure silently dropped.
 

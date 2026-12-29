@@ -519,7 +519,8 @@ The manuscript's prose is still checked. `scripts/verify_manuscript.py` and
 works in CI, where neither pandoc nor python-docx is installed. All nine
 checks run against the document a reviewer actually receives.
 
-`docs/MANUSCRIPT.md` is not one of these. It is the superseded earlier draft,
+`docs/archive/MANUSCRIPT.md` is not one of these. Everything under
+`docs/archive/` is out of the submission: the superseded earlier draft,
 banner-marked as such and kept as a record of what changed.
 
 ---

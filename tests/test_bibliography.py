@@ -299,7 +299,7 @@ def test_the_orcid_is_one_value_everywhere_and_checksums() -> None:
 
     # The cover letter is a Word file now -- its Markdown source was
     # removed -- so its ORCID is read out of the document itself.
-    for rel in ("docs/MANUSCRIPT.md", "docs/COVER_LETTER.docx",
+    for rel in ("docs/archive/MANUSCRIPT.md", "docs/COVER_LETTER.docx",
                 "CITATION.cff", "pyproject.toml"):
         text = (read_docx_text(root / rel) if rel.endswith(".docx")
                 else (root / rel).read_text())

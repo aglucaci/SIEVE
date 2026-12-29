@@ -32,7 +32,7 @@ Two consequences are worth stating plainly:
   directory and converting it, so the registry-to-table chain is intact and a
   hand edit to that `.docx` is lost at the next rebuild.
 
-`docs/MANUSCRIPT.md` is untouched: it is the superseded draft kept as a
+`docs/archive/MANUSCRIPT.md` is untouched: it is the superseded draft kept as a
 record, not a submission document, and still builds its own `.docx`.
 
 ### One command, and the restriction that never ran

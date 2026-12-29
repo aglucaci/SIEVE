@@ -36,9 +36,9 @@ from docx.shared import Inches, Pt, RGBColor
 #: config/screening_candidates.yaml by calling ``build`` below on a Markdown
 #: file it writes to a temporary directory and throws away.
 #:
-#: MANUSCRIPT.md stays: it is the superseded draft kept as a record, not a
-#: submission document.
-DOCUMENTS = ((Path("docs/MANUSCRIPT.md"), Path("docs/MANUSCRIPT.docx")),)
+#: MANUSCRIPT.md stays, under docs/archive/: it is the superseded draft kept
+#: as a record, not a submission document.
+DOCUMENTS = ((Path("docs/archive/MANUSCRIPT.md"), Path("docs/archive/MANUSCRIPT.docx")),)
 #: Image links are written relative to the Markdown file, but pandoc
 #: resolves them against the working directory, so it is told where to look.
 RESOURCE_PATH = Path("docs")
