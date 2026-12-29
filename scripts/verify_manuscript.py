@@ -826,6 +826,61 @@ def check_equivalence_bounds() -> list[str]:
     return failures
 
 
+# --------------------------------------------------------------------------
+# Check 11: section 3.5's continuation past 120 libraries per arm.
+# --------------------------------------------------------------------------
+
+EXTENDED_SWEEP = (ROOT / "results" / "simulation" / "extended"
+                  / "design.parquet")
+
+
+def extended_sweep_available() -> bool:
+    return EXTENDED_SWEEP.exists()
+
+
+def check_extended_power_figures() -> list[str]:
+    """The six percentages past the published grid must trace to their run.
+
+    These come from a separate sweep, written to its own directory so that
+    regenerating it cannot disturb the grid Figure S3 plots. A separate
+    artifact is also a second thing that can go stale behind the prose,
+    which is the failure this file exists to prevent, so the six figures
+    are pinned the same way the first grid's are.
+    """
+    failures: list[str] = []
+    text = " ".join(manuscript_text().split())
+    sweep = pd.read_parquet(EXTENDED_SWEEP)
+
+    for band, overlap in ((r"At 29% overlap the share of replicates excluding "
+                           r"zero runs (\d+)% at 240, (\d+)% at 480 and "
+                           r"(\d+)% at 960", 0.29),
+                          (r"At 80% overlap it runs (\d+)%, (\d+)% and "
+                           r"(\d+)%", 0.80)):
+        found = re.search(band, text)
+        if found is None:
+            failures.append(
+                f"section 3.5's {overlap:.0%}-overlap continuation sentence no "
+                f"longer matches the pattern this check reads; update the "
+                f"check with the prose")
+            continue
+        for value, n_arm in zip(found.groups(), (240, 480, 960)):
+            cell = sweep[(sweep["libraries_per_arm"] == n_arm)
+                         & (sweep["host_overlap_target"] == overlap)]
+            if cell.empty:
+                failures.append(
+                    f"prose quotes {n_arm} libraries per arm at "
+                    f"{overlap:.0%} overlap; the extended sweep has no such "
+                    f"cell")
+                continue
+            actual = float(cell["excludes_zero"].mean()) * 100.0
+            if abs(actual - int(value)) > 0.5:
+                failures.append(
+                    f"prose says {value}% at {n_arm} libraries per arm and "
+                    f"{overlap:.0%} overlap; the extended sweep holds "
+                    f"{actual:.1f}%")
+    return failures
+
+
 STATIC_CHECKS = (
     ("declared dimensions are delivered", check_declared_dimensions_are_delivered),
     ("unimplemented dimensions are disclosed", check_unimplemented_dimensions_are_disclosed),
@@ -855,6 +910,11 @@ DRAW_CHECKS = (
 EQUIVALENCE_CHECKS = (
     ("the bounds and exaggeration ratios trace to artifacts",
      check_equivalence_bounds),
+)
+
+EXTENDED_CHECKS = (
+    ("the continued power grid traces to its sweep",
+     check_extended_power_figures),
 )
 
 
@@ -905,6 +965,14 @@ def main() -> int:
             failures += found
     else:
         print("SKIP  equivalence checks (cross-deposit results not built here)")
+
+    if extended_sweep_available():
+        for label, check in EXTENDED_CHECKS:
+            found = check()
+            print(f"{'FAIL' if found else 'PASS'}  {label}")
+            failures += found
+    else:
+        print("SKIP  extended-sweep check (continuation grid not built here)")
 
     if failures:
         print(f"\n{len(failures)} failure(s):")
