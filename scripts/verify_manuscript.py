@@ -35,6 +35,7 @@ test_manuscript_claims.py`` runs the same functions under pytest.
 from __future__ import annotations
 
 import glob
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -738,6 +739,93 @@ def check_draw_sensitivity_grid() -> list[str]:
     return failures
 
 
+# --------------------------------------------------------------------------
+# Check 10: section 3.12 quotes an equivalence bound per deposit, and
+# section 3.4 quotes exaggeration ratios. Both are read off artifacts.
+# --------------------------------------------------------------------------
+
+EQUIVALENCE = ROOT / "results" / "cross_deposit" / "equivalence.json"
+DESIGN_ERRORS = ROOT / "results" / "simulation" / "design_errors.json"
+
+#: The deposit each name in section 3.12 stands for. The prose names first
+#: authors and the artifacts name directories, and nothing else in the
+#: repository carries that mapping, so it is written down here rather than
+#: inferred from a substring that would silently match the wrong row.
+BOUND_NAMES = {
+    "He": "he2022_game_animals",
+    "Xiang": "wuhan_shenzhen_megacities",
+    "Sun": "shandong_vector_surveillance",
+    "Guillebaud": "cambodia_rodent_interfaces",
+    "Dubrulle": "madagascar_marojejy_landuse",
+}
+
+
+def equivalence_available() -> bool:
+    return EQUIVALENCE.exists() and DESIGN_ERRORS.exists()
+
+
+def check_equivalence_bounds() -> list[str]:
+    """Every bound and exaggeration ratio in the prose must be recomputable.
+
+    These numbers were written into the manuscript from a single run of
+    scripts/analyze_equivalence.py and scripts/analyze_design_errors.py. A
+    refit, a changed prior or another deposit reaching a model moves them,
+    and nothing about the sentences would look wrong afterwards: "bounded
+    at 0.0136" reads exactly the same whether or not it is still true. So
+    each is checked against the artifact it came from, to the precision the
+    prose states it at.
+    """
+    failures: list[str] = []
+    text = " ".join(manuscript_text().split())
+    bounds = {r["deposit"]: r["equivalence_bound_95"]
+              for r in json.loads(EQUIVALENCE.read_text())["deposits"]}
+
+    claimed = re.search(
+        r"the bounds are ([\d.]+) for He, ([\d.]+) for Xiang, "
+        r"([\d.]+) for Sun, ([\d.]+) for Guillebaud and "
+        r"([\d.]+) for Dubrulle", text)
+    if claimed is None:
+        failures.append(
+            "section 3.12's list of equivalence bounds no longer matches the "
+            "pattern this check reads; update the check with the prose")
+    else:
+        for value, name in zip(claimed.groups(), BOUND_NAMES):
+            key = BOUND_NAMES[name]
+            if key not in bounds:
+                failures.append(
+                    f"section 3.12 quotes a bound for {name}, but "
+                    f"equivalence.json holds no {key}")
+                continue
+            want = round(bounds[key], len(value.split(".")[1]))
+            if abs(float(value) - want) > 1e-9:
+                failures.append(
+                    f"section 3.12 says {name} is bounded at {value}; "
+                    f"equivalence.json gives {want}")
+
+    cells = {(c["beta_U_true"], c["libraries_per_arm"],
+              c["host_overlap_target"]): c
+             for c in json.loads(DESIGN_ERRORS.read_text())["cells"]}
+    ratios = re.search(
+        r"mean absolute effect ([\d.]+) times the truth", text)
+    if ratios is None:
+        failures.append(
+            "section 3.4's exaggeration sentence no longer matches the "
+            "pattern this check reads; update the check with the prose")
+    else:
+        cell = cells.get((0.35, 30, 0.29))
+        if cell is None or cell.get("type_m") is None:
+            failures.append(
+                "section 3.4 quotes an exaggeration ratio at 30 libraries "
+                "per arm and 29% overlap; design_errors.json has no such cell")
+        else:
+            want = round(cell["type_m"], 2)
+            if abs(float(ratios.group(1)) - want) > 1e-9:
+                failures.append(
+                    f"section 3.4 says the exaggeration is "
+                    f"{ratios.group(1)}; design_errors.json gives {want}")
+    return failures
+
+
 STATIC_CHECKS = (
     ("declared dimensions are delivered", check_declared_dimensions_are_delivered),
     ("unimplemented dimensions are disclosed", check_unimplemented_dimensions_are_disclosed),
@@ -762,6 +850,11 @@ SWEEP_CHECKS = (
 
 DRAW_CHECKS = (
     ("section 3.6's fit count matches its table", check_draw_sensitivity_grid),
+)
+
+EQUIVALENCE_CHECKS = (
+    ("the bounds and exaggeration ratios trace to artifacts",
+     check_equivalence_bounds),
 )
 
 
@@ -804,6 +897,14 @@ def main() -> int:
             failures += found
     else:
         print("SKIP  draw-sensitivity check (table not built in this checkout)")
+
+    if equivalence_available():
+        for label, check in EQUIVALENCE_CHECKS:
+            found = check()
+            print(f"{'FAIL' if found else 'PASS'}  {label}")
+            failures += found
+    else:
+        print("SKIP  equivalence checks (cross-deposit results not built here)")
 
     if failures:
         print(f"\n{len(failures)} failure(s):")
