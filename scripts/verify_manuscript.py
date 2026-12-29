@@ -236,7 +236,10 @@ _PROSE_CLAIMS: dict[str, str] = {
         r"variants were attempted across the five deposits: "
         r"([A-Za-z\-]+|\d+) were fitted"
     ),
-    "not_estimable": r"were fitted and ([A-Za-z\-]+|\d+)\s*[\u2014-]\s*no-pools",
+    # The separator is open: the manuscript once wrote this apposition
+    # with an em dash and now writes it as a parenthesis, and either is
+    # the same claim. Only the count is pinned.
+    "not_estimable": r"were fitted and ([A-Za-z\-]+|\d+)\s*[\u2014\-(,:]\s*no-pools",
     "figure4a_rows": r"(\d+) rows over \d+\s*deposits",
     "figure4a_deposits": r"\d+ rows over (\d+)\s*deposits",
     "candidates_screened": r"([A-Za-z\-]+) candidates were screened",
