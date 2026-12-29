@@ -482,7 +482,7 @@ def test_an_unrecognised_lineage_type_is_not_read_as_viral():
 
 def test_a_non_viral_panel_cannot_reach_tier1_even_when_all_else_passes():
     """kenya_laikipia_landuse: 884 animals, explicit denominators, paired
-    habitat arms, 12 host species across arms — and no viruses."""
+    habitat arms, 12 host species across arms, and no viruses."""
     assessed = assess_candidate(
         "kenya", _spec(lineages=0, lineage_type="non_viral", assayed_taxa=8)
     )

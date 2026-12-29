@@ -99,7 +99,7 @@ def run_bayesian(
         return {"status": "empty", "reason": "analysis frame is empty"}
 
     if skip_primary:
-        # A critical QC gate failed. Descriptive output only — and it says so.
+        # A critical QC gate failed. Descriptive output only, and it says so.
         descriptive = raw_detection_rates(frame)
         path = write_table(descriptive, out / "descriptive_detection_rates")
         write_json(
@@ -263,7 +263,7 @@ def run_bayesian(
         row = contrast["table"].iloc[2]
         record.note(
             f"{row['quantity']}: "
-            f"{row['mean']:.4f} [{row['hdi_95_low']:.4f}, {row['hdi_95_high']:.4f}] — "
+            f"{row['mean']:.4f} [{row['hdi_95_low']:.4f}, {row['hdi_95_high']:.4f}], "
             f"{ESTIMAND_CAVEAT}"
         )
     else:

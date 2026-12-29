@@ -91,7 +91,7 @@ def _render_report(report: GateReport, tables: dict[str, pd.DataFrame],
                    contrast: tuple[str, str] = ("settlement", "wild")) -> str:
     lines = ["# Sieve QC report", ""]
     if synthetic:
-        lines += ["> **SYNTHETIC DATA — software validation only. Not a scientific result.**", ""]
+        lines += ["> **SYNTHETIC DATA: software validation only. Not a scientific result.**", ""]
 
     verdict = "PASS" if report.primary_model_allowed else "STOP"
     lines += [
@@ -116,7 +116,7 @@ def _render_report(report: GateReport, tables: dict[str, pd.DataFrame],
     lines.append("")
 
     for r in report.results:
-        lines += [f"### {r.gate_id} — {r.name}", "", f"*{r.condition}*", ""]
+        lines += [f"### {r.gate_id}, {r.name}", "", f"*{r.condition}*", ""]
         lines.append(f"Status: **{r.status.upper()}**")
         lines.append("")
         if r.failures:

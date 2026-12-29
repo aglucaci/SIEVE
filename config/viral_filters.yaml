@@ -1,4 +1,4 @@
-# Sieve — eligibility rules for viral lineages and for detection calls.
+# Sieve, eligibility rules for viral lineages and for detection calls.
 
 schema_version: 1
 
@@ -97,9 +97,9 @@ effective_depth:
 # ---------------------------------------------------------------------------
 # Alternative lineage resolutions for the sensitivity analysis
 # ---------------------------------------------------------------------------
-# The A3 feasibility audit — which lineages can support a cross-host
+# The A3 feasibility audit, which lineages can support a cross-host
 # evolutionary comparison, and the Path A / Path B rule that follows from the
-# answer — is configured in `config/evolution.yaml` under `a3_audit`, next to
+# answer, is configured in `config/evolution.yaml` under `a3_audit`, next to
 # the selection eligibility criteria it depends on.
 
 reference_resolutions:
@@ -111,7 +111,7 @@ reference_resolutions:
 # Which two habitat levels the primary contrast compares
 # ---------------------------------------------------------------------------
 # `exposed` is coded U = 1, `reference` is U = 0. Libraries in any other
-# habitat category — including a third classified one — are excluded from the
+# habitat category (including a third classified one), are excluded from the
 # primary model rather than folded into a pole, and the exclusion is counted
 # in the ledger.
 #

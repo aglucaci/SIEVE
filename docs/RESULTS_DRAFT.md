@@ -1,4 +1,4 @@
-# Results — working draft
+# Results, working draft
 
 **Status: not a releasable result set.** Not, however, for the reason this
 draft first gave. Recalibrating the gate floors against the design sweep
@@ -48,7 +48,7 @@ the shipped estimand.
 > `docs/FIGURE_PLAN.md` for the skeleton and for the one panel that departs
 > from it.
 
-## Figure 1 — The result
+## Figure 1, The result
 
 Neither deposit can estimate the association this project was built to test,
 and neither contrast is distinguishable from zero.
@@ -79,9 +79,9 @@ assessable cells across 206; Xiang from 2,380 across 68 to 1,575 across 45,
 and to 703 cells across 37 libraries at lineage resolution. Habitat
 labelling is the lossy step in both.
 
-## Figure 2 — Is the comparison admissible?
+## Figure 2, Is the comparison admissible?
 
-**(a)** Libraries per habitat, with the unclassified fraction kept visible —
+**(a)** Libraries per habitat, with the unclassified fraction kept visible:
 the quantity behind Xiang's G4 warning.
 
 **(b)** The decisive panel. He: only *Erinaceus amurensis* and *Hystrix
@@ -95,9 +95,9 @@ detection arm is the ~3x shallower one, so the depth confound runs against
 the observed direction rather than producing it.
 
 **(d)** Site geography. He's deposit carries no usable coordinates, so this
-panel is empty for it — a gap in the deposit, not a failure of the figure.
+panel is empty for it, a gap in the deposit, not a failure of the figure.
 
-## Figure 3 — How the estimate is built
+## Figure 3, How the estimate is built
 
 **(a)** Unadjusted per-library detection rates, **(b)** the same quantity
 standardized by g-computation to a common reference population at a new site
@@ -113,9 +113,9 @@ would require M4 or M5.
 than habitat. He: M0 -922.12, M1 -886.82, M2 -886.46, M3 -794.59. Host and
 tissue buy 35 ELPD; **site alone buys 0.4; habitat plus host-by-family buys
 91.9.** Geography does not account for the structure. Xiang: M0 -184.45,
-M3 -182.10, difference 2.35 against dse 2.20 — not distinguishable.
+M3 -182.10, difference 2.35 against dse 2.20: not distinguishable.
 
-## Figure 4 — What could explain it away?
+## Figure 4, What could explain it away?
 
 **(a)** Every prior variant and restriction that could be fitted. Every
 restriction crosses zero for both deposits. **One prior variant does not:**
@@ -136,7 +136,7 @@ deposit**: all 239 He libraries and all 68 Xiang libraries are pools, so
 nothing remains after the restriction. Stated in its own panel so the rows
 above are not read as covering it.
 
-## Figure 5 — Is the model itself trustworthy?
+## Figure 5, Is the model itself trustworthy?
 
 **(a)** Convergence at the configured settings (1000 draws, 1000 tune, 4
 chains). He M0, M1 and M3 pass; **He M2 fails on R-hat 1.0122** against the
@@ -147,7 +147,7 @@ Xiang M0 and M3 pass.
 against observed 0.0030-0.0921 over ten bins, across five site-held-out
 folds.
 
-**(c)** Posterior predictive check — the weakest claim in the set, since it
+**(c)** Posterior predictive check, the weakest claim in the set, since it
 reproduces data the model was fit to.
 
 **(d)** Per-fold performance. He Brier 0.0151-0.0195, mean lpd -0.0722 to
@@ -162,13 +162,13 @@ planned as Figure 5d, but the pipeline retains only the latest fit per model,
 so the reduced-setting posterior is no longer available to plot. It is
 reported here instead.
 
-## Figure 6 — Cross-host connectivity (demoted)
+## Figure 6, Cross-host connectivity (demoted)
 
 Generates for both deposits, but with two to three host species per deposit
 after the contrast restriction it is a thin result. Recommended for
 supplementary.
 
-## Figure 7 — Viral evolutionary structure (not generated)
+## Figure 7, Viral evolutionary structure (not generated)
 
 Emits as an explicit placeholder. Neither deposit provides sequence data
 through the current acquisition path.
@@ -176,8 +176,8 @@ through the current acquisition path.
 ## What can be said
 
 Neither deposit supports a released estimate of the target effect. He warns
-on host overlap, Xiang on exposure — informational in both cases, so neither
-stopped its fit — but the target settlement-versus-wild contrast exists in
+on host overlap, Xiang on exposure, informational in both cases, so neither
+stopped its fit, but the target settlement-versus-wild contrast exists in
 neither deposit, and that is structural. On the fallback contrasts actually
 fitted, both estimates cross zero and stay crossing zero under every
 restriction that could be fitted. The one result that appeared to exclude

@@ -1,4 +1,4 @@
-# Sieve — eligibility and tool settings for the evolutionary subworkflow.
+# Sieve, eligibility and tool settings for the evolutionary subworkflow.
 #
 # Selection analyses have their own gates. A sparse alignment, an uncertain set
 # of homologs or too little divergence produces a documented exclusion, never a
@@ -65,7 +65,7 @@ selection:
     correction: holm
 
 # ---------------------------------------------------------------------------
-# The A3 feasibility audit — prespecified, evaluated BEFORE any selection test
+# The A3 feasibility audit, prespecified, evaluated BEFORE any selection test
 # ---------------------------------------------------------------------------
 # Aim 3 asks whether lineages with broader host association carry different
 # evolutionary signatures. Whether that is answerable is a fact about the data,

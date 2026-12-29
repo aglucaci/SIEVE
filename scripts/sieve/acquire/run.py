@@ -2,10 +2,10 @@
 
 Three outputs, always:
 
-* ``manifest.json`` — permanent record of repository ids, filenames, URLs,
+* ``manifest.json``, permanent record of repository ids, filenames, URLs,
   retrieval dates, checksums and versions.
 * a raw directory holding source files **unmodified**.
-* ``inventory.json`` / ``inventory.md`` — what the deposit actually contains.
+* ``inventory.json`` / ``inventory.md``: what the deposit actually contains.
 """
 
 from __future__ import annotations
@@ -212,7 +212,7 @@ def _acquire_genbank(client, name, spec, raw_dir, record) -> dict[str, Any]:
     query_file = Path(spec.get("query_file", "config/genbank_queries.txt"))
     if not query_file.exists():
         entry.update(status="skipped", reason=f"no query file at {query_file}")
-        record.note(f"{name}: skipped — no accession/query list at {query_file}")
+        record.note(f"{name}: skipped, no accession/query list at {query_file}")
         return entry
     lines = [
         line.strip()
@@ -243,7 +243,7 @@ def _acquire_genbank(client, name, spec, raw_dir, record) -> dict[str, Any]:
             _keep([line], line, "accession")
         else:
             # An Entrez query. Resolved to UIDs first, so the manifest records
-            # how many records a query actually matched — a query that silently
+            # how many records a query actually matched, a query that silently
             # returns nothing is a documented zero, not a missing analysis.
             try:
                 ids = sources.genbank_search(client, line, retmax)
@@ -255,7 +255,7 @@ def _acquire_genbank(client, name, spec, raw_dir, record) -> dict[str, Any]:
                 record.warn(f"{name}: query matched no records [{line}]")
             if len(ids) >= retmax:
                 record.warn(
-                    f"{name}: query hit the retmax cap of {retmax} [{line}] — "
+                    f"{name}: query hit the retmax cap of {retmax} [{line}], "
                     "the result is truncated and not a complete set"
                 )
             _keep(ids, line, "query")
@@ -328,7 +328,7 @@ def run_acquire(
                 "status": "ok",
                 "seed": synthetic_seed,
                 "files": sim["paths"],
-                "warning": "SYNTHETIC DATA — software validation only, not a scientific result.",
+                "warning": "SYNTHETIC DATA, software validation only, not a scientific result.",
             }
         )
     else:

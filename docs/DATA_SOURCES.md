@@ -24,7 +24,7 @@ climate and land-cover covariates, and a bat family. Every header in all three
 files was searched for `virus`, `viral`, `lineage`, `votu`, `depth`, `read`,
 `habitat`, `settle`, `urban` and `wild`. **All absent.**
 
-That deposit supports a pool-level regression of viral richness on climate —
+That deposit supports a pool-level regression of viral richness on climate,
 which is what the source paper did. It cannot support this pipeline, which
 needs a library × lineage cell carrying a three-state response. There is no
 detection matrix at any granularity, no per-library sequencing depth, and no
@@ -34,7 +34,7 @@ The source is kept in `datasets.yaml` as `enabled: false` rather than deleted,
 so the finding is discoverable and a future deposit version can be re-checked
 rather than re-argued.
 
-## Primary dataset — Xin et al. 2025, small-mammal infectome
+## Primary dataset, Xin et al. 2025, small-mammal infectome
 
 **Xin G, Wang D, Zhang X, … Deng Z, Shi M (2025).** *Infectome analysis of
 small mammals in Southern China reveals pathogen ecology and emerging risks.*
@@ -43,7 +43,7 @@ Nature Communications 16:11299. DOI
 
 858 animals across 9 small-mammal species in 6 genera (*Bandicota*, *Berylmys*,
 *Mus*, *Niviventer*, *Rattus*, *Suncus*), 9 regions of Guangdong, 2021–2022.
-**2,408 sequencing libraries — one per tissue per animal, unpooled.**
+**2,408 sequencing libraries, one per tissue per animal, unpooled.**
 
 | Data | Source | Retrieval |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Nature Communications 16:11299. DOI
 
 **Verified by direct inspection, 2026-12-17:**
 
-- `data/fig2_RPM_Table.csv` is **77 rows × 654 columns** — 76 pathogen
+- `data/fig2_RPM_Table.csv` is **77 rows × 654 columns**: 76 pathogen
   lineages × 653 individual animals. Of its 49,628 cells, **48,464 (97.7%)
   are explicit zeros**. This is a real zero-inclusive detection matrix over a
   common panel, which is what the three-state response requires.
@@ -65,7 +65,7 @@ Nature Communications 16:11299. DOI
 - The Figshare deposit holds `phylogenetic trees.tar` (11.1 MB) and
   `Reference sequences.tar` (1.0 MB).
 
-**Not verified — resolve before modelling:**
+**Not verified: resolve before modelling:**
 
 1. **The matrix is keyed by individual, not by library.** Mapping 653
    individuals onto 2,408 tissue libraries is harmonization work the inventory
@@ -94,8 +94,8 @@ sentence of the manuscript.
 
 The pipeline therefore does not binarize habitat by assumption:
 
-- `config/metadata_mapping.yaml` carries **three** habitat categories —
-  `settlement`, `agricultural`, `wild` — because collapsing agricultural land
+- `config/metadata_mapping.yaml` carries **three** habitat categories,
+  `settlement`, `agricultural`, `wild`, because collapsing agricultural land
   into either pole would silently change the estimand.
 - `config/viral_filters.yaml` names the pair the primary contrast uses, under
   `habitat_contrast`. Libraries in any third category are excluded from the
@@ -115,7 +115,7 @@ Subdirectories are listed but never descended into silently.
 The decision that governs this project is not which dataset is largest but
 which can supply a **three-state** response: detected, tested-and-absent,
 never-tested. Most published virome supplements report positives only, and a
-positives-only table is not a smaller version of what Sieve needs — the cells
+positives-only table is not a smaller version of what Sieve needs: the cells
 it omits are exactly the ones carrying the information about absence.
 
 That check is a script, not a judgement call:
@@ -129,7 +129,7 @@ sieve scan --out results/scan          # the whole registry
 long detections table, a denominator table or annotation; what fraction of its
 cells are explicit zeros; and which of depth, habitat and host species it
 carries. It reads `.csv`, `.tsv`, `.txt`, Excel workbooks sheet by sheet, and
-JATS `.xml` full text — the last because a review's evidence is often in the
+JATS `.xml` full text: the last because a review's evidence is often in the
 article's own tables with no supplement to download at all. `sieve scan`
 drives the same screener across every candidate in
 [`config/screening_candidates.yaml`](../config/screening_candidates.yaml),
@@ -140,8 +140,8 @@ lineage grid whose zeros are explicit. The other is a *denominator table*: a
 row saying "k of n tested were positive", where the negatives are `n - k` and
 are therefore arithmetic rather than inferred. Prevalence and surveillance
 tables take this form, and a matrix-only screener files them as annotation and
-discards the one thing they are unambiguously good for. The catch is grain —
-a row is a study or a stratum, not a library — so a `suitable` verdict on this
+discards the one thing they are unambiguously good for. The catch is grain,
+a row is a study or a stratum, not a library, so a `suitable` verdict on this
 shape always carries a grain warning, and those rows belong in a prior or an
 external check, never stacked into the same likelihood as library-level rows.
 
@@ -159,11 +159,11 @@ made:
 - **A high zero rate is not enough on its own.** The Wuhan/Shenzhen OTU table
   is 93.4% explicit zeros and still unusable: its 56 rows are exactly the 56
   libraries that had at least one detection, so the row set is selected on the
-  response. The screener catches this without needing the library list — in a
+  response. The screener catches this without needing the library list, in a
   sparse matrix, no row and no column being entirely zero is the signature. A
   real screened panel leaves some samples with nothing in them; Xin et al.'s
   has 89 of 653. (The file is unusable *as deposited*; the paper's own text
-  repairs it — see below.)
+  repairs it, see below.)
 - **A low zero rate is `undetermined`, not `suitable`.** A matrix filtered to
   lineages that appeared somewhere has zeros that look explicit but are
   conditioned on detection elsewhere. The screener refuses to guess, because a
@@ -180,7 +180,7 @@ a question for the source paper's methods, and then for the QC gates.
 
 ## Candidate datasets
 
-### Xiang et al. 2026, Wuhan/Shenzhen — suitable after a documented repair
+### Xiang et al. 2026, Wuhan/Shenzhen, suitable after a documented repair
 
 *Communications Biology* 9:1030, DOI 10.1038/s42003-026-10711-0. 1,072 rodents
 pooled into 68 libraries across two megacities, with per-animal habitat on
@@ -188,7 +188,7 @@ eight levels (Urban_residential 511 … Field 24, Shrub 2), per-library depth an
 per-library pool size. Two host species appear in both arms of the usable
 contrast, so it clears gate G5, which Kane et al. 2024 fails.
 
-`OTUtable.xlsx` — in the Figshare RAR only, not in the Springer supplement —
+`OTUtable.xlsx` (in the Figshare RAR only, not in the Springer supplement),
 is 56 × 35 at 93.4% explicit zeros, and as deposited its rows are exactly the
 56 libraries that had a detection. The paper closes the gap itself:
 
@@ -196,7 +196,7 @@ is 56 × 35 at 93.4% explicit zeros, and as deposited its rows are exactly the
 > vertebrate-associated viruses."
 
 and, separately, that no vertebrate-associated viruses were detected in any
-*Rattus nitidus* library — a tested-and-absent claim in the authors' own words.
+*Rattus nitidus* library: a tested-and-absent claim in the authors' own words.
 The Methods run the pipeline "for each library" and state that no rarefaction
 or subsampling was performed to equalize depth; no exclusion rule is described
 anywhere. The 12 libraries absent from the table are therefore true all-zero
@@ -229,7 +229,7 @@ greenspace: 37 libraries over 580 animals, 36 and 578 after gate G5**
 only and drops out). So any primary analysis here is a 36 × 35 pooled design.
 
 settlement vs industrial is reachable too, at 38 libraries, and is marginally
-better powered — but an industrial estate is a second kind of built land, not
+better powered, but an industrial estate is a second kind of built land, not
 an ecological reference condition. Keep it as a sensitivity analysis.
 
 An earlier version of this section said 46 libraries. That figure came from
@@ -248,8 +248,8 @@ sieve build-xiang <deposit_dir> --out results/harmonize_xiang2026
 `<deposit_dir>` is a directory holding `supplementary_data_1.xlsx`,
 `supplementary_data_2.xlsx` and `OTUtable.xlsx` (the last comes only from the
 Figshare RAR, which needs `unar`; nested paths are searched, so the expanded
-archive can be passed as-is). The command writes the canonical tables —
-sites, hosts, libraries, viruses, detections — plus
+archive can be passed as-is). The command writes the canonical tables,
+sites, hosts, libraries, viruses, detections, plus
 `xiang2026_diagnostics.json`, and prints which habitat pairs the data can
 actually support. It reads the 12 restored library IDs from
 `config/screening_candidates.yaml` and refuses to run if the deposit has
@@ -279,7 +279,7 @@ places, and neither failure is fixable by analysis:
 Xin has the right unit and no exposure variable. Xiang has the right exposure
 and the wrong unit.
 
-Xin's habitat is not merely absent from the deposit — it is **unrecoverable
+Xin's habitat is not merely absent from the deposit: it is **unrecoverable
 from it**. The design placed 200 cages in each habitat at the *same*
 localities: "2–3 cages at the corners of farmers' homes" versus "2–5 cages …
 in brushwood or gullies of agricultural areas". Both arms share one
@@ -321,7 +321,7 @@ registry, as of 2026-12-18:
 | Helsinki brown rats | blocked | Cloudflare at the journal, 504 then 500 at Europe PMC; save the tables by hand |
 | Suburban city rodents | unsuitable | seven supplementary sheets, every one annotation |
 | Hainan Rattus | no artifact | reads at the National Microbiology Data Center, no processed table |
-| Kane 2024, Yunnan | literature only | two habitats but no host species in both — fails G5 |
+| Kane 2024, Yunnan | literature only | two habitats but no host species in both, fails G5 |
 | Firth 2014, NYC | literature only | a genuine tested-and-absent PCR panel, but bacteria and one habitat |
 | VIRION / CLOVER | literature only | positives-only by schema |
 | BtCN-Virome | unsuitable | pool-level covariates, no detection cells; the scan's negative control |
@@ -364,7 +364,7 @@ unusually the evidence sits on both margins: 125 of 239 library columns and
 19 of 102 virus rows are entirely zero.
 
 What it is not is more data for the same contrast. Its exposure variable is
-captivity — breeding farm, zoo, wild — which maps onto `agricultural`,
+captivity (breeding farm, zoo, wild) which maps onto `agricultural`,
 arguably `settlement`, and `wild`. Fitting it gives an
 agricultural-versus-wild estimand. Reporting that beside Xiang's
 settlement-versus-greenspace estimand as though they were two measurements of
@@ -375,7 +375,7 @@ happen to share a model.
 nearly does.** `config/viral_filters.yaml` ships `exposed: settlement`,
 `reference: wild`. Xiang has no wild arm at all, which is why that file
 already records settlement/greenspace as the pair to set for a Xiang run.
-He 2022 has a wild arm — 31 libraries of it — but no settlement arm *unless*
+He 2022 has a wild arm (31 libraries of it) but no settlement arm *unless*
 zoos are read as settlement. Doing so makes the declared contrast reachable
 at 64 libraries, 47 after the overlap gate: the only such route in the whole
 registry.
@@ -399,13 +399,13 @@ only through zoos.)
 
 Nothing else in the surveyed literature is a plausible tier-1 candidate.
 
-**Tier 2, aggregate grain.** A row is a stratum — a study, a country, a
-habitat class — with positives over a stated denominator. Three sources
+**Tier 2, aggregate grain.** A row is a stratum, a study, a country, a
+habitat class, with positives over a stated denominator. Three sources
 qualify: the One Health review (145 rows, 40 with zero positives), Cambodia
 (3 genera × 3 interfaces × 2 seasons) and, pending Table 1, Shandong. These
 have real negatives but no library, so they cannot be stacked beside tier-1
 rows in one likelihood. Their honest use is a second observation model
-sharing the lineage-level parameters, or an external prior — not more data
+sharing the lineage-level parameters, or an external prior: not more data
 for the primary contrast.
 
 The temptation to report "five studies" by concatenating the tiers should be
@@ -418,19 +418,19 @@ and it is aggregate. That is not a coincidence: denominators survive
 publication because prevalence is the point, whereas a virome paper's zeros
 are a by-product nobody was asked to report.
 
-### He et al. 2022 — built, on its own contrast
+### He et al. 2022, built, on its own contrast
 
 He et al. 2022 (*Cell* 185(7):1117-1129.e8, DOI 10.1016/j.cell.2022.02.014)
 is built by `sieve build-he`. Table S2 is 102 viral species × 239 pooled
 libraries of RPM at 99.10% zeros; Table S1 names all 239 with species, order,
 province, city, sample type, collection date, pool size and living condition.
 The two agree on every library name in both directions, so **no repair step
-exists for this deposit** — unlike Wuhan/Shenzhen.
+exists for this deposit**: unlike Wuhan/Shenzhen.
 
 Its zeros are explicit, and both margins say so: 125 of 239 library columns
 and 19 of 102 virus rows are entirely zero. A matrix assembled from
 detections alone could show neither. The floor is declared rather than
-deduced — the sheet is named `Table S2 virus_RPM (RPM>=10)` — so a zero means
+deduced, the sheet is named `Table S2 virus_RPM (RPM>=10)`, so a zero means
 "below 10 RPM in a screened library". Nothing is `unassessable`.
 
 #### How to build it
@@ -454,7 +454,7 @@ denominator, and `build_analysis_frame` filters on
 `effective_depth.notna() & > 0`. Without depth every row is dropped, and the
 build would otherwise appear to succeed while contributing nothing. Depth
 therefore comes from SRA RunInfo for PRJNA793740 and PRJNA795267, whose
-`LibraryName` column matches Table S1's `Library` exactly — 239 runs, one per
+`LibraryName` column matches Table S1's `Library` exactly, 239 runs, one per
 library, in both directions. Those are post-QC spots, which *approximates*
 rather than reproduces the authors' normalisation; the builder records that
 in `effective_depth_definition` rather than implying the two are the same.
@@ -472,7 +472,7 @@ otherwise; the diagnostics record which way it went either way.
 That choice is load-bearing, so it is worth stating what it costs. With zoos
 left `unknown`, the declared settlement-vs-wild contrast is unreachable here.
 With `--zoo-habitat settlement` it becomes reachable at 64 libraries, 47
-after the overlap gate, over 5 shared species — the only route in the whole
+after the overlap gate, over 5 shared species: the only route in the whole
 registry to the *declared* estimand. That is not a reason to take it. The
 contrast would rest entirely on reading a zoo as a city, and a result that
 depends on one debatable recode is not a result.
@@ -495,12 +495,12 @@ seven host species present in both arms: *Callosciurus erythraeus*,
 *Erinaceus amurensis*, *Hystrix brachyura*, *Marmota himalayana*, *Myocastor
 coypus*, *Sciurus vulgaris* and *Vulpes lagopus*. For comparison, Xiang 2026
 reaches the declared-style contrast with 703 cells from 37 libraries and 19
-lineage units. He is roughly seven times the size — on a different question.
+lineage units. He is roughly seven times the size: on a different question.
 
 One caution about reading `build_analysis_frame` output for this deposit.
 Run under the declared settlement-vs-wild contrast with zoos left `unknown`,
 it returns `status: "ok"` with 496 cells from 31 libraries that are **all
-`wild`** — a one-armed frame, which G5 then empties. The status is not a
+`wild`**, a one-armed frame, which G5 then empties. The status is not a
 claim that a contrast exists; check that both poles are populated before
 trusting a run.
 
@@ -535,7 +535,7 @@ and then fail inside the build, which reads as a broken builder rather than
 an incomplete download.
 
 A word on what `reaches_contrast` means in that report. It is **no** for He
-et al. 2022, and that does not mean the deposit has no habitat variable — it
+et al. 2022, and that does not mean the deposit has no habitat variable: it
 has two real arms. It means those arms are not the pair declared in
 `config/viral_filters.yaml`. The flag answers "can this deposit address the
 project's stated estimand?", never "does this deposit have habitat data?".
@@ -590,9 +590,9 @@ modelled cells have a value.
 
 ## Acquisition modes
 
-- `processed_only` (default) — processed tables, metadata, alignments, trees,
+- `processed_only` (default), processed tables, metadata, alignments, trees,
   plus SRA RunInfo (small, and it is what links runs to libraries).
-- `raw_reads` — additionally retrieves FASTQ with per-run checksums and
+- `raw_reads`: additionally retrieves FASTQ with per-run checksums and
   resumable caching. **No analysis stage consumes these files.**
   Reconstructing library-level detections against a consistent reference
   catalog would need a mapping and thresholding stage that Sieve does not
@@ -612,8 +612,8 @@ citing Sieve.
 ## What the manifest records
 
 For every source: repository identifier, filenames, URLs, retrieval date in
-UTC, SHA-256 checksums, deposit version or commit SHA and license, and — for
-sources that could not be reached — the failure, so a partial run is visible
+UTC, SHA-256 checksums, deposit version or commit SHA and license, and, for
+sources that could not be reached, the failure, so a partial run is visible
 rather than silent.
 
 ## Writing the study list out for people to read
@@ -644,8 +644,8 @@ Two things about it are deliberate and matter more than the formatting.
 
 **It will not invent a field.** The reference comes from Crossref and the
 abstract from Europe PMC, both at generation time. Where retrieval failed,
-the document prints what is missing — `[no journal retrieved]`, or a "Gaps in
-this entry" heading — instead of leaving a gap a reader would fill in
+the document prints what is missing, `[no journal retrieved]`, or a "Gaps in
+this entry" heading, instead of leaving a gap a reader would fill in
 charitably.
 
 **It separates numbers we counted from numbers it guessed.** A `sample_size`
@@ -655,7 +655,7 @@ regular expression is printed in orange and suffixed `CHECK`, because reading
 prose for numbers is unreliable: it is right often enough to be useful and
 wrong often enough that an unmarked value would eventually end up in a paper.
 The same applies to the method sentences, which are headed "Methods, as the
-abstract states them" — they are quotations, not our summary of the study.
+abstract states them", they are quotations, not our summary of the study.
 `--offline` skips the network entirely and uses only the registry's own
 fields.
 
@@ -664,7 +664,7 @@ Word output needs `python-docx`, and every other Sieve command runs without it.
 
 ## The deeper screen: assessing a candidate, not just a file
 
-`sieve screen` asks one question about one file — does this table carry a
+`sieve screen` asks one question about one file: does this table carry a
 three-state response? That is necessary and nowhere near sufficient. The
 Guangdong deposit passes it with 185,416 clean cells and contributes nothing,
 because it has no habitat label. `sieve assess` asks the rest of the
@@ -688,8 +688,8 @@ Seven criteria, applied to every candidate:
 | lineage breadth | are there enough lineages for a lineage-level model? |
 
 **It reads structured fields, never the prose note.** Each candidate carries
-an `assessment:` block — unit, response shape, habitat arms, overlap count,
-depth source, lineage count, country — with a line recording how each was
+an `assessment:` block, unit, response shape, habitat arms, overlap count,
+depth source, lineage count, country, with a line recording how each was
 established. A note is written for a human reader and reads as confident
 whether or not the underlying fact was checked; a field is either filled or
 it is not.
@@ -709,7 +709,7 @@ Of 17 candidates: **2 tier 1**, **1 tier 1 pending a label**, **5 tier 2**,
 
 The one borderline call worth knowing about is `tier1_pending_label`. Xin
 2025 is right in every respect except that no published file carries a
-habitat label — but the authors analysed habitat as a variable and report
+habitat label, but the authors analysed habitat as a variable and report
 aggregate counts in Table 1, so the label demonstrably exists upstream.
 Calling that "unusable" alongside a positives-only table would be wrong: one
 is an email away, the other cannot be fixed at all. The tier applies **only**
@@ -718,7 +718,7 @@ label is just an absent label.
 
 ### Geography
 
-9 of 17 candidates are Chinese, 8 are not — Cambodia, Finland, Madagascar,
+9 of 17 candidates are Chinese, 8 are not, Cambodia, Finland, Madagascar,
 the United States, Australia, Germany and two multi-country compilations.
 The concentration is a property of the field rather than of the search.
 Large metatranscriptomic rodent surveys that deposit a library-by-lineage
@@ -734,7 +734,7 @@ is an extrapolation beyond that.
 
 The most instructive non-Chinese entry is Campbell et al. 2020, red fox
 viromes across an Australian urban-rural gradient. Its design is exactly what
-this project wants — one host species in both arms, so the overlap gate
+this project wants, one host species in both arms, so the overlap gate
 passes on a single species, and a library table with land use and pool size.
 It fails anyway, because the virus table is one row per virus discovered. For
 a given lineage there is no way to tell a library that was negative from one
@@ -764,8 +764,8 @@ by nothing and its posterior is its prior. Before the guard, such a frame was
 returned as `ok`.
 
 It is worth being blunt about how close this came to mattering. Under the
-**shipped default** pair in `config/viral_filters.yaml` — `exposed:
-settlement`, `reference: wild` — *both* tier-1 datasets are one-armed:
+**shipped default** pair in `config/viral_filters.yaml`, `exposed:
+settlement`, `reference: wild`, *both* tier-1 datasets are one-armed:
 
 | | cells | exposed libraries | reference libraries | old status | new status |
 |---|---|---|---|---|---|
@@ -775,18 +775,18 @@ settlement`, `reference: wild` — *both* tier-1 datasets are one-armed:
 Neither number is the one this project reports. Xiang's 703 cells require the
 pair to be retargeted to settlement/greenspace, and He's 10,094 to
 agricultural/wild. `viral_filters.yaml` has said so in prose since the Xiang
-build — the comment knew, and the code did not. A guard in a comment is a
+build, the comment knew, and the code did not. A guard in a comment is a
 note to whoever reads it.
 
 `single_arm` is not an error. The frame is real, it is worth writing out, and
-the dataset may well carry a reachable contrast under a different pair — that
+the dataset may well carry a reachable contrast under a different pair: that
 is exactly what `habitat_contrast` is for. What it must not be called is
 `ok`, because `ok` is what the CLI's exit code and the report both read as
 "this estimate stands".
 
 One behaviour is worth knowing because it is easy to meet by accident. With
 `require_known_habitat=False`, `U` is coded as `habitat == exposed`, so every
-level that is not the exposed one falls into the reference pole — including
+level that is not the exposed one falls into the reference pole: including
 levels that are not the declared reference. The guard is satisfied and the
 status is `ok`, which is right for what was asked, but the reference pole is
 then "not settlement" rather than "wild". That is a modelling decision and it
@@ -798,7 +798,7 @@ Until now the registry's `artifacts:` URLs were only ever followed by hand,
 into a scratch directory. That is a reproducibility hole with a particular
 shape: the real-deposit tests resolve their paths through environment
 variables and **skip silently** when the directory is gone. A cleared
-scratchpad did not fail the suite — it quietly stopped checking. The suite
+scratchpad did not fail the suite: it quietly stopped checking. The suite
 stayed green while three of the most important tests in it stopped running.
 
 `sieve fetch` closes that:
@@ -869,8 +869,8 @@ Writing the fetcher turned up three defects in the registry that reading it
 had not:
 
 - **`btcn_virome`'s URL pointed at figshare's article listing, not the file.**
-  3,739 bytes of JSON had been saved under a `.zip` name. The weak size check
-  — compare what arrives against the `approx_bytes` someone recorded — caught
+  3,739 bytes of JSON had been saved under a `.zip` name. The weak size check (compare what arrives against the `approx_bytes` someone recorded),
+  caught
   it on the first run.
 - **`xin2025_guangdong` listed one of the three files its builder reads.** The
   two Springer tables were missing, so a deposit assembled from the registry

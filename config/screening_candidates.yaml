@@ -1,4 +1,4 @@
-# Sieve — candidate datasets to screen for the three-state detection requirement.
+# Sieve, candidate datasets to screen for the three-state detection requirement.
 #
 # `sieve scan --config config/screening_candidates.yaml --out <dir>` retrieves
 # each reachable artifact into its own directory, screens it with
@@ -35,7 +35,7 @@
 #                  (config/viral_filters.yaml); a bacterial genus or a
 #                  protozoan is not a lineage for this purpose, however
 #                  rigorously it was assayed.
-#   lineage_type   viral | mixed | non_viral | none — what the panel assayed.
+#   lineage_type   viral | mixed | non_viral | none, what the panel assayed.
 #                  Required. A count on its own cannot tell a virome study
 #                  from a PCR panel for bacteria, and the two were being
 #                  recorded identically: a study screening 884 animals against
@@ -272,7 +272,7 @@ candidates:
       The repair is settled by the paper, not inferred from the table. The
       Results state: "Among the 68 libraries analyzed, 56 libraries contained
       vertebrate-associated viruses", and add that "No vertebrate-associated
-      viruses were detected in any libraries derived from Rattus nitidus" —
+      viruses were detected in any libraries derived from Rattus nitidus",
       an explicit tested-and-absent claim. The Methods describe the pipeline
       as run "For each library" and state that "No rarefaction or subsampling
       was performed ... to equalize sequencing depth across different
@@ -351,7 +351,7 @@ candidates:
       host_overlap_note: >-
         Seven species appear in BOTH the agricultural and wild arms, giving
         99 libraries before the gate. An earlier entry said 11, which was the
-        number of species in at least two of Breeding/Zoo/Wild — a different
+        number of species in at least two of Breeding/Zoo/Wild, a different
         question, since four of those species pair only through zoos and
         zoos are `unknown`. Recounted from Table S1 on 2026-12-18.
     sample_size: >-
@@ -380,7 +380,7 @@ candidates:
       # spreadsheets, and `build_he2022` refuses without them.
       #
       # RunInfo is served byte-identically on repeated calls, so it pins like
-      # anything else — but it is a live query, not a deposited file. If one
+      # anything else, but it is a live query, not a deposited file. If one
       # of these ever reports `mismatch`, suspect NCBI adding a column rather
       # than the data changing, and check the diff before re-pinning.
       - url: "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/sra-db-be.cgi?rettype=runinfo&term=PRJNA793740"
@@ -482,8 +482,8 @@ candidates:
 
       Table S2 is the only one with cells: 17 rows x 12 viral FAMILIES of
       mapped read counts, 66.7% explicit zeros, with a Total reads column for
-      depth. It also carries an urbanisation axis — "Main urban" against the
-      Zengcheng, Panyu and other districts — which is more than most
+      depth. It also carries an urbanisation axis, "Main urban" against the
+      Zengcheng, Panyu and other districts, which is more than most
       candidates offer.
 
       It is still unusable for the primary estimand, for a reason that is
@@ -529,7 +529,7 @@ candidates:
       is a read-mapping study rather than a reuse of published screening.
 
   # -------------------------------------------------------------------------
-  # Aggregate evidence — not a detection matrix, but carries real denominators
+  # Aggregate evidence, not a detection matrix, but carries real denominators
   # -------------------------------------------------------------------------
   urban_rat_review_2026:
     status: verified_suitable
@@ -550,7 +550,7 @@ candidates:
     citation: "One Health (2026) 101468"
     doi: "10.1016/j.onehlt.2026.101468"
     pmcid: PMC13292463
-    habitat_axis: "none — every study is urban"
+    habitat_axis: "none, every study is urban"
     urban_arm: true
     wild_arm: false
     grain: study          # NOT library x lineage; see the note
@@ -619,7 +619,7 @@ candidates:
       tables, then `sieve screen` them. Challenges are never worked around.
 
   # -------------------------------------------------------------------------
-  # Assessed and rejected — kept so the reasoning is not repeated
+  # Assessed and rejected, kept so the reasoning is not repeated
   # -------------------------------------------------------------------------
   kane2024_yunnan:
     status: literature_only
@@ -671,7 +671,7 @@ candidates:
     wild_arm: false
     rejected_because: >-
       Urban only, so there is no contrast arm. Its Table S1 is a PCR screening
-      panel for 18 bacterial and 2 protozoan pathogens — a genuine
+      panel for 18 bacterial and 2 protozoan pathogens, a genuine
       tested-and-absent record, but for bacteria rather than viral lineages,
       and from a single habitat.
 
@@ -814,7 +814,7 @@ candidates:
     grain: habitat_stratum
     title: >-
       Rodent Ecology and Etiological Investigation in China: Results from
-      Vector Biology Surveillance — Shandong Province, China, 2012-2022
+      Vector Biology Surveillance, Shandong Province, China, 2012-2022
     citation: "Sun Q, et al. (2024) China CDC Weekly 6(36):911-917"
     doi: "10.46234/ccdcw2024.193"
     licence: "CC BY-NC"
@@ -1018,7 +1018,7 @@ candidates:
       The design is right and the response is right. Two sites, one urban and
       one rural, 228 animals screened by PCR against six viral families, and
       Table 1 gives positives over an explicit denominator per species per
-      virus — 0/42, 3/5, 1/148. Negatives are real by construction.
+      virus, 0/42, 3/5, 1/148. Negatives are real by construction.
       It fails on the overlap gate, completely. NO species occurs at both
       sites. Kibera yields Rattus rattus (42), Mus musculus (148) and
       Rattus norvegicus (5); Taita Hills yields Mastomys natalensis,
@@ -1064,7 +1064,7 @@ candidates:
         from the Results; habitat treatments from the Methods. The overlap
         figure is the paper's own: 12 species had more than 40 individuals
         screened and more than 10 in each of at least two habitat types.
-        Read that number with the same caution the He et al. entry needs —
+        Read that number with the same caution the He et al. entry needs,
         the paper's four habitat types are conserved, cropland, pastoral and
         wildlife-removed, so "at least two" is not the same claim as
         "cropland and conserved specifically", and the paper does not break
@@ -1088,8 +1088,8 @@ candidates:
       The strongest design in the registry on every axis except the one that
       matters most, and it is kept for that contrast.
 
-      What it has: 884 individually screened animals — ANIMAL grain, not a
-      habitat stratum — against a fixed eight-genus PCR panel, so negatives
+      What it has: 884 individually screened animals, ANIMAL grain, not a
+      habitat stratum, against a fixed eight-genus PCR panel, so negatives
       are real by construction and two of the eight (Rickettsia, Babesia)
       returned zero positives across the whole study, which is a
       tested-and-absent record in the strictest sense. Paired sites by

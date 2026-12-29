@@ -173,7 +173,7 @@ def write_inventory(inventory: dict[str, Any], out_dir: str | Path) -> dict[str,
     for kind, n in sorted(inventory["by_kind"].items()):
         lines.append(f"| {kind} | {n} |")
 
-    lines += ["", "## Candidate roles (guesses — confirm before use)", ""]
+    lines += ["", "## Candidate roles (guesses, confirm before use)", ""]
     for role, paths in sorted(inventory["candidate_roles"].items()):
         lines.append(f"- **{role}**: " + ", ".join(f"`{p}`" for p in paths))
 
@@ -192,7 +192,7 @@ def write_inventory(inventory: dict[str, Any], out_dir: str | Path) -> dict[str,
         lines.append("| Column | dtype | null fraction | example |")
         lines.append("| --- | --- | --- | --- |")
         for col in f["columns"]:
-            ex = ", ".join(f["example_values"].get(col, [])[:2]) or "—"
+            ex = ", ".join(f["example_values"].get(col, [])[:2]) or "n/a"
             lines.append(
                 f"| `{col}` | {f['dtypes'].get(col, '?')} | "
                 f"{f['null_fraction'].get(col, 0):.2f} | {ex} |"

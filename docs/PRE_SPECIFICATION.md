@@ -1,12 +1,12 @@
-# Pre-specification — what was fixed before the data, and what was not
+# Pre-specification, what was fixed before the data, and what was not
 
-**Alexander G. Lucaci** — ORCID [0000-0002-6632-6156](https://orcid.org/0000-0002-6632-6156)
+**Alexander G. Lucaci**, ORCID [0000-0002-6632-6156](https://orcid.org/0000-0002-6632-6156)
 Extracted 27 December 2026 from the repository's own history.
 
 This document answers one question: which analytic choices were fixed before
 any real deposit was in hand, and which were made afterwards. It claims no
 registration with a third party. What it offers instead is something a
-registration does not — every statement below is checkable against this
+registration does not, every statement below is checkable against this
 repository with the command printed beside it, by anyone with a clone.
 
 Where a choice was made after the data were seen, it is listed in section 3
@@ -66,10 +66,10 @@ git diff a31907f 85b5d2c~1 -- config/qc_gates.yaml
 
 The only difference it prints is one comment line, `EvoNexus` → `Sieve`. The
 same check on `config/priors.yaml` and `config/model_comparisons.yaml` prints
-only renamings — `bat` → `host`, and the package name. `primary_model: M3` is
+only renamings, `bat` → `host`, and the package name. `primary_model: M3` is
 untouched.
 
-## 3. Changed, and when — the part that is not pre-specified
+## 3. Changed, and when: the part that is not pre-specified
 
 ### 3.1 Between the specification and the data
 
@@ -102,7 +102,7 @@ The first of these is the consequential one: it changed He from a stopped
 deposit to a warned one, and so changed what the paper reports. It was made
 **after** He's 29.1% was known. The justification is a calibration against
 864 synthetic fits rather than the one observed value, and the sweep is in
-the repository — but the sequence is what it is, and a reader is entitled to
+the repository, but the sequence is what it is, and a reader is entitled to
 weigh it.
 
 ## 4. Never pre-specified

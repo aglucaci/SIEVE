@@ -508,8 +508,8 @@ def evaluate_gates(tables: Tables, config: dict[str, Any],
     """Run every configured gate against the harmonized tables.
 
     ``contrast`` is the ``(exposed, reference)`` pair the run is testing. G4
-    and G5 are assertions *about that pair* — enough libraries and sites in
-    each pole, and host species sampled in both — so a gate run against a
+    and G5 are assertions *about that pair*, enough libraries and sites in
+    each pole, and host species sampled in both, so a gate run against a
     pair the dataset does not carry fails for the wrong reason. It used to be
     hard-coded to settlement/wild, which is why no real deposit could pass.
     """

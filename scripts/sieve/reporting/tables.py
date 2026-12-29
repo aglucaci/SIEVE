@@ -21,7 +21,7 @@ Result = tuple[pd.DataFrame | None, str]
 
 def _fmt(value: Any, digits: int = 3) -> str:
     if value is None or (isinstance(value, float) and not np.isfinite(value)):
-        return "—"
+        return "n/a"
     if isinstance(value, (int, np.integer)):
         return f"{int(value):,}"
     if isinstance(value, (float, np.floating)):
@@ -76,7 +76,7 @@ def table1(store: ArtifactStore) -> Result:
             "median_effective_depth": float(depth.median()) if depth.notna().any() else np.nan,
             "iqr_effective_depth": (
                 f"{depth.quantile(0.25):.3g}–{depth.quantile(0.75):.3g}"
-                if depth.notna().any() else "—"
+                if depth.notna().any() else "n/a"
             ),
             "tissues": ", ".join(sorted(set(group["tissue_group"].dropna().astype(str)))[:5]),
         }
@@ -175,7 +175,7 @@ def table_s1(store: ArtifactStore) -> Result:
         rows.append(
             {
                 "section": "QC gate",
-                "item": f"{gate['gate_id']} — {gate['name']}",
+                "item": f"{gate['gate_id']}, {gate['name']}",
                 "detail": gate.get("condition"),
                 "status": gate.get("status"),
                 "value": "; ".join(gate.get("failures") or []) or "conditions met",
@@ -344,13 +344,13 @@ def build_tables(store: ArtifactStore, config: dict[str, Any],
         if df is None or not len(df):
             results[name] = {"status": "not_generated", "reason": status, "title": title}
             write_text(
-                f"# {name}. {title}\n\n**NOT GENERATED** — {status}\n",
+                f"# {name}. {title}\n\n**NOT GENERATED**, {status}\n",
                 md_dir / f"{name}.md",
             )
             continue
         path = write_table(df, data_dir / name)
         banner = (
-            "> **SYNTHETIC DATA — software validation only. Not a scientific result.**\n\n"
+            "> **SYNTHETIC DATA: software validation only. Not a scientific result.**\n\n"
             if synthetic else ""
         )
         write_text(

@@ -1,7 +1,7 @@
 """Resolve source table columns onto the canonical schema.
 
 The resolver never guesses silently. It produces a report listing, for every
-canonical field, which source column was used and why — or that nothing was
+canonical field, which source column was used and why, or that nothing was
 found. A mapping that leaves a required field unresolved is an error, not a
 column full of nulls.
 """
@@ -205,7 +205,7 @@ def write_mapping_report(mapping: ResolvedMapping, path: str | Path) -> Path:
         for f in ent.fields:
             lines.append(
                 f"| `{f.canonical}` | "
-                f"{'`' + f.source_column + '`' if f.source_column else '**—**'} | "
+                f"{'`' + f.source_column + '`' if f.source_column else '**n/a**'} | "
                 f"{'yes' if f.required else 'no'} | {f.method} |"
             )
         lines.append("")

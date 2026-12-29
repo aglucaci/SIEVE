@@ -118,7 +118,7 @@ def test_without_require_known_habitat_a_third_level_joins_the_reference_pole(
     """Recorded deliberately, because it is easy to meet by accident.
 
     `require_known_habitat=False` codes `U = (habitat == exposed)`, so every
-    level that is not the exposed one becomes reference — including levels
+    level that is not the exposed one becomes reference: including levels
     that are not the declared reference. The guard is satisfied and the
     status is `ok`, which is correct for what the caller asked for, but the
     reference pole is then "not settlement" rather than "wild". That is a

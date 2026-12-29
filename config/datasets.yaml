@@ -1,4 +1,4 @@
-# Sieve — registry of public data sources.
+# Sieve, registry of public data sources.
 #
 # Nothing in this file is downloaded implicitly. The acquisition workflow reads
 # this registry, resolves each source to a concrete file list, records a
@@ -23,7 +23,7 @@
 # `read`, `habitat`, `settle`, `urban` and `wild`: every one absent.
 #
 # That deposit therefore supports a pool-level regression of viral richness on
-# climate — which is what the source paper did — and cannot support this
+# climate (which is what the source paper did) and cannot support this
 # pipeline, which needs a library x lineage cell with a three-state response.
 # There is no detection matrix at any granularity, no per-library sequencing
 # depth, and no settlement-versus-wild label.
@@ -50,7 +50,7 @@ schema_version: 1
 sources:
 
   # -------------------------------------------------------------------------
-  # PRIMARY — Xin et al. 2025, small-mammal infectome of Guangdong
+  # PRIMARY, Xin et al. 2025, small-mammal infectome of Guangdong
   # -------------------------------------------------------------------------
   xin2025_data_tables:
     tier: processed
@@ -77,7 +77,7 @@ sources:
       detection_matrix_with_zeros: true
       per_library_depth: false        # not in this repo; see the note below
       host_species_per_library: true
-      habitat_label: absent           # resolved 2026-12-17 — not published at all
+      habitat_label: absent           # resolved 2026-12-17, not published at all
     notes: >-
       This repo is NOT the best copy of this dataset. Resolved 2026-12-17
       against the article's own supplementary files, which Springer serves
@@ -100,12 +100,12 @@ sources:
       (the retained and excluded libraries have overlapping depth
       distributions) and not selection on the outcome (197 retained libraries
       are all-zero). The 1,240 absent libraries are therefore `unassessable`,
-      which is a state this model has — they must not be read as negatives.
+      which is a state this model has, they must not be read as negatives.
 
       HABITAT IS NOT PUBLISHED, and cannot be reconstructed. The design put
-      200 cages in each of two habitats at the SAME localities — "2-3 cages at
+      200 cages in each of two habitats at the SAME localities, "2-3 cages at
       the corners of farmers' homes" versus "2-5 cages ... in brushwood or
-      gullies of agricultural areas" — so the two arms share one coordinate
+      gullies of agricultural areas", so the two arms share one coordinate
       and no spatial join can separate them. 693 animals sit on 81 distinct
       coordinate pairs, up to 48 animals on one. The only habitat information
       published is Table 1's aggregate agricultural/residential counts per
@@ -163,7 +163,7 @@ sources:
       to a single study's sequences.
 
   # -------------------------------------------------------------------------
-  # MIRRORS AND ALTERNATIVES — described, not fetched
+  # MIRRORS AND ALTERNATIVES, described, not fetched
   # -------------------------------------------------------------------------
   cngb_cnp0004378:
     tier: reads
@@ -186,9 +186,9 @@ sources:
       239 pooled libraries; Table S2 is RPM per viral species per library.
       Inspected and enabled: the zeros are explicit, so the table supports the
       three-state response, and this is now an analysed deposit rather than a
-      candidate. It fails gate G5 — only Erinaceus amurensis and Hystrix
+      candidate. It fails gate G5, only Erinaceus amurensis and Hystrix
       brachyura occur at both poles with two or more libraries each, carrying
-      29.1% of habitat-classified libraries against a 30% floor — and that
+      29.1% of habitat-classified libraries against a 30% floor, and that
       failure is a result the paper reports, not a reason to withhold the
       source. The earlier note here said the table had not been inspected and
       that nothing may assume it; both statements were overtaken by the
@@ -258,7 +258,7 @@ sources:
     tier: processed
     enabled: false
     kind: figshare
-    title: "BtCN-Virome (Yan et al. 2025) — former primary, retired"
+    title: "BtCN-Virome (Yan et al. 2025), former primary, retired"
     doi: "10.6084/m9.figshare.24515056"
     article_id: 24515056
     api_endpoint: "https://api.figshare.com/v2/articles/24515056"

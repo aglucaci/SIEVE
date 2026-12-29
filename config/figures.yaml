@@ -1,4 +1,4 @@
-# Sieve — figure and table specifications.
+# Sieve, figure and table specifications.
 #
 # Each figure declares the analysis artifacts it requires. If a required input
 # is missing, the figure is emitted as an explicit "not generated" placeholder
@@ -25,14 +25,14 @@ style:
     # The habitat contrast, which is the figure set's one load-bearing pair:
     # terracotta against deep ocean, ΔE 23.8 under protanopia and 36.3 with
     # normal vision, so it survives both colour-blindness and a grey print.
-    settlement: "#E76F51"   # terracotta — the contrasting condition
-    wild:       "#264653"   # deep ocean — the reference group
+    settlement: "#E76F51"   # terracotta, the contrasting condition
+    wild:       "#264653"   # deep ocean, the reference group
     neutral:    "#264653"   # deep ocean doubles as the ink for marks and text
-    light:      "#8D99AE"   # slate — background data, histogram fills
-    accent:     "#2A9D8F"   # teal — secondary findings
-    intermediate: "#E9C46A" # golden amber — a group between the two arms
-    contrast:   "#F4A261"   # burnt orange — a further contrasting condition
-    highlight:  "#E76F51"   # terracotta — a key effect called out on a plot
+    light:      "#8D99AE"   # slate, background data, histogram fills
+    accent:     "#2A9D8F"   # teal, secondary findings
+    intermediate: "#E9C46A" # golden amber, a group between the two arms
+    contrast:   "#F4A261"   # burnt orange, a further contrasting condition
+    highlight:  "#E76F51"   # terracotta, a key effect called out on a plot
     # One colour per deposit, in the order the deposits are given, taken from
     # the validated categorical order in config/palette.yaml. Golden amber and
     # burnt orange are kept apart: adjacent, they are indistinguishable to a
@@ -43,7 +43,7 @@ style:
       - "#E9C46A"   # golden amber
       - "#2A9D8F"   # teal
       - "#F4A261"   # burnt orange
-  synthetic_watermark: "SYNTHETIC DATA — NOT A SCIENTIFIC RESULT"
+  synthetic_watermark: "SYNTHETIC DATA, NOT A SCIENTIFIC RESULT"
 
 figures:
 

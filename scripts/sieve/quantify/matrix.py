@@ -36,9 +36,9 @@ def contrast_levels(frame: pd.DataFrame) -> tuple[str, str]:
     """The habitat level at each pole of this frame, read off the frame.
 
     `U` is the coded contrast: 1 is the exposed pole, 0 the reference. Which
-    habitat names those correspond to varies by dataset — settlement vs
+    habitat names those correspond to varies by dataset, settlement vs
     greenspace for Wuhan/Shenzhen, agricultural vs wild for the game-animal
-    deposit — so they are read from the data rather than assumed. Labelling a
+    deposit, so they are read from the data rather than assumed. Labelling a
     settlement-vs-greenspace result "wild" would misname the estimand on the
     one table a reader looks at.
     """
@@ -75,7 +75,7 @@ def dataset_contrast(
         raise ValueError(
             f"no contrast is declared for dataset '{dataset}'. Declared: "
             f"{known}. Add a `dataset_contrasts` entry naming the two habitat "
-            "levels and why — a run is not allowed to fall back to the "
+            "levels and why, a run is not allowed to fall back to the "
             "default pair, because that is how a one-armed frame happens."
         )
     exposed = str(entry.get("exposed", "")).strip()
@@ -99,7 +99,7 @@ def habitat_contrast(
 ) -> tuple[str, str]:
     """The two habitat levels the primary contrast compares, from config.
 
-    Returns ``(exposed, reference)`` — the level coded ``U = 1`` and the level
+    Returns ``(exposed, reference)``: the level coded ``U = 1`` and the level
     coded ``U = 0``. Everything else, including any third habitat category, is
     excluded from the primary model rather than folded into a pole.
 
@@ -316,7 +316,7 @@ def build_analysis_frame(
     # filter above, be large, and still carry libraries from one pole only:
     # He et al. 2022 under the shipped settlement/wild contrast gives 496
     # cells from 31 libraries, all of them `wild`. Nothing downstream
-    # notices — the model fits, U is constant, and the habitat coefficient
+    # notices, the model fits, U is constant, and the habitat coefficient
     # is identified by nothing at all. Checked on the coded U rather than on
     # habitat names so it holds when `require_known_habitat` is False and
     # the reference pole is a mixture of levels.
@@ -374,7 +374,7 @@ def _restrict_overlap_only(frame: pd.DataFrame) -> pd.DataFrame:
 
     The poles are read off the frame. Requiring the literal levels
     ``settlement`` and ``wild`` emptied the frame for every dataset using any
-    other pair, and an empty frame is reported as "not estimable" — so the one
+    other pair, and an empty frame is reported as "not estimable", so the one
     sensitivity analysis that asks whether the contrast rests on a
     within-species comparison silently answered "cannot tell" for both real
     deposits, each of which does have species at both poles.

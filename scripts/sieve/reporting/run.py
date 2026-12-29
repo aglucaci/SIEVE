@@ -22,7 +22,7 @@ def _run_report(store: ArtifactStore, figures: dict[str, Any],
     qc = store.qc() or {}
     lines = ["# Sieve analysis report", ""]
     if synthetic:
-        lines += ["> **SYNTHETIC DATA — software validation only. "
+        lines += ["> **SYNTHETIC DATA: software validation only. "
                   "Nothing below is a scientific result.**", ""]
 
     lines += ["## Run record", ""]

@@ -12,8 +12,8 @@ and a new sequencing batch.
 
 What this is
 ------------
-The expected number of lineages that two hypothetical libraries — one from
-each host species — would both be positive for, under the fitted model, if
+The expected number of lineages that two hypothetical libraries, one from
+each host species, would both be positive for, under the fitted model, if
 they were sequenced identically. It assumes conditional independence of those
 two hypothetical libraries given the parameters.
 
@@ -434,7 +434,7 @@ def run_connectivity(
     )
     for p in paths.values():
         record.add_output(p, role="connectivity", checksum=False)
-    record.note(f"connectivity computed for habitats {list(habitats)} — {CONNECTIVITY_CAVEAT}")
+    record.note(f"connectivity computed for habitats {list(habitats)}, {CONNECTIVITY_CAVEAT}")
     record.finish(out / "run_record_connectivity.json", status="ok")
 
     return {"status": "ok", **paths}

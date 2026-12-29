@@ -1,6 +1,6 @@
 """One command for a whole dataset: deposit in, posterior out.
 
-The four stages — build, qc, matrix, bayesian — were only ever runnable as
+The four stages (build, qc, matrix, bayesian), were only ever runnable as
 four separate invocations, each needing the previous one's output directory
 spelled correctly and the same ``--dataset`` repeated three times. That is
 four chances to point a stage at the wrong frame, or to run the matrix for
@@ -28,7 +28,7 @@ from sieve.quantify.matrix import dataset_contrast
 
 #: Which builder each registered dataset uses, and what it needs on disk.
 #: A dataset absent here cannot be run by this command even if it has a
-#: declared contrast — the contrast says what to compare, not how to read the
+#: declared contrast, the contrast says what to compare, not how to read the
 #: deposit.
 BUILDERS: dict[str, dict[str, str]] = {
     "he2022_game_animals": {
@@ -196,7 +196,7 @@ def _downstream(root: Path, frame_path: Path, cores: int | None,
     """Connectivity, cross-validation and the figures.
 
     Figures 3 and 5 are drawn from connectivity and cross-validation
-    respectively, and neither runs as part of a fit — so a plain `analyze`
+    respectively, and neither runs as part of a fit, so a plain `analyze`
     produced no figures at all, and the two that depend on these stages were
     emitted as "not generated" placeholders that read like a limitation of
     the data rather than a step nobody had run.

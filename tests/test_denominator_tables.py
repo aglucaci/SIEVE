@@ -7,7 +7,7 @@ whose absences are never in doubt.
 
 These tables are aggregate, which is the catch, and the catch is the thing most
 likely to be forgotten six months from now: a row is a published study, not a
-library. The tests below pin both halves — that the shape is recognised, and
+library. The tests below pin both halves, that the shape is recognised, and
 that the warning about grain travels with it.
 """
 

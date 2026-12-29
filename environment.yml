@@ -11,7 +11,7 @@
 #
 # PyMC/ArviZ are the intended sampling engine. Without them the pipeline
 # still runs on its built-in Polya-Gamma Gibbs sampler, which is recorded in
-# every artifact — but published results should use PyMC/NUTS.
+# every artifact, but published results should use PyMC/NUTS.
 name: sieve
 channels:
   - conda-forge
@@ -20,7 +20,7 @@ dependencies:
   - python=3.11
   - pip
 
-  # core — everything the package imports
+  # core, everything the package imports
   - numpy>=1.26
   - pandas>=2.1
   - scipy>=1.11
@@ -30,7 +30,7 @@ dependencies:
   # Required, not optional: every deposit builder reads .xlsx through pandas,
   # and pandas does not pull this in. It was missing from this file until
   # 2026-12-18 and nobody noticed, because Anaconda's base environment ships
-  # it — a genuinely fresh env failed on the first `sieve build-he`.
+  # it, a genuinely fresh env failed on the first `sieve build-he`.
   - openpyxl>=3.1
   # `sieve fetch` lifts single members out of publisher archives (Xiang's
   # OTUtable.xlsx lives only inside a RAR). libarchive provides bsdtar, which

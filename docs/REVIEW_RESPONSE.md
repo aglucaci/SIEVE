@@ -9,9 +9,9 @@ manuscript, every one of which we were able to confirm, and two of those
 changed a reported conclusion. Both are corrected below and flagged in the
 Limitations rather than presented as though the revised reading had always
 been ours. Checking the review's arithmetic also turned up two further
-defects it had no way to see — a stale set of simulation figures and a
+defects it had no way to see: a stale set of simulation figures and a
 sensitivity restriction that silently analysed the data it was meant to
-exclude — and those are reported here too.
+exclude, and those are reported here too.
 
 Every number quoted here is reproduced by code in the repository; the scripts
 are named per item. What was **not** done is listed at the end rather than
@@ -54,8 +54,8 @@ and 864 fits**. Several derived numbers were wrong in consequence: the best
 cell at an effect the size of He's own excludes zero in 62.5% of replicates
 (42.7–78.8%), not 34%; the three overlap bands at 0.70 and 120 libraries per
 arm are 95.8%, 95.8% and 100%, not 62%, 78% and 91%. Section 3.5 is rewritten
-from the artifact. The substantive conclusion is unchanged — **no cell in the
-grid reaches 80% power at that effect** — and the recovery analysis behind
+from the artifact. The substantive conclusion is unchanged, **no cell in the
+grid reaches 80% power at that effect**, and the recovery analysis behind
 Table 4 was checked the same way and matches its artifact exactly.
 
 **A later regeneration changed these numbers again, and the reason matters.**
@@ -69,8 +69,8 @@ configuration, the best cell at He's own effect is 25.0% (12.0–44.9%), not
 50.0%, 70.8% and 91.7%, not 95.8%, 95.8% and 100%. The conclusion this
 section reports is unchanged and stronger. `verify_manuscript.py` now
 compares the sweep's recorded configuration against `config/simulation.yaml`,
-because recomputing a quoted number from the artifact — the check this
-section recommends — could not have caught it: the prose and the artifact
+because recomputing a quoted number from the artifact, the check this
+section recommends, could not have caught it: the prose and the artifact
 agreed with each other, and both were wrong.
 
 We report this because the manuscript's claim to reproducibility is only
@@ -78,8 +78,8 @@ worth the checking actually done, and this figure had evidently been carried
 across a re-run of the sweep.
 
 A second defect surfaced the same way, and it is the more serious of the two.
-The `no_pools` restriction — which should keep only individually sequenced
-animals — returned the **unrestricted** frame whenever the host table was
+The `no_pools` restriction, which should keep only individually sequenced
+animals, returned the **unrestricted** frame whenever the host table was
 unavailable, instead of reporting that it could not be evaluated. The caller
 then fitted all 10,094 pooled cells and labelled the row `no_pools`, so a
 pooled-library analysis would have been published as a pools-excluded one,
@@ -90,7 +90,7 @@ which is what the manuscript reports. The silent fallback is removed:
 `RestrictionNotApplicable` now forces the caller to record the restriction as
 not estimable with a reason, and
 `test_an_inapplicable_restriction_is_never_a_silent_pass_through`
-distinguishes the three cases — cannot evaluate, evaluates to nothing,
+distinguishes the three cases, cannot evaluate, evaluates to nothing,
 evaluates to a subset.
 
 We audited the other restrictions for the same shape. `overlap_only` and
@@ -103,7 +103,7 @@ publish a false result.
 
 ---
 
-## Major comment 4 — pathogen overlap. The reviewer is right and we were wrong
+## Major comment 4: pathogen overlap. The reviewer is right and we were wrong
 
 This was our most consequential error, and it changed a conclusion from
 negative to positive.
@@ -112,9 +112,9 @@ We had argued that the Guillebaud contrast was undermined because hantavirus
 and HEV-C were detected only in the urban arm, calling this "the
 pathogen-level analogue of gate G5". That analogy does not hold. G5 asks
 which host species were *sampled* where, a property of the design; detection
-is the response. Every genus in that study was screened in every arm — the
+is the response. Every genus in that study was screened in every arm, the
 denominators are 282 settlement, 226 semi-urban and 242 non-built animals for
-all three — so a genus found in one arm only is a statement about its
+all three, so a genus found in one arm only is a statement about its
 distribution, and restricting to genera found at both poles conditions on the
 outcome, dropping exactly the genera whose association is strongest.
 
@@ -140,7 +140,7 @@ longer claims that no result survives its own restriction.
 
 ---
 
-## Major comment 5 — Sun is not a virological panel
+## Major comment 5, Sun is not a virological panel
 
 Also correct. The seven agents are two viruses (hantavirus, Dabie
 bandavirus) and five bacteria (*Leptospira interrogans*, *Rickettsia typhi*,
@@ -157,7 +157,7 @@ on viruses only:
 | Whole panel | −0.0023 (−0.0056, −0.0000023) | 1.000 |
 | Bacteria only | +0.0004 (−0.0022, +0.0033) | 0.692 |
 
-Pooling the bacteria was diluting the estimate, not producing it — but it was
+Pooling the bacteria was diluting the estimate, not producing it, but it was
 answering a different question, which is why the virus-only row is now the
 reported one. Within the viruses the contrast is one virus, since Dabie
 bandavirus is a screened zero everywhere.
@@ -172,7 +172,7 @@ counts, and checking it found something worse than a presentational issue.
 Captures sum to 2,047 / 1,014 / 1,028 / **56** across the four habitats;
 hantavirus screening to 1,305 / 90 / 959 / **394**. Three habitats screen
 fewer animals than were caught. The non-built arm screens **seven times more
-than its capture count** — and that arm carries the entire negative
+than its capture count**, and that arm carries the entire negative
 contrast, since the 38 positives are counted against the 394. We cannot
 reconcile the two tables from what is published. The manuscript now reports
 this as a fourth limit on the deposit, and
@@ -183,7 +183,7 @@ transcription.
 
 ---
 
-## Major comment 9 — habitat and host×family were confounded in the ladder
+## Major comment 9, habitat and host×family were confounded in the ladder
 
 Correct, and the result is sharper than we expected. M3 adds habitat *and*
 the host-by-family interaction to M2 at once. We added an intermediate rung
@@ -203,12 +203,12 @@ knowing a library's habitat does not help predict detection in it.
 We have **not** implemented the reviewer's full M0–M6 renumbering, which
 would break every stored run record and figure that names a rung. M2H
 achieves the separation the comment asks for within the existing ladder.
-Grouped cross-validation at library or site level is **not** implemented —
+Grouped cross-validation at library or site level is **not** implemented:
 see outstanding items.
 
 ---
 
-## Major comment 3 — gate thresholds. Calibrated, and reclassified
+## Major comment 3: gate thresholds. Calibrated, and reclassified
 
 We agree, and we tested it rather than arguing it. `scripts/calibrate_gates.py`
 uses the 864-fit design sweep, which records each synthetic deposit's realized
@@ -220,7 +220,7 @@ below, with mean bias −0.043 against −0.116. The gate measures something
 real.
 
 But sweeping the floor from 0.10 to 0.80 shows the separation is **smooth and
-has no knee** — the power gap is 0.21 at a floor of 0.10, 0.18 at 0.30, 0.19
+has no knee**, the power gap is 0.21 at a floor of 0.10, 0.18 at 0.30, 0.19
 at 0.45. No threshold in that range separates designs better than its
 neighbours, so stopping He at 29.1% while admitting a deposit at 30.1% was
 not defensible.
@@ -236,7 +236,7 @@ We have therefore adopted the reviewer's three-way taxonomy in code
 
 The consequence for the Results is substantial and, we think, an improvement.
 On each deposit's declared contrast, He now carries informational warnings
-(G5, G6) and Xiang one (G4), and **neither is a critical stop** — so the
+(G5, G6) and Xiang one (G4), and **neither is a critical stop**, so the
 manuscript no longer reports its posteriors as gate overrides. On the
 **target** contrast both deposits fail *structurally*, each missing an arm
 entirely, which is the paper's central claim now stated by the gate in the
@@ -244,14 +244,14 @@ right language.
 
 ---
 
-## Major comment 6 — the estimand
+## Major comment 6: the estimand
 
 §2.6 is rewritten. It now gives Δ explicitly over library × lineage cells,
 states that the reference distribution Q is the empirical joint distribution
 of (X, V) over the deposit's assessable cells pooled across arms, and spells
 out three consequences: hosts weighted by realized frequency rather than
 equally, lineages weighted by frequency so Δ is not comparable across
-different panels, and standardization over both arms pooled — which is
+different panels, and standardization over both arms pooled, which is
 precisely why low overlap matters, since Δ is then averaged partly over
 strata where one arm is unobserved. Δ is explicitly distinguished from
 individual prevalence, richness, abundance, transmission and spillover risk.
@@ -261,7 +261,7 @@ field's convention, not as a decision rule, and say so.
 
 ---
 
-## Major comment 7 — simulate the observed design
+## Major comment 7: simulate the observed design
 
 Correct that the recovery analysis granted 60% overlap where He realizes
 29.1%. The design sweep covers the low-overlap band directly, and because
@@ -276,7 +276,7 @@ comparable cell is ~30 libraries per arm:
 Recovery at the realized overlap is about half the idealized figure and the
 bias six times larger, so Table 4 is an **upper bound** on what this deposit
 could have achieved. We have also softened "could not have detected" to
-"was unlikely to detect", as the comment asks — the simulation is a
+"was unlikely to detect", as the comment asks, the simulation is a
 statement about probability, not impossibility.
 
 The design-requirement figure remains supplementary; moving it into the main
@@ -284,11 +284,11 @@ text is a layout decision we have left to the editor.
 
 ---
 
-## Major comment 8 — library-level dependence and pooling
+## Major comment 8, library-level dependence and pooling
 
 Partly a misreading that the manuscript invited, now made explicit in a new
-§2.8. **Both deposits have exactly one library per sampling site** — 206
-libraries across 206 sites for He, 37 across 37 for Xiang — so the site
+§2.8. **Both deposits have exactly one library per sampling site**, 206
+libraries across 206 sites for He, 37 across 37 for Xiang, so the site
 varying intercept *is* a library-level random intercept, and the 49 or 19
 cells of a library share it. No separate library term is identifiable on top
 of it. This also means the 0.4 ELPD that "site" buys is what a library-level
@@ -303,7 +303,7 @@ is not estimable because every library in both deposits is a pool.
 
 ---
 
-## Major comment 1 — the primary contribution, and the title
+## Major comment 1, the primary contribution, and the title
 
 Adopted. The article is reframed around **inferential readiness**: a dataset
 is ready relative to a question, and sequencing-ready, discovery-ready and
@@ -317,7 +317,7 @@ readiness framework is worth what the cases it is tested on are worth.
 
 ---
 
-## Major comment 2 — the screening of 24 datasets
+## Major comment 2, the screening of 24 datasets
 
 Addressed, with a correction the reviewer did not ask for but which the
 question forced: **the survey is purposive and iterative, not a systematic
@@ -333,25 +333,25 @@ we state that this makes our exclusion counts an upper bound on what is
 genuinely unrecoverable.
 
 `scripts/make_screening_table.py` generates **Supplementary Table S1** from
-the registry — all 24 candidates with country, unit, response states, habitat
+the registry, all 24 candidates with country, unit, response states, habitat
 axis, panel type, status, whether fitted, and whether the deficiency is
-structural or recoverable — plus `docs/screening_registry.csv`. It is
+structural or recoverable: plus `docs/screening_registry.csv`. It is
 generated, not maintained, so it cannot drift from the registry.
 
 ---
 
-## Major comment 12 — overstated universality
+## Major comment 12: overstated universality
 
 Agreed and scoped. §4.2 now states that the claim is about the deposits and
 acquisition path evaluated, names two routes we did not take that could each
-change a verdict — reprocessing public raw reads against a standardized
+change a verdict, reprocessing public raw reads against a standardized
 reference panel to reconstruct screened non-detections, and contacting
-original investigators — and adopts the reviewer's narrower formulation
+original investigators, and adopts the reviewer's narrower formulation
 verbatim as the defensible summary.
 
 ---
 
-## Outstanding — not done, and why
+## Outstanding, not done, and why
 
 We would rather name these than imply the revision is complete.
 
@@ -371,9 +371,9 @@ We would rather name these than imply the revision is complete.
    populated, so the same deposit would unblock item 2 below.
 
    Two obstacles, both stated rather than worked around. The two tables
-   mirrored publicly (Zenodo 20277017, 20287531) carry no interface column —
+   mirrored publicly (Zenodo 20277017, 20287531) carry no interface column,
    that variable is in the consortium's site table, keyed by
-   `PREDICT_EventID` — and their coordinates are rounded to one or two decimal
+   `PREDICT_EventID`, and their coordinates are rounded to one or two decimal
    places, 1 to 11 km, too coarse to recover a built-to-unbuilt label from a
    land-cover raster. Deriving the arm locally would be exactly the inference
    this paper criticizes Xin et al. for, so we have not done it. The official
@@ -399,7 +399,7 @@ We would rather name these than imply the revision is complete.
    in `config/datasets.yaml`, and running its branch of `sieve acquire`
    resolved the 22 lines of `config/genbank_queries.txt` to 6,024 records
    (57 MB). Four of those lines returned exactly `retmax_per_query`, so
-   their homolog sets are truncated and flagged as such in the run record —
+   their homolog sets are truncated and flagged as such in the run record,
    a capped esearch result is a biased subset, not a smaller one, and a
    selection analysis run on one would not be what it appears to be.
 
@@ -407,7 +407,7 @@ We would rather name these than imply the revision is complete.
    `select_lineages` (`scripts/sieve/evolution/sequences.py`) takes the
    first token of each FASTA header as a lineage key and looks it up as a
    `virus_id` in the deposit's viruses table. A GenBank defline's first
-   token is an accession — `PV605111.1` — which is no deposit's `virus_id`,
+   token is an accession (`PV605111.1`) which is no deposit's `virus_id`,
    so every sequence becomes a one-member lineage of unknown family and the
    focal-family filter drops it. On the fetched set that is all 6,024
    records excluded for both library-level deposits, and zero lineages
@@ -418,24 +418,24 @@ We would rather name these than imply the revision is complete.
    Two further prerequisites, recorded so the next attempt does not
    rediscover them. The query file targets family-level homologs by taxid
    plus one accession range, `PV605111-PV605345`, which is Xin et al.
-   2025's deposit — it does not target He's own accessions at all, so the
+   2025's deposit, it does not target He's own accessions at all, so the
    reviewer's specific point is untouched by it. And `evolution.yaml` names
    `iqtree2` and `hyphy_gard`, neither of which is installed here; both
    degrade to documented exclusions rather than failures, so Figure S2
    would still not generate even with the mapping in place.
 
    Note that the PREDICT deposit in item 1 carries accessions in the test
-   table itself, so one acquisition path would serve both items — and
+   table itself, so one acquisition path would serve both items, and
    because those accessions arrive already keyed to the deposit's own rows,
    PREDICT may supply the mapping that this item lacks. We have not moved
    Figure S2 out of the supplement pending that decision.
-3. ~~**Grouped cross-validation** at library or site level (Major 9)~~ —
+3. ~~**Grouped cross-validation** at library or site level (Major 9)~~:
    **done**. Every ladder is now scored a second way, holding out one whole
    library at a time, by running PSIS over the within-library sum of the
    pointwise log-likelihood; with one library per site the two groupings
    coincide, so this is the site-level comparison as well. No refitting was
    needed. The conclusion holds: for He, host and tissue buy +34.85, the
-   host-by-family interaction +93.47, and habitat −0.54 — still nothing, and
+   host-by-family interaction +93.47, and habitat −0.54, still nothing, and
    slightly less than under cell-level scoring. The one step that moves is
    site, +0.36 to −0.25, which is what section 2.8's library-equals-site
    identity predicts. Pareto k degrades under grouping, as it must: 6 of
@@ -445,7 +445,7 @@ We would rather name these than imply the revision is complete.
 4. **Expanded literature review** (Minor). **Largely done**, and the
    original entry here understated it until we revisited the draft. The
    introduction carried a single citation when the reviewer read it, and
-   that one was to the author's own earlier paper — what the draft offered
+   that one was to the author's own earlier paper, what the draft offered
    as a literature review was one self-citation, and seven of the
    introduction's eight paragraphs cited nothing at all. The claims left
    unsupported were the motivating ones: that the eco-epidemiological
@@ -480,18 +480,18 @@ We would rather name these than imply the revision is complete.
    expectation these deposits were asked to test and which our nulls leave
    standing rather than overturn. The Discussion now cites (1), (2), (4),
    (5), (8) and (9) alongside its original four.
-5. ~~Prior predictive results per dataset~~ — **done**. §2.4 now reports
+5. ~~Prior predictive results per dataset~~: **done**. §2.4 now reports
    both: He's prior-implied marginal detection rate has median 12.2% (95%
    0.7–47.7%), Xiang's 12.4% (0.6–54.2%), both passing with no warnings,
    against observed raw rates of 1.9% and 10.1%.
 6. ~~**A dated pre-specification** establishing what was fixed in advance
-   (Minor, Methods 2.7)~~ — **done**. Extracted to
+   (Minor, Methods 2.7)~~: **done**. Extracted to
    [`PRE_SPECIFICATION.md`](PRE_SPECIFICATION.md), with a `git` command beside
    every claim so a reader can check it rather than take it.
 
    The substance: the gates, priors, model ladder and `primary_model: M3`
    were committed on 2026-11-08, and the first real deposit was canonicalised
-   on 2026-12-17 — **39 days** later. Across that span not one numeric bound
+   on 2026-12-17: **39 days** later. Across that span not one numeric bound
    moved. `git diff a31907f 85b5d2c~1 -- config/qc_gates.yaml` prints a single
    comment line, `EvoNexus` → `Sieve`; the same diff on the priors and the
    ladder prints only `bat` → `host`. That matters most for G5's 0.30
@@ -504,16 +504,16 @@ We would rather name these than imply the revision is complete.
    lineage panel is not pre-specified with respect to these deposits. The
    deposit set, the fallback contrasts and the figure set were all chosen with
    data in hand. And the reclassification of G4 and G5 from stops to warnings
-   was made on 2026-12-25, after He's 29.1% was known — justified by a
+   was made on 2026-12-25, after He's 29.1% was known, justified by a
    calibration against 864 synthetic fits rather than that one value, but made
    in that order, and said so plainly.
-7. ~~**Public study-design calculator** (optional)~~ — **built**.
+7. ~~**Public study-design calculator** (optional)~~: **built**.
    `docs/design_calculator.html` is a self-contained page: pick libraries per
    arm, host overlap and a true effect size, and it reports whether G4 and G5
    would admit the deposit and what the model recovered. Every number in it is
    a count from the 864-fit design sweep, embedded as JSON, so the page opens
    from the filesystem with no server and cannot drift from the artifact it
-   reports — `scripts/make_design_calculator.py` regenerates it, and
+   reports, `scripts/make_design_calculator.py` regenerates it, and
    `scripts/sieve/design/calculator.py` is the same logic for use from Python.
 
    Three choices worth stating, because each one refuses to make the tool look
@@ -521,21 +521,21 @@ We would rather name these than imply the revision is complete.
    grid, an off-grid request is answered at the nearest cell and says so, and a
    smooth surface drawn through 24-replicate cells would imply a precision that
    is not there. Every proportion carries a 95% Wilson interval, because at
-   n = 24 the point estimate is the less honest number — the design this paper
+   n = 24 the point estimate is the less honest number, the design this paper
    actually analysed, 15 libraries per arm at 29% overlap, reports 0% power
    with an interval running to 14%. And every answer carries the caveat that
    the sweep's deposits were generated by the same model that analyses them,
    which bounds the method's behaviour on an easy question rather than
    promising it on real data.
-8. ~~**Figure redesign** — removing the explanatory callout boxes so the
-   figures read as publication figures rather than slides~~ — **done**. The
+8. ~~**Figure redesign**, removing the explanatory callout boxes so the
+   figures read as publication figures rather than slides~~, **done**. The
    tinted takeaway band and the paragraph under each panel are off the canvas.
    They were not deleted: that text is the only plain-language account of what
    each panel means, and it is what a journal prints in the legend, so the
    figure module now collects it either way and chooses only whether to draw
    it. It is written beside each figure as `<Name>_notes.json` and folded into
    the generated legend, each panel's prose into its own entry.
-   `style.annotations` in `config/figures.yaml` picks the mode — `publication`
+   `style.annotations` in `config/figures.yaml` picks the mode, `publication`
    by default, `explanatory` for slides and for review copies where a figure
    travels without its legend. The grid had to follow, since it had reserved
    the space those boxes occupied and every figure would otherwise carry a band
@@ -552,7 +552,7 @@ We would rather name these than imply the revision is complete.
 
    Writing it exposed three defects that were invisible from outside. The
    pass was silently skipping the transcription steps, so the stratum
-   analyses only succeeded because their inputs were already on disk — on a
+   analyses only succeeded because their inputs were already on disk: on a
    fresh clone it would have failed. The recovery study defaulted to 30
    replicates where the published artifact used 40, so an unguarded re-run
    would have replaced it. And the design sweep had been produced under a
@@ -567,8 +567,8 @@ We would rather name these than imply the revision is complete.
    the evidence for determinism that a single run cannot give.
 
    That second pass found a fourth skipped artifact and a fifth defect. The
-   draw-sensitivity table — the whole evidence for section 3.6, and the data
-   behind Figure 5D — was not produced by the pass at all, and running its
+   draw-sensitivity table, the whole evidence for section 3.6, and the data
+   behind Figure 5D, was not produced by the pass at all, and running its
    script the obvious way replaced the published 24-fit grid with a 16-fit
    one, because the default seed list held four seeds where the manuscript
    describes six. The default now matches the paper, the script refuses to

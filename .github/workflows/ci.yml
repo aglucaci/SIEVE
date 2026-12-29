@@ -124,7 +124,7 @@ jobs:
         # Both ends of the supported range, each with a JDK that version can
         # actually run on. Nextflow bundles its own Groovy, so a JDK newer
         # than the release supports fails with "Unsupported class file major
-        # version" before any pipeline code is parsed — Java 25 needs
+        # version" before any pipeline code is parsed, Java 25 needs
         # Nextflow 26+. Testing only one end hides real breakage: the strict
         # syntax of 25.10+ rejects constructs the old parser accepted, while
         # older releases lack newer output forms.

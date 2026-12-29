@@ -144,7 +144,7 @@ class StudyRecord:
         if self.extracted_sample_size:
             return (
                 f"{self.extracted_sample_size} "
-                "— read out of the abstract by pattern; CHECK against the paper",
+                ", read out of the abstract by pattern; CHECK against the paper",
                 False,
             )
         return "Not stated in the abstract; read the Methods.", False
@@ -513,7 +513,7 @@ def write_docx(
             document.add_heading("Criteria", level=3)
             for name, verdict, detail in record.criteria:
                 para = document.add_paragraph(style="List Bullet")
-                label = para.add_run(f"{name} — {verdict}: ")
+                label = para.add_run(f"{name}, {verdict}: ")
                 label.bold = True
                 body = para.add_run(detail)
                 if verdict != "pass":
@@ -554,11 +554,11 @@ _TIER_ORDER = ("tier1_primary", "tier1_pending_label", "tier2_aggregate",
                "blocked", "undetermined", "unusable")
 
 _TIER_LABEL = {
-    "tier1_primary": "Tier 1 — usable for the primary contrast",
-    "tier1_pending_label": "Tier 1 but for one field — habitat label not published",
-    "tier2_aggregate": "Tier 2 — aggregate grain",
-    "blocked": "Blocked — not retrieved",
-    "undetermined": "Undetermined — a required fact is unrecorded",
+    "tier1_primary": "Tier 1, usable for the primary contrast",
+    "tier1_pending_label": "Tier 1 but for one field, habitat label not published",
+    "tier2_aggregate": "Tier 2, aggregate grain",
+    "blocked": "Blocked, not retrieved",
+    "undetermined": "Undetermined, a required fact is unrecorded",
     "unusable": "Unusable",
 }
 

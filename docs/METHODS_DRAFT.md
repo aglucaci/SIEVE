@@ -1,4 +1,4 @@
-# Methods — working draft
+# Methods: working draft
 
 ## The problem the model is built around
 
@@ -8,7 +8,7 @@ never looked for at all. A naive matrix of library × viral lineage therefore
 has three kinds of cell collapsed into two: a detection, a genuine negative,
 and an absence of evidence. Treating the third as a zero is the single
 largest source of spurious habitat association in this literature, because
-screening effort is not distributed at random across habitats — urban rodents
+screening effort is not distributed at random across habitats: urban rodents
 and wild carnivores are not assayed for the same panels at the same depths.
 
 The model is organised around keeping those three states apart.
@@ -18,10 +18,10 @@ The model is organised around keeping those three states apart.
 For library *l* and viral lineage unit *v*, the response `Y_lv` takes one of
 three states:
 
-- **positive** — the lineage was detected in that library;
-- **negative** — the lineage was screened for in that library at adequate
+- **positive**, the lineage was detected in that library;
+- **negative**, the lineage was screened for in that library at adequate
   depth and not detected;
-- **unassessable** — the lineage was never screened in that library, or the
+- **unassessable**, the lineage was never screened in that library, or the
   library's effective sequencing depth falls below the floor.
 
 **Only positive and negative cells enter the likelihood.** Unassessable cells
@@ -67,13 +67,13 @@ where
 | $c_{t(l)}$ | varying intercept by tissue |
 | $g_{r(l)}$ | varying intercept by sampling site |
 | $\gamma_D \log D_l$ | effective sequencing depth |
-| $\gamma_N \log N_l$ | pool size — number of animals in the library |
+| $\gamma_N \log N_l$ | pool size: number of animals in the library |
 | $\gamma_T T_l$ | standardised collection time |
 | $\theta^\top E_l$ | site-level ecological covariates |
 
 Varying effects use a non-centred parameterisation. This is not a stylistic
-choice: the host × family interaction is sparse — most host-by-family
-combinations are never observed — and the centred form samples it badly.
+choice: the host × family interaction is sparse, most host-by-family
+combinations are never observed, and the centred form samples it badly.
 
 $\beta_U$ is a single coefficient shared across families and lineages. Two
 consequences follow and both matter when reading results. Per-family contrasts
@@ -94,8 +94,8 @@ copied into the run record and the QC report, so an estimate never travels
 without the reason its estimand was chosen.
 
 The two deposits analysed here declare `agricultural` vs `wild` (He et al.
-2022 — a captivity contrast) and `settlement` vs `greenspace` (Xiang et al.
-2026 — an urbanisation contrast). **These are not the same estimand and
+2022: a captivity contrast) and `settlement` vs `greenspace` (Xiang et al.
+2026: an urbanisation contrast). **These are not the same estimand and
 neither is the shipped one.**
 
 ## Model ladder
@@ -114,7 +114,7 @@ set:
 
 M3 is the primary model, M4 the ecological one. The ladder exists so that the
 habitat term is introduced *after* technical effort, sample composition and
-geography have each been given their chance to explain detection — and so
+geography have each been given their chance to explain detection, and so
 that the improvement attributable to habitat can be read off a comparison
 rather than asserted.
 
@@ -124,7 +124,7 @@ All continuous predictors are standardised (mean 0, sd 1) on the modelled
 subset, so priors are on the standardised scale. The default `regularizing`
 variant is weakly informative and data-independent:
 
-- intercept ~ Normal(−3.0, 1.5) — centred on a low baseline detection rate
+- intercept ~ Normal(−3.0, 1.5), centred on a low baseline detection rate
 - $\beta_U$ ~ Normal(0, 1.0)
 - varying-effect scales ~ HalfNormal(1.0), batch 0.75, host × family
   interaction 0.5
@@ -153,7 +153,7 @@ so the prediction is for a new site and a new sequencing run rather than for
 any site in the data.
 
 Reported quantities are the standardised detection probability at each pole,
-their difference, $\beta_U$ on the log-odds scale, and the odds ratio — each
+their difference, $\beta_U$ on the log-odds scale, and the odds ratio: each
 with a 95% HDI and the posterior probability of direction.
 
 **This is an observational association standardised to a common sampling
@@ -175,13 +175,13 @@ Seven gates run before the primary model, over the built tables:
 | G7 | Viral classification | lineages map to the declared viral families |
 
 G4 and G5 are assertions about a *specific habitat pair*, and take the
-resolved contrast as an argument — they are not properties of a dataset in the
+resolved contrast as an argument: they are not properties of a dataset in the
 abstract. A critical failure sets `primary_model_allowed` false and the
 primary model is not run. `--despite-gates` overrides this; the resulting
 posterior is labelled and the QC verdict travels beside it.
 
 **No gate threshold is adjusted to admit a dataset.** Both deposits analysed
-to date fail — one by 0.9 percentage points — and both remain failed.
+to date fail (one by 0.9 percentage points) and both remain failed.
 
 ## Fitting and convergence
 
@@ -199,18 +199,18 @@ Models are compared by PSIS-LOO with pointwise log-likelihoods, reporting
 `elpd_loo`, `p_loo`, standard error, pairwise differences with their standard
 errors, and Pareto-k warnings. Where PSIS-LOO cannot be computed the pipeline
 falls back to plain importance-sampled LOO and records that the result lacks
-Pareto smoothing and k diagnostics, with the reason — a result computed
+Pareto smoothing and k diagnostics, with the reason: a result computed
 without those diagnostics is never presented as if it had them.
 
 Every fit is accompanied by sensitivity analyses along three axes: prior
 variant (regularizing / tight / wide), lineage resolution (lineage / family /
-strict), and four restrictions —
+strict), and four restrictions,
 
-- **overlap_only** — host species observed at both poles, which tests whether
+- **overlap_only**, host species observed at both poles, which tests whether
   the contrast rests on a within-species comparison;
-- **no_pools** — single-animal libraries only;
-- **drop_rare_lineages** — lineages with ≥ 5 detections;
-- **depth_matched** — the overlapping effective-depth range across poles.
+- **no_pools**: single-animal libraries only;
+- **drop_rare_lineages**: lineages with ≥ 5 detections;
+- **depth_matched**: the overlapping effective-depth range across poles.
 
 A restriction that leaves nothing to fit is reported as `not estimable` with
 the reason, not omitted and not silently returned unrestricted.

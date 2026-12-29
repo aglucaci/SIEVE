@@ -37,7 +37,7 @@ def prior_predictive_check(
     """Simulate detections under the priors alone and judge plausibility.
 
     Priors that imply, say, a 90% chance that every library carries every
-    lineage are not weakly informative — they are wrong, and this check is how
+    lineage are not weakly informative, they are wrong, and this check is how
     that is noticed before any data is used.
     """
     rng = np.random.default_rng(seed)

@@ -215,12 +215,12 @@ def build_legends(store: ArtifactStore, config: dict[str, Any],
         lines: list[str] = [f"# {name} legend", ""]
 
         if synthetic:
-            lines += ["> **SYNTHETIC DATA — software validation only. "
+            lines += ["> **SYNTHETIC DATA: software validation only. "
                       "No value below describes a real animal, virus or place.**", ""]
 
         if status != "ok":
             lines += [
-                f"**{name}: {spec.get('title', name)} — NOT GENERATED.**",
+                f"**{name}: {spec.get('title', name)}, NOT GENERATED.**",
                 "",
                 "Required analysis outputs were unavailable:",
                 "",
@@ -237,7 +237,7 @@ def build_legends(store: ArtifactStore, config: dict[str, Any],
             continue
 
         lines += [f"**{spec.get('title', name)}.**", ""]
-        lines += ["## Question", "", spec.get("question", "—"), ""]
+        lines += ["## Question", "", spec.get("question", "n/a"), ""]
 
         observations = _observations(store, name)
         lines += ["## Data and number of observations", ""]

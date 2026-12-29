@@ -1,4 +1,4 @@
-# Sieve — pip install path.
+# Sieve: pip install path.
 #
 #   python -m pip install -r requirements.txt
 #

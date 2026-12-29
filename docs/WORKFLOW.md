@@ -68,7 +68,7 @@ profile on both that end of the range and the current stable release.
 Two independent constraints apply:
 
 * **Parser.** Nextflow's strict syntax (25.10 onwards) rejects constructs the
-  older parser accepted — `include` inside a workflow body, `return` in a
+  older parser accepted, `include` inside a workflow body, `return` in a
   workflow body, and `workflow.onComplete` as a script-level statement. The
   pipeline avoids all three, and avoids the newer `env('VAR')` output form
   that older releases lack, so one source tree satisfies both.
@@ -85,14 +85,14 @@ NXF_VER=24.10.5 nextflow run . -profile test
 ```
 
 If that fails with a class-file-version error, your JDK is newer than that
-Nextflow release supports — use a current Nextflow, or an older JDK.
+Nextflow release supports, use a current Nextflow, or an older JDK.
 
 ## Processes
 
 | Process | Module | Label | Does |
 | --- | --- | --- | --- |
 | `ACQUIRE_DATA` | acquisition | network | Manifest, raw download, inventory |
-| `DOWNLOAD_READS` | acquisition | network | SRA FASTQ (`raw_reads` only; output unused — see below) |
+| `DOWNLOAD_READS` | acquisition | network | SRA FASTQ (`raw_reads` only; output unused, see below) |
 | `HARMONIZE_METADATA` | metadata | light | Canonical tables + crosswalk |
 | `RUN_QC_GATES` | metadata | light | G1–G7, QC report, waterfall |
 | `CREATE_MATRIX` | viromics | light | Analysis frame per resolution |
@@ -129,7 +129,7 @@ See [`params.yaml`](../params.yaml) for a commented template and
 ## Running without Nextflow
 
 Every process is a thin wrapper around one CLI subcommand, so the whole
-pipeline can be driven directly — useful for debugging a single step:
+pipeline can be driven directly: useful for debugging a single step:
 
 ```bash
 sieve acquire      --out-dir results/x/acquisition --synthetic --offline
@@ -168,7 +168,7 @@ response, and the distinction between an assay-tested negative and an
 deposit's screening metadata rather than from reads Sieve processed itself.
 
 Reconstructing detections independently would mean adding a reference-panel
-build, a mapping step, and explicit depth and coverage-breadth thresholds —
+build, a mapping step, and explicit depth and coverage-breadth thresholds,
 and then rewriting G3 against those thresholds instead of against the
 deposit's metadata. Until that exists, `raw_reads` is a download mode, not an
 analysis mode, and the pipeline says so rather than implying otherwise.
@@ -176,8 +176,8 @@ analysis mode, and the pipeline says so rather than implying otherwise.
 ## Running a real dataset
 
 Every real run names its dataset. The project's shipped estimand is
-settlement versus wild, and **neither built deposit can reach it** — He 2022
-has no settlement arm, Xiang 2026 has no wild arm — so a run left on the
+settlement versus wild, and **neither built deposit can reach it**, He 2022
+has no settlement arm, Xiang 2026 has no wild arm, so a run left on the
 default produces a one-armed frame that `build_analysis_frame` refuses to
 call estimable.
 
@@ -208,11 +208,11 @@ sieve analyze --dataset he2022_game_animals --despite-gates --cores 1 --report
 Figures land in `results/<dataset>/report/figures/` as PDF, SVG and PNG, with
 their source tables beside them. Figure 3 needs connectivity and Figure 5
 needs the cross-validation folds, so without `--report` both are emitted as
-"not generated" placeholders — which reads as a limitation of the data rather
+"not generated" placeholders, which reads as a limitation of the data rather
 than a stage that was never run. Cross-validation is the slow part.
 
-**A failed critical gate stops the fit.** That is the pipeline's own rule —
-`on_critical_failure.stop_primary_model` — not something the wrapper invents,
+**A failed critical gate stops the fit.** That is the pipeline's own rule,
+`on_critical_failure.stop_primary_model`, not something the wrapper invents,
 and neither built deposit currently passes it. The command exits 2, which
 means "it ran, and the data did not clear the gates"; exit 1 is reserved for a
 run that could not start. To fit anyway, say so:
@@ -246,7 +246,7 @@ itself when stderr is not a terminal, so redirected logs stay clean.
 
 Progress lines are tagged by what they are: `OK`, `WARN`, `GATE` for a gate's
 verdict on the data, and `ERROR` for a genuine failure of the software. A
-`GATE` line is not an error — see the QC stop above.
+`GATE` line is not an error: see the QC stop above.
 
 ### The stages separately
 
@@ -290,8 +290,8 @@ stopped by one:
 
 | | G4 Exposure | G5 Overlap | verdict |
 |---|---|---|---|
-| He 2022, agricultural vs wild | pass — 175 / 31 libraries | **fail** — 29.1% of libraries in overlap-supported species, against a 30% floor | STOP |
-| Xiang 2026, settlement vs greenspace | **fail** — 7 greenspace libraries against a floor of 15; 66.2% habitat-classified against 70% | — | STOP |
+| He 2022, agricultural vs wild | pass (175 / 31 libraries | **fail**) 29.1% of libraries in overlap-supported species, against a 30% floor | STOP |
+| Xiang 2026, settlement vs greenspace | **fail**, 7 greenspace libraries against a floor of 15; 66.2% habitat-classified against 70% |, | STOP |
 
 `primary_model_allowed` is `false` for both, so the pipeline routes to the
 descriptive branch and no habitat effect is claimed. Neither threshold was

@@ -15,7 +15,7 @@ Four things about it decide how this builder behaves.
 
 **The abundance floor is stated, not inferred.** The sheet is named
 ``Table S2 virus_RPM (RPM>=10)``. A zero therefore means "below 10 RPM in a
-library that was screened", which is a negative at a declared threshold — the
+library that was screened", which is a negative at a declared threshold, the
 same status as any other tested-and-absent cell, and a better footing than
 the Wuhan/Shenzhen floor, which had to be read off the smallest surviving
 value. No cell here is ``unassessable``: every one of the 239 libraries was
@@ -31,7 +31,7 @@ condition`` is Breeding (175), Zoo (33) and Wild (31). Breeding farms are
 animal agriculture, so they map to ``agricultural``; wild maps to ``wild``.
 Zoos are deliberately left ``unknown`` by default. A zoo enclosure is a built
 structure inside a settlement, but the animal's exposure is to keepers,
-imported feed and other captive species rather than to a city — calling it
+imported feed and other captive species rather than to a city: calling it
 ``settlement`` would silently make zoo pangolins comparable to city rats.
 Pass ``zoo_habitat="settlement"`` to decide otherwise; the diagnostics record
 which way it went either way.
@@ -48,7 +48,7 @@ SRA RunInfo for BioProjects PRJNA793740 and PRJNA795267, whose
 S1. Rather than reach for the network mid-build, the builder expects the
 RunInfo CSVs beside the spreadsheets and refuses with the two commands that
 fetch them when they are absent. Without depth, ``build_analysis_frame``
-drops every row — a failure that would otherwise show up as an empty ledger
+drops every row: a failure that would otherwise show up as an empty ledger
 long after the build appeared to succeed.
 """
 
@@ -602,7 +602,7 @@ def run_build_he2022(
     """Build the canonical tables and write them, with a run record.
 
     Returns the same shape as ``run_build_xiang2026`` and
-    ``run_build_xin2025`` — ``status`` and ``summary`` keys included — because
+    ``run_build_xin2025`` (``status`` and ``summary`` keys included) because
     ``sieve.harmonize.available`` reads every builder through one contract.
     """
     from sieve.core.io import write_json, write_table

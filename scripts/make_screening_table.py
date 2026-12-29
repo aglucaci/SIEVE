@@ -98,7 +98,7 @@ def main() -> int:
 
     fitted = int(frame.fitted.sum())
     lines = [
-        "# Supplementary Table S1 — the screening registry",
+        "# Supplementary Table S1, the screening registry",
         "",
         f"Every one of the {len(frame)} candidate datasets considered, "
         f"of which {fitted} were fitted. Generated from "
@@ -113,18 +113,18 @@ def main() -> int:
     for i, r in frame.iterrows():
         lines.append(
             f"| {i + 1} | {r.key} | {r.country} | {r.observation_unit} | "
-            f"{r.response_states} | {r.habitat_axis or '—'} | {r.panel_type} | "
+            f"{r.response_states} | {r.habitat_axis or 'n/a'} | {r.panel_type} | "
             f"{r.status} | {'yes' if r.fitted else 'no'} | {r.deficiency} |")
     lines += ["", "## Why each candidate was or was not fitted", ""]
     for i, r in frame.iterrows():
-        lines.append(f"**{i + 1}. {r.key}** — {r.title}")
+        lines.append(f"**{i + 1}. {r.key}**, {r.title}")
         lines.append("")
         if r.doi:
             lines.append(f"- DOI: {r.doi}")
         if r.sample_size:
             lines.append(f"- Sampling: {r.sample_size}")
-        lines.append(f"- Arms present: urban — {r.urban_arm}; "
-                     f"wild/non-built — {r.wild_arm}")
+        lines.append(f"- Arms present: urban, {r.urban_arm}; "
+                     f"wild/non-built, {r.wild_arm}")
         lines.append(f"- Panel: {r.panel_type}"
                      + (f", {r.n_lineages} lineages" if r.n_lineages != "" else ""))
         lines.append(f"- Depth: {r.depth_source}")

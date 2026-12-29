@@ -2,7 +2,7 @@
 
 Two things matter here beyond "it runs". First, the contrast is resolved
 *before* any stage runs, so an undeclared dataset fails in the first second
-rather than after a build. Second, a critical QC gate stops the fit — a
+rather than after a build. Second, a critical QC gate stops the fit: a
 wrapper that quietly fitted anyway would turn the pipeline's own stop rule
 into a suggestion.
 """

@@ -5,7 +5,7 @@ its artifacts live at. Until now those URLs were only ever followed by hand,
 into a scratch directory that gets cleared. That is a reproducibility hole
 with a familiar shape: the real-deposit tests resolve their paths through
 environment variables and *skip silently* when the directory is empty, so a
-cleared scratchpad does not fail the suite — it quietly stops checking.
+cleared scratchpad does not fail the suite: it quietly stops checking.
 
 This module closes it. ``fetch_registry`` walks the registry, downloads each
 artifact into ``<out_dir>/<candidate_id>/<name>``, and checksums it.
@@ -21,7 +21,7 @@ Re-pinning is a deliberate act (``--repin``), not a side effect of fetching.
 hand-curated YAML file full of folded scalars, comments and a deliberate key
 order, written for people to read. Round-tripping it through a YAML dumper to
 add two machine-generated fields would silently reformat all of it. So the
-checksums go to ``config/deposits.lock.json`` instead — machine-written, and
+checksums go to ``config/deposits.lock.json`` instead, machine-written, and
 visibly so.
 
 The ``approx_bytes`` the registry already carries is used as a weak check for
@@ -132,7 +132,7 @@ class FetchReport:
 
     @property
     def status(self) -> str:
-        """``ok``, ``unverified`` or ``failed`` — the worst outcome present."""
+        """``ok``, ``unverified`` or ``failed``, the worst outcome present."""
         seen = {r.outcome for r in self.results}
         if seen & _FAILING:
             return "failed"
@@ -231,7 +231,7 @@ def selected_artifacts(
         if barren:
             raise FetchError(
                 "no artifacts recorded for: " + ", ".join(sorted(barren))
-                + " — the registry has no URL to follow"
+                + ", the registry has no URL to follow"
             )
     else:
         wanted = {k: v for k, v in candidates.items() if v.get("artifacts")}
@@ -532,8 +532,8 @@ def fetch_registry(
                 )
             )
 
-    # Record a checksum for anything that arrived without one, and — only when
-    # asked — overwrite a pin the server now disagrees with.
+    # Record a checksum for anything that arrived without one, and, only when
+    # asked, overwrite a pin the server now disagrees with.
     if not check_only:
         for item in report.results:
             if not item.sha256:
@@ -597,5 +597,5 @@ def report_lines(report: FetchReport) -> list[str]:
         f"{name} {counts[name]}" for name in OUTCOMES if counts.get(name)
     )
     lines.append("")
-    lines.append(f"{shown}  —  {report.total_bytes:,} bytes")
+    lines.append(f"{shown}, {report.total_bytes:,} bytes")
     return lines

@@ -220,14 +220,14 @@ def habitat_contrast(
     family_rows: list[dict[str, Any]] = []
     for family, draws in std["by_family"].items():
         diff = draws["p_settlement"] - draws["p_wild"]
-        row = _summary_row(f"difference — {family}", diff, "probability difference", hdi_prob)
+        row = _summary_row(f"difference, {family}", diff, "probability difference", hdi_prob)
         row["virus_family"] = family
         family_rows.append(row)
 
     host_rows: list[dict[str, Any]] = []
     for host, draws in std["by_host"].items():
         diff = draws["p_settlement"] - draws["p_wild"]
-        row = _summary_row(f"difference — {host}", diff, "probability difference", hdi_prob)
+        row = _summary_row(f"difference, {host}", diff, "probability difference", hdi_prob)
         row["host_species"] = host
         host_rows.append(row)
 

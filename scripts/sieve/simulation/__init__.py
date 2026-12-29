@@ -1,4 +1,4 @@
-"""Synthetic deposit generation, for design analysis — never for reporting.
+"""Synthetic deposit generation, for design analysis: never for reporting.
 
 Nothing in this package may be used to supply an arm, a library or a cell that
 a real deposit does not contain. Its outputs answer the question "what would a

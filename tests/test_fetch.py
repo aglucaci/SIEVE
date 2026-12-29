@@ -5,7 +5,7 @@ The fetcher exists to make a claim that the rest of the pipeline relies on:
 of what follows is about the refusal. A download that does not match its pin
 must not reach the disk, a file already on disk that drifts from its pin must
 be reported rather than used, and neither may be healed as a side effect of
-an ordinary fetch — re-pinning is deliberate or it is worthless.
+an ordinary fetch: re-pinning is deliberate or it is worthless.
 
 The second theme is that *unverified is not verified*. An artifact with no
 checksum on record is reported as ``unpinned``/``cached`` and drives the run

@@ -3,7 +3,7 @@
 Two jobs:
 
 1. Provide a laptop-scale dataset that exercises the *whole* pipeline,
-   including metadata harmonization — so the files it writes deliberately use
+   including metadata harmonization, so the files it writes deliberately use
    messy, source-like column names rather than the canonical schema.
 2. Provide ground-truth parameters for parameter recovery, so the Bayesian
    machinery can be checked against a known answer.

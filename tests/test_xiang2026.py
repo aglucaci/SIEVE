@@ -329,7 +329,7 @@ def test_real_deposit_habitat(real_built):
 
 @real_deposit
 def test_real_deposit_settlement_vs_greenspace(real_built):
-    """37 pure libraries, 36 after gate G5. Not 46 — that figure came from
+    """37 pure libraries, 36 after gate G5. Not 46, that figure came from
     lumping industrial estates, parks and fields into one arm."""
     pairs = {tuple(o["pair"]): o for o in real_built["diagnostics"]["contrast"]["available_pairs"]}
     option = pairs.get(("settlement", "greenspace")) or pairs[("greenspace", "settlement")]

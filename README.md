@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/sieve-logo-dark.svg">
-    <img src="assets/sieve-logo.svg" alt="Sieve — Bayesian inference of viral host sharing" width="560">
+    <img src="assets/sieve-logo.svg" alt="Sieve, Bayesian inference of viral host sharing" width="560">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@ outputs. Every source file is recorded with its URL, retrieval date and
 checksum before anything is interpreted.
 
 The name is the method: apparent viral sharing is passed through successive
-meshes — sequencing effort, host composition, site, habitat, host phylogeny —
+meshes (sequencing effort, host composition, site, habitat, host phylogeny)
 and what the pipeline reports is what is left on the other side.
 
 ---
@@ -24,7 +24,7 @@ and what the pipeline reports is what is left on the other side.
 Across sequencing libraries, does the probability of detecting a given
 viral RNA lineage differ between human-settlement and wild habitats, once the
 comparison is standardized to the same host species, tissues, sequencing
-effort and sampling design — and which host species are expected to co-detect
+effort and sampling design, and which host species are expected to co-detect
 the same lineages under that common design?
 
 ### What that question is, and is not
@@ -33,14 +33,14 @@ It is a question about **detection probability in a sequencing library**, not
 about infection prevalence in an animal. The unit is a library × lineage cell:
 *was this lineage found in this library, given that this library was screened
 for it at adequate depth?* Prevalence in a host population is a different
-quantity, and a virome deposit generally cannot support it — pooled libraries
+quantity, and a virome deposit generally cannot support it, pooled libraries
 are not independently sampled animals, and the number of animals behind a
 detection is often unrecorded.
 
 Each clause in the question is there because the literature it speaks to
 makes it necessary:
 
-- **"between human-settlement and wild habitats"** — the expectation under
+- **"between human-settlement and wild habitats"**: the expectation under
   test. Zoonotic host diversity is higher in human-dominated ecosystems
   ([Gibb et al., *Nature* 2020](https://doi.org/10.1038/s41586-020-2562-8)),
   and the mammalian traits predicting spillover are themselves associated
@@ -53,7 +53,7 @@ makes it necessary:
   deposits can actually carry that reading.
 
 - **"standardized to the same host species, tissues, sequencing effort and
-  sampling design"** — without this the contrast is not interpretable. A
+  sampling design"**: without this the contrast is not interpretable. A
   habitat difference in raw detection rate is equally consistent with a
   difference in which species were caught, which tissues were sequenced, or
   how deeply. The standardization is g-computation over a common covariate
@@ -65,7 +65,7 @@ makes it necessary:
   group contrast. It remains an observational association, not a causal
   effect of urbanization.
 
-- **"the probability of detecting"** — this presupposes a denominator. A
+- **"the probability of detecting"**: this presupposes a denominator. A
   detection matrix holding only positives cannot support a probability,
   because every unobserved cell is consistent both with a true negative and
   with a cell that was never screened. This is the decisive practical
@@ -75,7 +75,7 @@ makes it necessary:
   2018](https://doi.org/10.1016/j.cell.2018.02.043)), but routine sequencing
   does not produce a recoverable denominator.
 
-- **"which host species are expected to co-detect the same lineages"** — the
+- **"which host species are expected to co-detect the same lineages"**, the
   second half is a prediction under the fitted model, not an observed
   network. Atlases such as [VIRION](https://doi.org/10.1128/mbio.02985-21)
   record host–virus pairs that *have been observed*; the quantity here is
@@ -127,7 +127,7 @@ answered it. Four cover neighbouring ground, and none covers this one:
 - **[unmarked](https://doi.org/10.18637/jss.v043.i10)** (Fiske & Chandler,
   *J Stat Softw* 2011) and
   **[spOccupancy](https://doi.org/10.1111/2041-210x.13897)** (Doser et al.,
-  *Methods Ecol Evol* 2022) fit exactly the right class of model —
+  *Methods Ecol Evol* 2022) fit exactly the right class of model:
   detection-conditional occupancy with imperfect detection. They expect
   repeat-visit survey designs with a defined sampling frame. Public virome
   deposits are not surveys: effort is a sequencing depth, not a visit count,
@@ -137,8 +137,8 @@ answered it. Four cover neighbouring ground, and none covers this one:
   in reads. They produce the detections this pipeline consumes. They are
   upstream of the question here, not an answer to it.
 
-The gap is the join between them: a three-state detection matrix — detected,
-screened-and-absent, never-assessed — carried through an effort-standardized
+The gap is the join between them: a three-state detection matrix, detected,
+screened-and-absent, never-assessed, carried through an effort-standardized
 hierarchical model without ever imputing an unscreened cell as a zero. No tool
 found does that, and bolting it onto any of the four would mean changing the
 assumption each of them is built on. That is the test from
@@ -190,7 +190,7 @@ puts it on your `PATH`. Without it there is no `sieve` command, only
 `PYTHONPATH=scripts python -m sieve.cli`.
 
 `-e` installs in editable mode, so the command always runs the code in your
-checkout — edit a module and the next `sieve` invocation uses it, with no
+checkout, edit a module and the next `sieve` invocation uses it, with no
 reinstall. Drop the `-e` for a fixed copy.
 
 Check it:
@@ -208,12 +208,12 @@ publisher archives. For the Python side alone, in any virtual environment:
 pip install -e ".[bayes,docs]"
 ```
 
-The extras are `bayes` (PyMC/ArviZ, the intended sampler — without it the
+The extras are `bayes` (PyMC/ArviZ, the intended sampler, without it the
 pipeline falls back to its built-in Pólya-Gamma Gibbs engine and records that
 it did), `docs` (python-docx, for `sieve bibliography`), `dev` (pytest and
 ruff) and `all`.
 
-Run the deterministic synthetic test — no downloads, a few minutes on a laptop:
+Run the deterministic synthetic test, no downloads, a few minutes on a laptop:
 
 ```bash
 nextflow run . -profile test
@@ -261,7 +261,7 @@ It walks all nine stages and prints each as it goes:
 --- 08 evolution (no sequences supplied: expect a documented exclusion) ---
 --- 09 manuscript outputs ---
 === done ===
-SYNTHETIC DATA — these outputs validate software only.
+SYNTHETIC DATA: these outputs validate software only.
 ```
 
 When it finishes, `results/demo/` holds the full artifact set the real
@@ -310,7 +310,7 @@ engine than the CLI:
 nextflow run . -profile test
 ```
 
-To change the size of the synthetic deposit — 90 libraries and 24 viruses by
+To change the size of the synthetic deposit, 90 libraries and 24 viruses by
 default:
 
 ```bash
@@ -440,7 +440,7 @@ PyMC with NUTS is the intended engine for published results. If PyMC is not
 installed, Sieve falls back to a self-contained Pólya-Gamma Gibbs sampler
 with interweaved centered/non-centered scale updates, so the whole pipeline
 runs on a bare laptop and in CI. The engine is recorded in every artifact and
-named in every legend — a fallback fit can never be mistaken for a NUTS fit.
+named in every legend: a fallback fit can never be mistaken for a NUTS fit.
 The same R-hat, ESS and posterior-predictive gates apply to both.
 
 ---
@@ -467,7 +467,7 @@ Pick libraries per arm, host overlap and a true effect size, and it reports
 whether G4 and G5 would admit the deposit and what the model recovered. Every
 number is a count from a sweep of 864 fits, embedded in the page, so it needs
 no server and cannot drift from the artifact. It does not interpolate between
-the sweep's grid points, and every proportion carries its interval — at 24
+the sweep's grid points, and every proportion carries its interval: at 24
 replicates per cell that interval is the number worth reading.
 
 From Python, the same thing:
@@ -498,7 +498,7 @@ size, interval or conclusion is ever fabricated.
 ### The submission documents
 
 The four documents that go to the journal are Word files, and the Word file is
-the document — there is no Markdown source beside it:
+the document, there is no Markdown source beside it:
 
 | File | What it is |
 | --- | --- |
@@ -514,8 +514,8 @@ run, so the table cannot drift from the registry the screening scan
 reproduces. Editing that `.docx` by hand loses the edit at the next rebuild.
 
 The manuscript's prose is still checked. `scripts/verify_manuscript.py` and
-`tests/test_manuscript_claims.py` read the text straight out of the Word file
-— `scripts/sieve/docx_text.py` unzips it with the standard library, so this
+`tests/test_manuscript_claims.py` read the text straight out of the Word file,
+`scripts/sieve/docx_text.py` unzips it with the standard library, so this
 works in CI, where neither pandoc nor python-docx is installed. All nine
 checks run against the document a reviewer actually receives.
 
@@ -529,14 +529,14 @@ banner-marked as such and kept as a record of what changed.
 
 Every figure, and the logo above, draws from one palette, defined once in
 [config/palette.yaml](config/palette.yaml). That file records what each colour
-is for and — more importantly — why the categorical order is what it is.
+is for and (more importantly), why the categorical order is what it is.
 
 The order is not the order the palette was handed over in. Golden amber beside
 burnt orange measures ΔE 5.2 under deuteranopia and 8.3 with normal vision,
 against a floor of 15: a pair most readers cannot separate, colour-blind or
 not. Keeping them apart brings the worst adjacent pair to ΔE 11.6. The
-contrast that carries the paper's result — terracotta settlement against deep
-ocean wild — measures 23.8 under protanopia and 36.3 with normal vision, so it
+contrast that carries the paper's result, terracotta settlement against deep
+ocean wild, measures 23.8 under protanopia and 36.3 with normal vision, so it
 survives colour blindness and a greyscale print alike.
 
 Two colours fall below 3:1 against white and so never carry a thin line or an
@@ -565,11 +565,11 @@ publication outputs.
 
 ## Documentation
 
-- [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) — accessions, publications, licensing
-- [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) — canonical schema (generated)
-- [`docs/STATISTICAL_METHODS.md`](docs/STATISTICAL_METHODS.md) — likelihood, priors, estimands, diagnostics
-- [`docs/WORKFLOW.md`](docs/WORKFLOW.md) — DAG, processes, parameters, profiles
-- [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) — versions, seeds, checksums, rerunning a release
+- [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md), accessions, publications, licensing
+- [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md), canonical schema (generated)
+- [`docs/STATISTICAL_METHODS.md`](docs/STATISTICAL_METHODS.md), likelihood, priors, estimands, diagnostics
+- [`docs/WORKFLOW.md`](docs/WORKFLOW.md), DAG, processes, parameters, profiles
+- [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), versions, seeds, checksums, rerunning a release
 
 ## Testing
 
@@ -605,8 +605,8 @@ between commits.
 
 Parts of this repository were written with AI assistance (Anthropic's Claude,
 through Claude Code); commits that it contributed to carry a `Co-Authored-By`
-trailer naming it. Every scientific choice — model specification, gate
-thresholds, contrast declarations, and the claims in the manuscript — was set
+trailer naming it. Every scientific choice, model specification, gate
+thresholds, contrast declarations, and the claims in the manuscript, was set
 and verified by the author, who is responsible for all of it. Contributors
 should disclose AI assistance the same way; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -614,7 +614,7 @@ should disclose AI assistance the same way; see
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Cite the underlying data sources
-independently — see [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+independently: see [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
 
 ## License
 

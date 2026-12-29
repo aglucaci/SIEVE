@@ -8,7 +8,7 @@ run was well covered; the pipeline that acts on that decision was not covered
 at all.
 
 The external tools are replaced here by a harness that behaves the way the real
-ones do at the boundary the pipeline actually depends on — a status string, a
+ones do at the boundary the pipeline actually depends on, a status string, a
 written alignment, a written treefile, a parsed site table. That is enough to
 test what the pipeline is for: that an excluded lineage produces no selection
 numbers, that a missing tool is recorded rather than worked around, and that
@@ -16,7 +16,7 @@ the A3 audit is decided before any selection result exists to be tempted by.
 
 These tests assert pipeline control flow. They do not validate HyPhy or
 IQ-TREE, and passing them is not evidence that any selection inference in this
-project is correct — no such inference has been run.
+project is correct: no such inference has been run.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ def _sequences(path: Path, lineages=LINEAGES, n_seqs: int = 12,
     """Aligned, equal-length sequences with an approximately known divergence.
 
     Every ``step``-th site is varied across sequences, which puts the mean
-    uncorrected p-distance near ``divergence`` — enough for the eligibility
+    uncorrected p-distance near ``divergence``: enough for the eligibility
     gate's divergence window to be exercised from both sides.
     """
     base = "ATG" * (length // 3)

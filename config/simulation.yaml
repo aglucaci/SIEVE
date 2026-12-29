@@ -1,4 +1,4 @@
-# Sieve — synthetic deposit parameters for the design analysis.
+# Sieve, synthetic deposit parameters for the design analysis.
 #
 # WHAT THIS IS FOR
 #
@@ -33,7 +33,7 @@ gate_mirror:
   min_overlap_fraction: 0.30      # G5 min_overlap_library_fraction
 
 # ---------------------------------------------------------------------------
-# Study 1 — does the estimator recover a known effect?
+# Study 1, does the estimator recover a known effect?
 # ---------------------------------------------------------------------------
 # Fixed at the shape of He et al. (206 libraries, 49 lineages, 18 hosts), the
 # largest deposit that reached a model, so the answer is about an achievable
@@ -59,7 +59,7 @@ recovery:
   beta_U_grid: [0.0, 0.35, 0.70]
 
 # ---------------------------------------------------------------------------
-# Study 2 — what would a deposit need?
+# Study 2, what would a deposit need?
 # ---------------------------------------------------------------------------
 design:
   base:

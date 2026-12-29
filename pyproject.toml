@@ -15,7 +15,7 @@ keywords = ["virology", "metagenomics", "bayesian", "ecology", "reproducibility"
 # Only what the package actually imports. `openpyxl` is not optional: every
 # deposit builder reads .xlsx through pandas, and pandas does not pull it in.
 # It was undeclared until 2026-12-18 and went unnoticed because Anaconda's
-# base environment ships it — a fresh environment would have failed on the
+# base environment ships it, a fresh environment would have failed on the
 # first `sieve build-he`.
 dependencies = [
     "numpy>=1.26",
@@ -59,6 +59,6 @@ where = ["scripts"]
 include = ["sieve*"]
 
 # Deliberately no [tool.pytest.ini_options] or [tool.ruff] here. Both tools
-# already read a dedicated file — pytest.ini and ruff.toml — and both of those
+# already read a dedicated file (pytest.ini and ruff.toml) and both of those
 # take precedence over this one. A second copy would not fail; it would be
 # silently ignored, which is worse.

@@ -59,7 +59,7 @@ associations, and the connectivity analysis measures sampling rather than
 biology.
 
 The default model uses a **common habitat coefficient**. Lineage-varying
-habitat effects are added only if the data support them — they are not in the
+habitat effects are added only if the data support them: they are not in the
 default ladder.
 
 ### Effective depth
@@ -121,8 +121,8 @@ Where PyMC is unavailable, a self-contained engine runs the same
 gives a closed-form Gaussian conditional for the coefficients, and each
 hierarchical scale is updated by slice sampling on $\log\sigma$, interweaved
 between the centered and non-centered parameterizations (ASIS). Its documented
-limitations — a truncated Pólya-Gamma representation and no divergence
-diagnostic — are recorded in the output, and the engine is named in every
+limitations, a truncated Pólya-Gamma representation and no divergence
+diagnostic, are recorded in the output, and the engine is named in every
 legend. Published results should use PyMC/NUTS.
 
 ### Convergence gates
@@ -139,7 +139,7 @@ rank-normalized definitions of Vehtari et al. (2021).
 > distribution.
 
 Concretely: posterior predictions are formed over a reference population of
-library profiles — restricted to host species observed in **both** habitats —
+library profiles (restricted to host species observed in **both** habitats),
 crossed with every modelled lineage, holding tissue, depth, pool size, time
 and ecology at their observed values, at a **new** site and a **new**
 sequencing batch drawn from their estimated population distributions. The
@@ -173,7 +173,7 @@ $$C_{ij}^{(u)} = \sum_{v \in \mathcal{V}} p_{iv}^{(u)} p_{jv}^{(u)}$$
 
 with probabilities predicted for one common sampling design. This is the
 expected number of lineages that two hypothetical libraries, one from each
-host, would both be positive for — assuming conditional independence given
+host, would both be positive for: assuming conditional independence given
 the parameters.
 
 It is **expected co-detection, not transmission**. Two species can co-detect
@@ -182,10 +182,10 @@ common viral family.
 
 Two nulls:
 
-1. **Marginal null** — the same model with the host × family interaction
+1. **Marginal null**: the same model with the host × family interaction
    removed. Excess over this null reflects lineage-specific host association
    rather than overall host or lineage detection frequency.
-2. **Permutation null** — host species labels shuffled among libraries
+2. **Permutation null**, host species labels shuffled among libraries
    *within* habitat and site, preserving where and how much was sequenced
    while destroying the host–lineage association.
 
@@ -196,7 +196,7 @@ phylogeny is supplied; otherwise that panel is marked not generated.
 
 Aim 3 asks whether viral lineages with broader host association carry
 different evolutionary signatures. It is a **second stage**, fitted on
-lineage-level posterior summaries — **not** a term added to the detection
+lineage-level posterior summaries: **not** a term added to the detection
 likelihood of §2.
 
 ### Why it is not in the detection model
@@ -224,8 +224,8 @@ with $\epsilon_v \sim \mathcal{N}(0, \sigma_v^2)$ for residual lineage
 heterogeneity. Stage-1 uncertainty enters through $\tau_v$ rather than being
 discarded by treating $\psi_v$ as a known quantity.
 
-$z_v$ carries the **eligibility covariates** — the lineage's detection count,
-number of contributing sequences and host-metadata completeness — because
+$z_v$ carries the **eligibility covariates**, the lineage's detection count,
+number of contributing sequences and host-metadata completeness, because
 lineages differ systematically in how they qualified. Omitting them would let
 the sampling process that decided which lineages have sequence masquerade as
 an evolutionary association.
@@ -261,12 +261,12 @@ select sequences → align → screen recombination → infer tree → eligibili
 eligibility gate *and* has at least `min_hosts_per_lineage` (2) distinct
 resolved hosts. If at least `min_eligible_lineages` (8) qualify, the run takes
 
-- **Path A — eco-evolutionary.** Selection analyses run as specified; §7a is
+- **Path A: eco-evolutionary.** Selection analyses run as specified; §7a is
   a substantive result.
 
 otherwise
 
-- **Path B — eco-phylogenetic.** `on_path_b: withhold_selection` means no
+- **Path B, eco-phylogenetic.** `on_path_b: withhold_selection` means no
   selection numbers are produced at all, following the repository's rule that
   an excluded analysis yields no numbers rather than numbers with a caveat.
   The evolutionary result is phylogenetic structure, and the shortfall is
@@ -297,7 +297,7 @@ geographic overlap.
 **Predictive validity:** site- and region-held-out cross-validation scored by
 log predictive density, Brier score, AUC and calibration curves. **Held-out
 site and batch random effects are integrated over their estimated population
-distributions, never estimated from the held-out observations** — estimating
+distributions, never estimated from the held-out observations**: estimating
 them would leak the answer and overstate generalization.
 
 **Independent comparison:** the individual-animal dataset (PRJNA929070) is used
@@ -320,5 +320,5 @@ the pipeline falls back to plain importance-sampled LOO and says so
   folding, and localization: an improved R-hat. *Bayesian Analysis* 16(2).
 - Vehtari, Gelman & Gabry (2017). Practical Bayesian model evaluation using
   leave-one-out cross-validation and WAIC. *Statistics and Computing* 27.
-- Yu & Meng (2011). To center or not to center: that is not the question —
+- Yu & Meng (2011). To center or not to center: that is not the question:
   an ancillarity-sufficiency interweaving strategy. *JCGS* 20(3).

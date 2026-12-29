@@ -1,7 +1,7 @@
 """Figure generation.
 
 Each figure declares its required artifacts. When one is missing, the figure
-is still written — as a clearly labelled placeholder naming what is absent —
+is still written (as a clearly labelled placeholder naming what is absent)
 so a reader can never mistake a gap for a result. Synthetic runs are
 watermarked across every panel.
 """
@@ -258,9 +258,9 @@ def _save(fig: plt.Figure, out_dir: Path, name: str, style: dict[str, Any]) -> l
 
 
 # ---------------------------------------------------------------------------
-# Figure 1 — sampling structure
+# Figure 1, sampling structure
 # ---------------------------------------------------------------------------
-# Figure 1 — the result
+# Figure 1, the result
 # ---------------------------------------------------------------------------
 #: How each deposit is named on a figure. A directory name is an identifier,
 #: not a label: a reader should see whose data this is without a key.
@@ -1047,7 +1047,7 @@ def figure2(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
 
 
 # ---------------------------------------------------------------------------
-# Figure 2 — habitat inference
+# Figure 2, habitat inference
 # ---------------------------------------------------------------------------
 def figure3(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
             compare: Sequence[ArtifactStore] = ()) -> dict[str, Any]:
@@ -1277,7 +1277,7 @@ def figure3(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
 
 
 # ---------------------------------------------------------------------------
-# Figure 4 — what could explain it away
+# Figure 4, what could explain it away
 # ---------------------------------------------------------------------------
 def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
             compare: Sequence[ArtifactStore] = ()) -> dict[str, Any]:
@@ -1457,7 +1457,7 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
 
 
 # ---------------------------------------------------------------------------
-# Figure 3 — connectivity
+# Figure 3, connectivity
 # ---------------------------------------------------------------------------
 def figure6(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
             compare: Sequence[ArtifactStore] = ()) -> dict[str, Any]:
@@ -1653,7 +1653,7 @@ def figure6(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
 
 
 # ---------------------------------------------------------------------------
-# Figure 4 — evolution
+# Figure 4, evolution
 # ---------------------------------------------------------------------------
 def figure7(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
             compare: Sequence[ArtifactStore] = ()) -> dict[str, Any]:
@@ -1766,7 +1766,7 @@ def figure7(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
 
 
 # ---------------------------------------------------------------------------
-# Figure 5 — validation
+# Figure 5, validation
 # ---------------------------------------------------------------------------
 def figure5(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
             compare: Sequence[ArtifactStore] = ()) -> dict[str, Any]:

@@ -3,7 +3,7 @@
 Aim 3 asks whether viral lineages with broader host association carry
 different evolutionary signatures. Whether that question is answerable at all
 depends on how many lineages have enough independent homologous sequence
-*and* enough distinct hosts — a fact about the data, not about the results.
+*and* enough distinct hosts, a fact about the data, not about the results.
 
 So the audit runs before any selection test, and a prespecified rule in
 ``config/evolution.yaml`` turns its counts into one of two declared analysis
@@ -271,8 +271,8 @@ def verdict_markdown(verdict: dict[str, Any]) -> str:
         f"{counts['median_hosts_per_lineage_with_sequence']} |",
         "",
         "The first row counts lineages that cleared sequence selection, not every",
-        "lineage in the dataset. Lineages dropped before that point — too few",
-        "homologs, too short, or outside the focal families — are listed with",
+        "lineage in the dataset. Lineages dropped before that point, too few",
+        "homologs, too short, or outside the focal families, are listed with",
         "their reason in `lineage_exclusions`.",
         "",
     ]

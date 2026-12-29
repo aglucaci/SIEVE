@@ -1,4 +1,4 @@
-# Sieve — column mapping from published source tables to the canonical schema.
+# Sieve, column mapping from published source tables to the canonical schema.
 #
 # IMPORTANT: this file is a *proposal* that must be reviewed by a human against
 # the real headers emitted by `sieve inventory`. Until a mapping entry is
@@ -82,7 +82,7 @@ entities:
       diet:           {candidates: [diet, trophic_guild, feeding_guild], required: false}
 
 # Controlled vocabularies. Any source value not listed here becomes "unknown"
-# and is reported — never silently coerced into a modelled category.
+# and is reported, never silently coerced into a modelled category.
 vocabularies:
   habitat:
     # FIVE categories, not two. Every one of them exists because collapsing it
@@ -93,8 +93,8 @@ vocabularies:
     # Agricultural land is human-modified but is not a human settlement. An
     # urban park is green but is neither wild nor built. An industrial estate
     # is built but nobody lives in it. A source that distinguishes residential
-    # from agricultural yields a contrast *within* human-modified land — a
-    # human-modification gradient — NOT settlement versus wild, and a source
+    # from agricultural yields a contrast *within* human-modified land, a
+    # human-modification gradient, NOT settlement versus wild, and a source
     # that offers only parks for its reference arm is not measuring wildness.
     settlement:   [settlement, urban, village, town, human settlement, residential, commensal, anthropogenic, market]
     agricultural: [agricultural, agriculture, farm, farmland, cropland, field, paddy, plantation, orchard, pasture]

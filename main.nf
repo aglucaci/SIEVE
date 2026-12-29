@@ -1,6 +1,6 @@
 #!/usr/bin/env nextflow
 /*
- * Sieve — evolutionary and ecological networks of viral host sharing.
+ * Sieve: evolutionary and ecological networks of viral host sharing.
  *
  * The pipeline is deliberately gated. Data sources and sample
  * harmonization are validated before any Bayesian model runs, because an
@@ -98,7 +98,7 @@ synthetic=${params.synthetic}  ·  engine=${params.engine}
         """.stripIndent()
 
         if (params.synthetic) {
-            log.warn 'SYNTHETIC MODE — outputs validate software only and are ' +
+            log.warn 'SYNTHETIC MODE: outputs validate software only and are ' +
                      'watermarked. They are not scientific results.'
         }
 

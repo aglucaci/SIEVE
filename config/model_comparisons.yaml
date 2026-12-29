@@ -1,4 +1,4 @@
-# Sieve — nested model ladder M0..M5.
+# Sieve, nested model ladder M0..M5.
 #
 # Terms are switches consumed by sieve.bayesian.design. Every model shares
 # the same likelihood (Bernoulli over eligible library x lineage cells) and the
@@ -11,18 +11,18 @@ ecology_model: M4
 
 terms_glossary:
   intercept:      "alpha"
-  virus_family:   "a_{f(v)} — varying intercept by viral family"
-  virus_lineage:  "a_v — varying intercept by viral lineage, nested in family"
-  depth:          "gamma_D * log D_l — effective sequencing depth"
-  pool_size:      "gamma_N * log N_l — number of animals in the library's pool"
-  time:           "gamma_T * T_l — standardized collection time"
+  virus_family:   "a_{f(v)}, varying intercept by viral family"
+  virus_lineage:  "a_v, varying intercept by viral lineage, nested in family"
+  depth:          "gamma_D * log D_l, effective sequencing depth"
+  pool_size:      "gamma_N * log N_l, number of animals in the library's pool"
+  time:           "gamma_T * T_l, standardized collection time"
   batch:          "varying intercept by sequencing batch"
-  host:           "b_{h(l)} — varying intercept by host species"
-  tissue:         "c_{t(l)} — varying intercept by tissue"
-  host_family_ix: "kappa_{h,f} — shrinkage-regularized host x viral family"
-  site:           "g_{r(l)} — varying intercept by sampling site"
-  habitat:        "beta_U * U_l — settlement (1) vs wild (0)"
-  ecology:        "theta^T E_l — standardized site/host ecological covariates"
+  host:           "b_{h(l)}, varying intercept by host species"
+  tissue:         "c_{t(l)}, varying intercept by tissue"
+  host_family_ix: "kappa_{h,f}, shrinkage-regularized host x viral family"
+  site:           "g_{r(l)}, varying intercept by sampling site"
+  habitat:        "beta_U * U_l, settlement (1) vs wild (0)"
+  ecology:        "theta^T E_l, standardized site/host ecological covariates"
   host_phylo:     "host-species covariance from a host phylogeny"
 
 models:

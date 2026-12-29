@@ -181,12 +181,12 @@ def cmd_schema(args: argparse.Namespace) -> int:
             lines += ["", "| Column | Type | Required | Nullable | Allowed values | Description |",
                       "| --- | --- | --- | --- | --- | --- |"]
             for col in spec["columns"]:
-                allowed = ", ".join(f"`{a}`" for a in col["allowed"]) if col["allowed"] else "—"
+                allowed = ", ".join(f"`{a}`" for a in col["allowed"]) if col["allowed"] else "n/a"
                 lines.append(
                     f"| `{col['name']}` | {col['dtype']} | "
                     f"{'yes' if col['required'] else 'no'} | "
                     f"{'yes' if col['nullable'] else 'no'} | {allowed} | "
-                    f"{col['description'] or '—'} |"
+                    f"{col['description'] or 'n/a'} |"
                 )
             lines.append("")
         Path(args.markdown).parent.mkdir(parents=True, exist_ok=True)
@@ -554,7 +554,7 @@ def _common_flags() -> argparse.ArgumentParser:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sieve",
-        description="Sieve — reproducible virome ecology and evolution pipeline",
+        description="Sieve, reproducible virome ecology and evolution pipeline",
     )
     parser.add_argument("--version", action="store_true", help="print the version and exit")
     _common = _common_flags()

@@ -9,7 +9,7 @@ This deposit gets its own builder rather than going through
 and would be lost, or silently mishandled, by a generic column mapping:
 
 **The published matrix is incomplete, and the repair is a citation.**
-``OTUtable.xlsx`` holds 56 rows — exactly the 56 libraries that had at least
+``OTUtable.xlsx`` holds 56 rows: exactly the 56 libraries that had at least
 one detection. The 12 libraries with none are absent, which would make every
 zero in it conditional on the response the model estimates. The paper closes
 the gap in its own words:
@@ -18,7 +18,7 @@ the gap in its own words:
     vertebrate-associated viruses."
 
 and separately reports that no vertebrate-associated viruses were detected in
-any *Rattus nitidus* library — a tested-and-absent claim. The Methods run the
+any *Rattus nitidus* library: a tested-and-absent claim. The Methods run the
 pipeline "For each library", state that "No rarefaction or subsampling was
 performed ... to equalize sequencing depth across different libraries", and
 describe no exclusion rule of any kind. All 68 were therefore screened, so
@@ -39,7 +39,7 @@ from the primary contrast through the ordinary path for unknown habitat. No
 averaging, no majority vote, no weighting.
 
 The site is the pool's catchment, one per library. The deposit does carry
-finer geography — 473 distinct coordinate pairs, 465 of them habitat-pure —
+finer geography (473 distinct coordinate pairs, 465 of them habitat-pure)
 but no detection is reported at that resolution, so modelling at it would
 imply a response that does not exist. The coordinate detail is recorded in
 diagnostics instead, because it is what would make a future unpooled release
@@ -305,7 +305,7 @@ def _library_habitat(animals: pd.DataFrame, vocabulary: dict[str, Sequence[str]]
         "pure_libraries_by_category": pure["habitat"].value_counts().to_dict(),
         "animals_in_pure_libraries": int(pure["n_animals"].sum()),
         "unmapped_habitat_values": unmapped,
-        # Not modelled — see the module docstring. Recorded because it says what
+        # Not modelled: see the module docstring. Recorded because it says what
         # an unpooled release of this dataset would be worth.
         "distinct_animal_coordinates": len(coord_pure),
         "habitat_pure_coordinates": int((coord_pure == 1).sum()),

@@ -30,7 +30,7 @@ with the same seed produce identical draws.
 ## Software versions
 
 Two files, two purposes. `requirements.txt` and `environment.yml` carry lower
-bounds — the oldest version each dependency is known to work with — which is
+bounds (the oldest version each dependency is known to work with) which is
 what you want when installing Sieve to run it on new data.
 `requirements-lock.txt` carries exact pins, and is what you want to reproduce
 the published numbers:
@@ -68,7 +68,7 @@ plainly rather than leaving to be discovered:
 
 - All published analysis artifacts came from **one environment**: Python
   3.11.18, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, PyMC 5.28.5, PyTensor
-  2.38.3, ArviZ 0.23.4 — the pins in `requirements-lock.txt`.
+  2.38.3, ArviZ 0.23.4: the pins in `requirements-lock.txt`.
 - **Every analysis artifact was written from a clean tree, and every one
   records its own provenance.** Eighteen run records, none dirty, none
   unattested. `scripts/regenerate_all.sh` rebuilds the set in one pass and
@@ -81,7 +81,7 @@ plainly rather than leaving to be discovered:
   cannot reach seventeen of them.** The nine-hour pass wrote seventeen
   records at `f70d2e0`; the draw-sensitivity table was rebuilt afterwards at
   `48736eb`, once that study was given a provenance block and a guard. Only
-  three files differ between the two commits — the draw-sensitivity producer,
+  three files differ between the two commits, the draw-sensitivity producer,
   the driver, and `verify_manuscript.py`, which is a checker and produces no
   artifact. Nothing under `scripts/sieve/` changed, so regenerating the other
   seventeen at the later commit would reproduce them exactly. `git diff
@@ -98,7 +98,7 @@ plainly rather than leaving to be discovered:
 The regeneration was worth more than the tidiness it bought. It found that
 the pass was skipping the transcription steps the stratum analyses depend on,
 and that the published design sweep had been run under a configuration this
-repository does not declare — which moved every power figure in section 3.5.
+repository does not declare, which moved every power figure in section 3.5.
 Neither was visible from the artifacts, and neither would have been caught by
 recomputing a published number, because the prose and the artifact agreed
 with each other. Rebuilding everything from one commit and comparing is the
@@ -125,7 +125,7 @@ nextflow run . -profile processed -params-file <the params.yaml from the release
 ```
 
 Then compare the new `manifest.json` checksums against the released one. A
-checksum mismatch means the public deposit changed — investigate before
+checksum mismatch means the public deposit changed, investigate before
 comparing results, because the inputs are not the same data.
 
 ## Resuming
@@ -156,7 +156,7 @@ attach the posterior `.npz` files as release assets.
   heuristics; pin their versions through a container built from the
   repository `Dockerfile`, or through the conda environment. No prebuilt
   image is published, so a run that does not build one is pinned only by
-  whatever `environment.yml` resolved to on that day — the run record
+  whatever `environment.yml` resolved to on that day: the run record
   states the resolved versions.
 - **Parquet versus CSV.** Without `pyarrow`, tables are written as `.csv.gz`.
   Values round-trip, but dtypes may differ subtly. Install `pyarrow` for

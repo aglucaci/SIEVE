@@ -2,7 +2,7 @@
 
 One entry point for the question "what can I model right now?". It runs each
 dataset-specific builder whose deposit it can find, writes that dataset's
-canonical tables, and reports — per dataset — how many cells it contributes
+canonical tables, and reports (per dataset), how many cells it contributes
 and whether it can reach the primary habitat contrast at all.
 
 The reporting matters as much as the building. The three suitable datasets
@@ -10,7 +10,7 @@ fail in three different directions. Xin et al. has 2,408 unpooled libraries
 and no habitat label at any level. Xiang et al. has habitat and 68 pooled
 libraries, and is the only one whose arms are the declared ones. He et al.
 has 239 pooled libraries and two real habitat arms, but they are agricultural
-and wild — a different estimand, not more of the same. A combined run that
+and wild, a different estimand, not more of the same. A combined run that
 printed one cell count would make all this look like a single large study.
 Every report this module writes therefore separates *cells harmonized* from
 *cells that can reach the contrast*, and `reaches_contrast` means the
@@ -233,10 +233,10 @@ def report_markdown(report: dict[str, Any]) -> str:
     for name, entry in report["datasets"].items():
         title = entry.get("title", name)
         if entry["status"] == "not_found":
-            lines.append(f"- **{title}** — deposit not found; nothing built.")
+            lines.append(f"- **{title}**, deposit not found; nothing built.")
             continue
         if entry["status"] == "failed":
-            lines.append(f"- **{title}** — FAILED: {entry['error']}")
+            lines.append(f"- **{title}**, FAILED: {entry['error']}")
             continue
         any_built = True
         s = entry["summary"]
@@ -246,7 +246,7 @@ def report_markdown(report: dict[str, Any]) -> str:
         cells = s.get("cells_total", counts.get("detections_cells"))
         assessable = s.get("cells_assessable")
         reach = "yes" if entry["reaches_contrast"] else "**no**"
-        lines.append(f"- **{title}** — {entry['status']}; {cells} cells"
+        lines.append(f"- **{title}**, {entry['status']}; {cells} cells"
                      + (f", {assessable} assessable" if assessable is not None else "")
                      + f"; reaches the habitat contrast: {reach}")
         lines.append(f"  - {entry['note']}")

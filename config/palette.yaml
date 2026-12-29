@@ -1,4 +1,4 @@
-# Sieve — the signature colour palette.
+# Sieve, the signature colour palette.
 #
 # This file is the single source of truth for figure colour. config/figures.yaml
 # maps these colours onto figure roles; tests/test_palette.py holds the two in
@@ -17,7 +17,7 @@
 #
 #   FAIL  in the palette's own declaration order, which puts golden amber
 #         beside burnt orange. That pair is ΔE 5.2 under deuteranopia and only
-#         8.3 with normal vision — below the hard floor, so even readers with
+#         8.3 with normal vision, below the hard floor, so even readers with
 #         full colour vision struggle to tell them apart. THIS IS WHY THE
 #         ORDER BELOW IS NOT THE ORDER THE PALETTE WAS GIVEN IN. Never place
 #         golden_amber and burnt_orange in adjacent categorical slots.
@@ -29,9 +29,9 @@
 #
 # Two further checks fail as properties of the palette itself, not of its use:
 # the lightness spread is wide (deep_ocean 0.375 against golden_amber 0.834),
-# and deep_ocean and slate read close to grey. Both are intended — deep_ocean
+# and deep_ocean and slate read close to grey. Both are intended, deep_ocean
 # is the dark anchor and doubles as the figures' ink, slate is the recessive
-# background — so they are accepted rather than fixed.
+# background, so they are accepted rather than fixed.
 
 schema_version: 1
 

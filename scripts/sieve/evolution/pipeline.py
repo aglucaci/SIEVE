@@ -229,7 +229,7 @@ def run_evolution(
         entry["selection_eligible"] = eligible
         entry["selection_exclusion_reasons"] = "; ".join(reasons)
         if not eligible:
-            record.note(f"{lineage}: selection analyses withheld — {'; '.join(reasons)}")
+            record.note(f"{lineage}: selection analyses withheld, {'; '.join(reasons)}")
             results.append(entry)
             continue
 
@@ -251,7 +251,7 @@ def run_evolution(
 
     counts = verdict["counts"]
     record.note(
-        f"A3 audit: path {verdict['path']} — {counts['n_qualifying']} of "
+        f"A3 audit: path {verdict['path']}: {counts['n_qualifying']} of "
         f"{counts['n_lineages_with_sequence']} lineages with sequence qualify "
         f"(rule: >= {verdict['rule']['min_eligible_lineages']} lineages with "
         f">= {verdict['rule']['min_hosts_per_lineage']} hosts each)"
@@ -317,7 +317,7 @@ def run_evolution(
         """Count rows matching ``predicate``, tolerating an absent column.
 
         A column is absent whenever no lineage reached the stage that writes
-        it — a missing aligner leaves every lineage without ``tree_status``.
+        it: a missing aligner leaves every lineage without ``tree_status``.
         ``DataFrame.get`` returns None there, and comparing None yields a bare
         bool rather than a Series, so this must not be inlined.
         """
@@ -341,7 +341,7 @@ def run_evolution(
     if missing_tools:
         record.warn(
             "external tools not found: " + ", ".join(missing_tools)
-            + " — affected analyses were excluded and recorded, not approximated"
+            + ", affected analyses were excluded and recorded, not approximated"
         )
     write_json(payload, out / "evolution_status.json")
     record.finish(out / "run_record_evolution.json", status=payload["status"])

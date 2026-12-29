@@ -40,15 +40,15 @@ nextflow run . -profile test
 
 ## Tests
 
-- `tests/test_metadata.py` — configuration, mapping resolution, schema,
+- `tests/test_metadata.py`, configuration, mapping resolution, schema,
   harmonization invariants.
-- `tests/test_models.py` — design construction, sampling, diagnostics, the
+- `tests/test_models.py`, design construction, sampling, diagnostics, the
   estimand, parameter recovery on a known generating process.
-- `tests/test_figures.py` — QC gates, connectivity, validation, and the
+- `tests/test_figures.py`, QC gates, connectivity, validation, and the
   "NOT GENERATED" behaviour.
 
 New statistical code needs a test that would fail if the statistic were
-wrong — a recovery check or an invariant, not only a smoke test.
+wrong, a recovery check or an invariant, not only a smoke test.
 
 ## Data handling
 
@@ -81,6 +81,6 @@ person submitting the change is accountable for it.
 
 ## Review
 
-Pull requests need: passing CI, a CHANGELOG entry, and — for anything that
-changes a number in a figure or table — a note in the description saying
+Pull requests need: passing CI, a CHANGELOG entry, and, for anything that
+changes a number in a figure or table, a note in the description saying
 which outputs change and why.

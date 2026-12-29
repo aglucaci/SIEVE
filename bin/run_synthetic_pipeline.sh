@@ -89,4 +89,4 @@ echo "QC report : ${OUT}/qc/qc_report.md"
 echo "Run report: ${OUT}/manuscript/analysis_report.md"
 echo "Figures   : ${OUT}/figures/"
 echo
-echo "SYNTHETIC DATA — these outputs validate software only."
+echo "SYNTHETIC DATA: these outputs validate software only."

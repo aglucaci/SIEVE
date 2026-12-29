@@ -18,8 +18,8 @@ join is needed. Only two files are read: Supplementary Table 1 duplicates, for
 **Two thirds of the libraries are unassessable, and that is not a defect.**
 Supplementary Table 2 lists 2,408 libraries; the matrix holds 1,168 of them.
 The exclusion rule is stated nowhere in the paper. It is demonstrably not a
-depth cut — the retained and excluded libraries have overlapping depth
-distributions — and demonstrably not selection on the outcome, because 197 of
+depth cut, the retained and excluded libraries have overlapping depth
+distributions, and demonstrably not selection on the outcome, because 197 of
 the retained libraries are all-zero. Since no rule can be read off the data,
 the 1,240 absent libraries are coded ``unassessable``: present in the
 ``libraries`` table, carrying no response, never imputed as zeros. This is
@@ -27,9 +27,9 @@ the case the three-state response exists for.
 
 **There is no habitat label, at any level, and it cannot be recovered.**
 Every site here is ``unknown``. The design placed 200 cages in each of two
-habitats at the *same* localities — "2-3 cages at the corners of farmers'
-homes" against "2-5 cages ... in brushwood or gullies of agricultural areas"
-— so both arms share one coordinate and no spatial join can separate them.
+habitats at the *same* localities: "2-3 cages at the corners of farmers'
+homes" against "2-5 cages ... in brushwood or gullies of agricultural areas",
+so both arms share one coordinate and no spatial join can separate them.
 693 animals sit on 81 distinct coordinate pairs, up to 48 on one. The only
 habitat information published is Table 1's aggregate agricultural/residential
 counts per region x season x species. This dataset therefore contributes
@@ -41,8 +41,8 @@ A note on counts, because the numbers do not agree and the disagreement is
 real rather than a parsing error: Supplementary Table 4 carries 77 rows while
 the paper reports 76 species. The extra row is *Guangdong rodent
 aleptorquevirus* (Anelloviridae), which the article's "12 DNA viruses" count
-omits. All 77 are kept — dropping a row to make a total match would be
-fitting the data to the abstract — and lineage eligibility is left to
+omits. All 77 are kept, dropping a row to make a total match would be
+fitting the data to the abstract, and lineage eligibility is left to
 ``config/viral_filters.yaml`` as for every other source.
 """
 
@@ -69,7 +69,7 @@ MATRIX_FILE = ("41467_2025_66462_MOESM6_ESM.xlsx", "supplementary_table_4.xlsx")
 
 #: Supplementary Table 1 (MOESM3) is deliberately NOT read. It is per-animal
 #: coordinates and host taxonomy for 693 animals, every field of which
-#: Supplementary Table 2 also carries — for all 858. Reading both would mean
+#: Supplementary Table 2 also carries: for all 858. Reading both would mean
 #: choosing which to believe where they disagree, for no gain.
 
 #: Each sheet opens with a title row and a blank row, so the real header sits

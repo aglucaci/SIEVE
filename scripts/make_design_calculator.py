@@ -24,7 +24,7 @@ OUT = ROOT / "docs" / "design_calculator.html"
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sieve — study design calculator</title>
+<title>Sieve, study design calculator</title>
 <style>
  body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#264653}}
  h1{{font-size:1.5rem;font-weight:500}} h2{{font-size:1.1rem;font-weight:500;margin-top:2rem}}
@@ -37,7 +37,7 @@ TEMPLATE = """<!DOCTYPE html>
  ul{{padding-left:1.1rem}} li{{font-size:.88rem;color:#50646C;margin:.3rem 0}}
  footer{{margin-top:2.5rem;font-size:.82rem;color:#50646C;border-top:1px solid #ddd;padding-top:1rem}}
 </style></head><body>
-<h1>Sieve — study design calculator</h1>
+<h1>Sieve, study design calculator</h1>
 <p>What a virome sampling design would buy, read from a sweep of
 <strong>864 fits</strong>: 4 &times; 3 &times; 3 design cells, 24 replicates each.
 Every number below is a count from that sweep. Nothing is interpolated and
@@ -55,7 +55,7 @@ nothing is modelled.</p>
 <h2>How to read this</h2>
 <p>“Excludes zero” is the share of the 24 replicates whose 95% interval missed
 zero. At a true effect of zero that is a false-positive rate; above zero it is
-power. The interval beside it is a 95% Wilson interval on that share — with 24
+power. The interval beside it is a 95% Wilson interval on that share, with 24
 replicates it is wide, and it is the honest quantity to read.</p>
 
 <footer>

@@ -7,8 +7,8 @@ genuinely fresh one. That is the worst kind of defect: invisible exactly
 where the code is developed, fatal exactly where it is first installed.
 
 These tests close that gap by reading the imports out of the source rather
-than trusting anyone's memory. They are deliberately crude — a top-level
-`import x` is enough to require a declaration — because the failure mode they
+than trusting anyone's memory. They are deliberately crude, a top-level
+`import x` is enough to require a declaration, because the failure mode they
 prevent is an omission, not a subtlety.
 """
 
@@ -130,7 +130,7 @@ def test_nothing_is_declared_that_nothing_imports(pyproject):
     unused = sorted(required - imported - _USED_WITHOUT_IMPORT)
     assert not unused, (
         "declared as a hard dependency but imported nowhere: " + ", ".join(unused)
-        + " — if something loads it without importing it by name, add it to "
+        + ", if something loads it without importing it by name, add it to "
           "_USED_WITHOUT_IMPORT with a note saying who"
     )
 

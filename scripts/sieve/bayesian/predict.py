@@ -1,7 +1,7 @@
 """Posterior prediction from saved draws, engine-agnostic.
 
-Everything downstream — habitat standardization, connectivity, calibration,
-held-out scoring — goes through :class:`PosteriorPredictor`. It reads the flat
+Everything downstream, habitat standardization, connectivity, calibration,
+held-out scoring, goes through :class:`PosteriorPredictor`. It reads the flat
 coefficient array plus the block/level metadata written by
 ``sieve.bayesian.fit.save_posterior``, so a result can be re-derived from
 files alone without re-fitting and without knowing which sampler produced them.
@@ -106,7 +106,7 @@ class PosteriorPredictor:
         """Per-draw contribution of a block for a list of level labels.
 
         Levels absent from the fit are drawn from ``N(0, sigma_block)`` once per
-        posterior draw — the correct treatment for an unseen site or batch.
+        posterior draw: the correct treatment for an unseen site or batch.
         """
         effects = self.block_effects(block)
         n = len(labels)

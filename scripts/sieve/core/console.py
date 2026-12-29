@@ -158,7 +158,7 @@ def describe_inputs(args: Any) -> dict[str, Any]:
     """What this invocation was pointed at, for the banner.
 
     Reports only arguments that name something on disk or identify the work,
-    and marks a path that does not exist — a missing input is the commonest
+    and marks a path that does not exist, a missing input is the commonest
     reason a run does nothing useful, and it is cheaper to see it here than
     to read it out of a traceback.
     """

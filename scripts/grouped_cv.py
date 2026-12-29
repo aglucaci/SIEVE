@@ -1,8 +1,8 @@
 """Leave-one-library-out model comparison, from the stored posterior draws.
 
 The ladder in section 3.8 is scored by PSIS-LOO over library x lineage
-*cells*.  Cells from one library are not independent — section 2.8 says so
-directly — so cell-level LOO leaves out one cell while its 48 neighbours
+*cells*.  Cells from one library are not independent, section 2.8 says so
+directly, so cell-level LOO leaves out one cell while its 48 neighbours
 stay in the training set, and a term that captures within-library structure
 is scored on an easier task than the one the paper's claim implies.  The
 reviewer's Major 9 asked for a grouped comparison for exactly this reason.
@@ -11,7 +11,7 @@ This script recomputes the comparison leaving out a whole library at a time.
 It needs no refitting: the pointwise log-likelihood is stored for every
 fitted model, so the cluster log-likelihood is the within-library sum, and
 PSIS runs on that.  The approximation is the usual one and its diagnostic is
-Pareto k, which is reported rather than assumed — clusters carry more weight
+Pareto k, which is reported rather than assumed, clusters carry more weight
 than single cells, so k degrades, and where it does the number is shown.
 
 Run::
@@ -34,7 +34,7 @@ That is a standing trap rather than a current defect.  ``tests/
 test_screening.py`` loads ``analyze_shandong.py`` by file path with
 ``importlib`` to guard against drift between a script and the manuscript,
 and that is the natural pattern to copy for this script.  Copying it here
-imports this module, which imports ArviZ, which CI does not install — so the
+imports this module, which imports ArviZ, which CI does not install, so the
 test would pass locally and fail in CI with an ImportError that looks
 unrelated to whatever change triggered it.  Before writing such a test,
 either add ``arviz`` to ``requirements-ci.txt`` or move the ArviZ import

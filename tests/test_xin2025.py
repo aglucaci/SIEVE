@@ -82,7 +82,7 @@ def test_absent_libraries_are_unassessable_not_negative(tmp_path):
 
 
 def test_every_site_is_unknown_habitat(tmp_path):
-    """Not a parsing gap — the label is unpublished and unrecoverable."""
+    """Not a parsing gap, the label is unpublished and unrecoverable."""
     built = build_xin2025(_write_deposit(tmp_path))
     assert set(built["tables"]["sites"]["habitat"]) == {"unknown"}
     assert built["diagnostics"]["habitat"]["available"] is False
@@ -204,7 +204,7 @@ def test_real_deposit_feeds_the_analysis_frame():
     tables["ecology"] = pd.DataFrame(columns=["site_id"])
     tables["crosswalk"] = pd.DataFrame(columns=["entity", "source_id", "canonical_id"])
     out = build_analysis_frame(tables, load_config("viral_filters"))
-    # No habitat means no cells survive the contrast — which is the point, and
+    # No habitat means no cells survive the contrast, which is the point, and
     # it must show up as a ledger line rather than as an empty result nobody
     # can explain.
     stages = {row["stage"]: row["cells_remaining"] for row in out["ledger"]}

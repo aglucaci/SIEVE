@@ -297,10 +297,10 @@ def report_markdown(rows: list[dict[str, Any]], queries: int) -> str:
             continue
         lines += [f"## {heading} ({len(members)})", ""]
         for r in members if tier != "skip" else members[:25]:
-            found = ", ".join(r["found_by"]) or "—"
+            found = ", ".join(r["found_by"]) or "n/a"
             lines.append(f"**{r['title']}**")
             lines.append("")
-            lines.append(f"{r.get('journal') or '—'} {r.get('year') or ''} · "
+            lines.append(f"{r.get('journal') or 'n/a'} {r.get('year') or ''} · "
                          f"`{r['id']}` · open access: "
                          f"{'yes' if r.get('open_access') == 'Y' else 'no'} · "
                          f"found by: {found}")

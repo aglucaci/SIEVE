@@ -1,12 +1,12 @@
 # Can public viromes bridge viral ecology and human health? A pre-specified, gated reanalysis of the settlement-versus-wild contrast
 
-**Alexander G. Lucaci** — ORCID [0000-0002-6632-6156](https://orcid.org/0000-0002-6632-6156)
+**Alexander G. Lucaci**, ORCID [0000-0002-6632-6156](https://orcid.org/0000-0002-6632-6156)
 
 *Weill Cornell Medicine, New York, NY, USA*
 
 **Correspondence:** Alexander G. Lucaci, agl4001@med.cornell.edu
 
-> # ⚠ SUPERSEDED — do not cite from this document
+> # ⚠ SUPERSEDED, do not cite from this document
 >
 > **This draft is superseded by
 > [`FRONTIERS_MANUSCRIPT.docx`](FRONTIERS_MANUSCRIPT.docx), which is the
@@ -43,9 +43,9 @@
 >    the derived figures differ (the best cell at He's own effect is 62.5%,
 >    not 34%). The superseding draft is recomputed from the artifact.
 >
-> Smaller corrections — "sixteenfold" for an eightfold range of chain
+> Smaller corrections, "sixteenfold" for an eightfold range of chain
 > lengths, M0 described as an intercept-only model, and a claim that every
-> fit converged when He's M2 did not — are also carried only in the
+> fit converged when He's M2 did not: are also carried only in the
 > superseding draft.
 
 ---
@@ -59,9 +59,9 @@ their conspecifics in unmodified habitat is the simplest question at that
 interface, with direct bearing on spillover risk, and published
 metatranscriptomic surveys appear to answer it. We asked whether they
 actually can, and we treated the answer as a measurement of how far
-viral-ecology data have been integrated rather than as a null result. We specified the estimand —
+viral-ecology data have been integrated rather than as a null result. We specified the estimand,
 the difference in per-library virus detection probability between settlement
-and wild habitat, standardized to a common sampling population — and built a
+and wild habitat, standardized to a common sampling population, and built a
 pipeline that refuses to estimate it unless the data can distinguish three
 states: virus detected, virus screened for and absent, and never screened at
 adequate depth. Seven pre-specified gates test that and six further
@@ -69,7 +69,7 @@ conditions before any model is fitted. Of the deposits we could obtain, two
 reached the modelling stage. Neither holds both arms of the target contrast:
 He et al. (2022) has no settlement arm, Xiang et al. (2026) no wild arm. Each
 was therefore run on its nearest estimable contrast, and each is stopped by a
-different critical gate — He on host overlap (29% of libraries in host
+different critical gate, He on host overlap (29% of libraries in host
 species sampled at both poles, against a 30% floor), Xiang on exposure (7
 greenspace libraries against a floor of 15). Fitted anyway, neither contrast
 is distinguishable from zero: He, agricultural minus wild, 0.0045 (95% HDI
@@ -86,14 +86,14 @@ carry the non-built arm the other two lack. Two exclude zero, in opposite
 directions, and neither survives its own restriction: one rests entirely on
 a pathogen with a known field reservoir, the other on two genera found in
 the settlement arm and nowhere else. The third is the only deposit we found
-that holds both poles of the target contrast — traps inside village houses
-and inside semi-intact forest in a national park — and its contrast includes
+that holds both poles of the target contrast, traps inside village houses
+and inside semi-intact forest in a national park, and its contrast includes
 zero while pointing, if anything, the other way. The single specification in
 which it excludes zero is the one that treats its own heterogeneous wild arm
 as homogeneous.
 
-We conclude that the binding constraint is deposit design — the publication
-of habitat labels at the sequencing unit, and of explicit negatives — and not
+We conclude that the binding constraint is deposit design, the publication
+of habitat labels at the sequencing unit, and of explicit negatives, and not
 sample size, model choice, or analytical effort. Every failure we document
 is a point where ecological metadata and molecular data were separated at
 deposition and could not be rejoined afterwards. We offer the gate framework
@@ -109,8 +109,8 @@ Virology's environmental, animal and human domains have accumulated data far
 faster than they have accumulated the means to combine them. The consequence
 is familiar in the One Health literature: viral diversity is catalogued in one
 place, exposure and habitat in another, and the eco-epidemiological questions
-that motivate both — where spillover pressure concentrates, which interfaces
-deserve surveillance — are answered by argument across the gap rather than by
+that motivate both, where spillover pressure concentrates, which interfaces
+deserve surveillance, are answered by argument across the gap rather than by
 estimation within a single model. Systems virology has the molecular
 resolution to trace lineages across species boundaries, but a lineage
 trajectory becomes an ecological statement only when the libraries carrying it
@@ -121,7 +121,7 @@ Environmental metatranscriptomics has shown what the integrated version
 looks like. The Urban & Peri-urban RNA Virus Atlas assembled 2,922
 metatranscriptomic samples across 102 cities in 31 countries, spanning
 human-dense settings and the peri-urban surroundings, and recovered 54,945 RNA
-viruses of which 77% were previously unobserved — together with host-association
+viruses of which 77% were previously unobserved: together with host-association
 analyses identifying vertebrate- and pathogen-related viral diversity [14]. The
 reason that atlas can speak to an urban gradient at all is a property of its
 design rather than of its scale: the exposure contrast was a sampling variable
@@ -148,7 +148,7 @@ denominator that was never recorded. They are properties of how a dataset was
 deposited, fixed at deposition and unrecoverable afterwards.
 
 We therefore built a pipeline that states its estimand first, then refuses to
-estimate it unless seven pre-specified conditions hold — making the
+estimate it unless seven pre-specified conditions hold, making the
 requirements checkable in advance and refusable in public, rather than
 discovered during analysis and quietly accommodated. Applied to every
 candidate deposit we could obtain, the gates do something more useful than
@@ -159,7 +159,7 @@ quantifies how far the deposit is from making it.
 The question we set out to answer was whether virus detection probability
 differs between settlement and wild habitat. The question this manuscript
 answers is why, across the deposits currently available, that question cannot
-yet be asked — and what would have to change, at the point of deposition
+yet be asked, and what would have to change, at the point of deposition
 rather than at the point of analysis, for it to become answerable.
 
 ---
@@ -265,7 +265,7 @@ pooled. Each cell takes one of three states:
 |---|---|---|
 | `positive` | Detection passing mapping-support thresholds, in a screened library | $y_{lv} = 1$ |
 | `negative` | Screened against the common panel at adequate depth, not detected | $y_{lv} = 0$ |
-| `unassessable` | Not screened for that lineage, or below the effective-depth floor | missing — dropped |
+| `unassessable` | Not screened for that lineage, or below the effective-depth floor | missing: dropped |
 
 Unassessable cells never enter the likelihood and are never imputed as zeros.
 The depth floor is $D_l \ge 10^6$ effective (non-host, non-rRNA) reads. A
@@ -295,7 +295,7 @@ not downweighted but moved to `unassessable`, because below it a negative
 carries almost no information and modelling it as a zero would import that
 non-information as evidence of absence.
 
-The screened panel — which lineages a given library was actually tested for —
+The screened panel (which lineages a given library was actually tested for),
 is the second half of detection validity, and the part deposits most often
 omit. Where it is published, a cell outside it is `unassessable`. Where a
 deposit publishes detections without the panel, the deposit fails gate G3 and
@@ -402,8 +402,8 @@ is stable, so where a contrast's interval sat near zero we refitted it across
 a grid of chain lengths and sampler seeds rather than trusting one run.
 `scripts/draw_sensitivity.py` takes a deposit's primary model, refits it at
 each requested number of post-warmup draws under each requested seed, and
-writes one row per fit — the standardized difference, its interval, whether
-that interval excludes zero, and every convergence diagnostic — to
+writes one row per fit, the standardized difference, its interval, whether
+that interval excludes zero, and every convergence diagnostic, to
 `draw_sensitivity.parquet` beside the deposit's other Bayesian artifacts.
 Nothing in the figure or the text is written from a single fit where this
 table exists; the sweep is what Figure 5d plots.
@@ -411,7 +411,7 @@ table exists; the sweep is what Figure 5d plots.
 ### The estimand, and how it is computed
 
 The target is **the difference in average lineage-level detection probability
-between habitats, standardized to one common sampling distribution** — not a
+between habitats, standardized to one common sampling distribution**: not a
 model coefficient. Writing $\mathcal{R}$ for a reference population of library
 profiles, restricted to host species observed in both habitats and crossed
 with every modelled lineage,
@@ -549,9 +549,9 @@ For host species $i$ and $j$ in habitat $u$, expected co-detection is
 
 $$C_{ij}^{(u)} = \sum_{v \in \mathcal{V}} p_{iv}^{(u)} p_{jv}^{(u)}$$
 
-with the probabilities predicted for one common hypothetical sampling design
-— the same tissue, depth, pool size and collection time, at a new site and a
-new sequencing batch — so that a difference between species is not a
+with the probabilities predicted for one common hypothetical sampling design, the same tissue, depth, pool size and collection time, at a new site and a
+new sequencing batch,
+so that a difference between species is not a
 difference in how they were sampled. Uncertainty is propagated by computing
 $C_{ij}^{(u)}$ on each posterior draw, and a permutation null is obtained by
 shuffling host labels within habitat.
@@ -579,8 +579,8 @@ with GARD, because a single-tree selection test is invalid under
 recombination. Trees are inferred with IQ-TREE 2 under ModelFinder Plus with
 1,000 ultrafast bootstrap replicates. A lineage then passes a selection
 eligibility gate requiring at least 10 sequences, at least 100 codons, mean
-uncorrected pairwise divergence between 0.01 and 0.60 — below it there is too
-little signal, above it the alignment is likely saturated — and no detected
+uncorrected pairwise divergence between 0.01 and 0.60, below it there is too
+little signal, above it the alignment is likely saturated, and no detected
 recombination. Selection is tested with FEL (pervasive site-wise), MEME
 (episodic site-wise) and BUSTED (gene-wide episodic), with Holm correction at
 $p = 0.05$; aBSREL is specified but disabled.
@@ -621,7 +621,7 @@ selection result can appear without the audit having licensed it.
 ### Synthetic deposits, and what they are and are not for
 
 The finding below is that no deposit supports the target contrast. That raises
-a question the deposits cannot answer — what would one have to look like? —
+a question the deposits cannot answer: what would one have to look like?,
 and the only way to answer it is to generate deposits whose truth is known.
 
 We therefore run the generative model forwards. A synthetic deposit is drawn
@@ -644,8 +644,8 @@ the coefficient: it is computed by the same g-computation given above, applied
 to the parameters that generated the data, because
 $\mathrm{logit}^{-1}(\mu + \beta_U) - \mathrm{logit}^{-1}(\mu)$ is not the
 quantity the analysis targets once random effects are present. And the
-three-state response is preserved — an unscreened synthetic cell is returned
-as missing, never as a zero — with an option for screening to depend on depth,
+three-state response is preserved, an unscreened synthetic cell is returned
+as missing, never as a zero, with an option for screening to depend on depth,
 since in practice it does.
 
 Two studies are run. The first fits deposits generated at a known effect and
@@ -698,7 +698,7 @@ estimand, the simulation and the evolutionary control flow.
 
 Two deposits reached the modelling stage (Table 1). He et al. [8] sampled
 game animals across China; its habitat axis, read from the `Living condition`
-column, is **captivity** — breeding farms against wild-caught animals — and
+column, is **captivity** (breeding farms against wild-caught animals) and
 it contains no settlement arm. Xiang et al. [9] sampled rodents in Wuhan and
 Shenzhen; its axis is **urbanisation**, and it contains no wild arm. The
 nearest estimable contrast in each was therefore declared per dataset:
@@ -726,7 +726,7 @@ the feasibility comparison this is.
 ### Both deposits fail a critical gate, for different reasons
 
 He fails G5 (overlap): only 29.1% of habitat-classified libraries belong to
-host species sampled at both poles, against a floor of 30% — a one-point
+host species sampled at both poles, against a floor of 30%, a one-point
 miss, but one that means its habitat contrast rests substantially on
 differences between host species rather than within them. Only *Erinaceus
 amurensis* and *Hystrix brachyura* appear on both sides. He also warns on G6,
@@ -736,8 +736,8 @@ habitat could not be separated from a habitat effect.
 Xiang fails G4 (exposure) on two counts: 7 greenspace libraries against a
 floor of 15, and 66.2% of libraries carrying a classified habitat against a
 floor of 70%. This is not a near miss. Xiang does, however, clear G5
-comfortably — *Rattus norvegicus* and *R. tanezumi* carry 95.6% of its
-libraries — so its contrast is genuinely within-species where He's is not.
+comfortably: *Rattus norvegicus* and *R. tanezumi* carry 95.6% of its
+libraries, so its contrast is genuinely within-species where He's is not.
 The two deposits fail in complementary ways, and no combination of them
 repairs either: they measure different exposures.
 
@@ -760,9 +760,9 @@ supported.
 
 A null result is a statement about a design as much as about the world, and
 the two are worth separating before either interval is interpreted. We
-therefore generated synthetic deposits at He's exact shape — 206 libraries,
+therefore generated synthetic deposits at He's exact shape, 206 libraries,
 49 lineages, 18 hosts, 10,094 cells, 60% host overlap and, generously,
-complete screening — at three known habitat effects, and fitted each with the
+complete screening, at three known habitat effects, and fitted each with the
 same model and priors (40 replicates per effect).
 
 | True $\beta_U$ | True $\Delta$ | Posterior mean | Bias | 95% interval coverage | Excludes zero |
@@ -832,14 +832,14 @@ here because it is the kind of pattern a small simulation invents.
 
 Second, library count dominates and host overlap modifies it. At an effect of
 0.70 the move from 60 to 120 libraries per arm is worth more than any move in
-overlap, but at 120 libraries the three overlap bands separate cleanly —
-62%, 78%, 91% — so overlap is not free. This is the design meaning of gate
+overlap, but at 120 libraries the three overlap bands separate cleanly,
+62%, 78%, 91%, so overlap is not free. This is the design meaning of gate
 G5: without shared hosts the habitat contrast is partly a contrast between
 host sets, and the deposit pays for it in width.
 
 Third, and least comfortable, **no cell in this grid reaches 80% power at an
 effect the size of He's own**. The best, 120 libraries per arm at 80%
-overlap — 240 libraries, more than He deposited — excludes zero in 34% of
+overlap (240 libraries, more than He deposited), excludes zero in 34% of
 replicates (20–52%). Adequate power at that effect needs a deposit larger
 than anything in this grid, or more lineages screened per library, or both.
 Eighty percent power is reachable at twice the effect, and there the
@@ -875,15 +875,15 @@ the quantity being estimated never moved.
 
 A second near-positive survives and should be read the same way. Among the
 prior variants, Xiang's **wide** prior (habitat coefficient σ = 2.5) yields
-0.0840 (0.0041, 0.1629), p_direction 0.984 — the one row across both deposits
+0.0840 (0.0041, 0.1629), p_direction 0.984: the one row across both deposits
 whose interval excludes zero. An effect that appears only under the weakest
 shrinkage is a statement about the prior, not about the data.
 
 ### Nothing available explains the estimates away, and nothing rescues them
 
 Every restriction that could be fitted leaves both estimates crossing zero
-(Figure 4). Restricting to host species present at both poles — the
-restriction that answers He's G5 failure directly — moves neither estimate
+(Figure 4). Restricting to host species present at both poles, the
+restriction that answers He's G5 failure directly, moves neither estimate
 materially (He 0.0065, Xiang 0.0583). Depth-matching does not change the
 picture, which matters for Xiang in a specific way: its higher-detection arm
 is the **shallower** one (median effective depth 4.13 M in settlement against
@@ -906,7 +906,7 @@ and the comparison should be read with that caveat. He's M2 also fails
 convergence (R̂ 1.0122) and is not interpreted.
 
 For Xiang, M3 (−182.10) and M0 (−184.45) differ by 2.35 against a dse of
-2.20 — barely one standard error, not distinguishable. With 703 cells, the
+2.20, barely one standard error, not distinguishable. With 703 cells, the
 habitat model does not demonstrably outperform an intercept.
 
 ### A third deposit has the missing arm, and one pathogen carries it
@@ -923,7 +923,7 @@ rather than trusted.
 Fitted at its own grain (27 assessable cells, one dropped), settlement minus
 non-built is **−0.0023 (95% HDI −0.0056 to −0.0000023)**, $p_{\mathrm{dir}}$
 1.00, converged at $\hat{R} = 1.00$. It is the only contrast in this work
-whose interval excludes zero — by $2.3 \times 10^{-6}$ — and the sign is
+whose interval excludes zero (by $2.3 \times 10^{-6}$) and the sign is
 negative, meaning detection is *lower* in settlement, the opposite of the
 urbanisation hypothesis.
 
@@ -938,7 +938,7 @@ Two limits keep it out of the main analysis. The grain is a habitat stratum,
 not a library, so these rows cannot enter the likelihood of §Likelihood and
 must never be pooled with He or Xiang. And the non-built arm is "farmland,
 forestland, etc." as a single published bucket, so agricultural and wild are
-not separable — the same loss as Xiang's mixed pools, arriving from a
+not separable, the same loss as Xiang's mixed pools, arriving from a
 different direction.
 
 ### A fourth deposit excludes zero, and pathogens found in one arm carry it
@@ -947,8 +947,8 @@ Guillebaud et al. [15] screened 750 rodents across urban, semi-urban and
 rural trapping interfaces in Cambodia over a rainy and a dry season, for
 three virus genera. Table 1 gives positives against a stated animal
 denominator in every cell, and nine of its eighteen cells are a screened
-zero. As with Sun, every total the paper prints independently — the
-per-genus prevalences and the per-interface any-virus rates — reproduces
+zero. As with Sun, every total the paper prints independently, the
+per-genus prevalences and the per-interface any-virus rates, reproduces
 from the transcribed cells; the urban gap between the two reconciles at
 exactly five co-infected animals.
 
@@ -965,7 +965,7 @@ rural or 226 semi-urban ones; HEV-C in 14 of 282 urban and none elsewhere.
 Arenavirus is the only genus present at both poles, and across them it is
 flat: 7 of 282 in settlement (2.5%) against 5 of 242 in non-built (2.1%).
 Restricted to it, the contrast is **−0.0036 (−0.0321 to +0.0231)**,
-$p_{\mathrm{dir}}$ 0.60 — a null. Every variant that retains a genus seen in
+$p_{\mathrm{dir}}$ 0.60: a null. Every variant that retains a genus seen in
 only one arm excludes zero; the one variant confined to the genus seen in
 both does not.
 
@@ -981,7 +981,7 @@ Three limits travel with the deposit. The grain is a habitat stratum, so
 these rows cannot enter the likelihood of §Likelihood and must never be
 pooled with He or Xiang. The assay is targeted at three genera rather than
 metatranscriptomic, so a negative cell means negative *for that genus* and
-is silent about every other lineage — a narrower third state than the
+is silent about every other lineage: a narrower third state than the
 library deposits provide. And the non-built arm is village and farmland
 rather than wilderness, the same compression as Sun's single bucket.
 
@@ -1004,7 +1004,7 @@ prevalence column rather than a zero. Table S2 prints positives against a
 screened denominator for each habitat. Those seven cells sum to 75 of 794,
 which is exactly the *Rattus rattus* line of Table S9, so the habitat
 comparison is within a single host species present across the entire
-gradient — the structural condition gate G5 exists to test, met here rather
+gradient, the structural condition gate G5 exists to test, met here rather
 than failed. The wild pole is a screened zero: no *R. rattus* taken in
 semi-intact forest tested positive, over 52 animals.
 
@@ -1014,7 +1014,7 @@ Fitted at its own grain, settlement minus non-built is **−0.0417 (95% HDI
 includes zero. The sign is negative: prevalence in villages (3 of 127) is
 lower than in the non-built arm, which is the opposite of the direction the
 urbanisation hypothesis predicts, and is the pattern the authors themselves
-report — this hantavirus is commonest in agroforest and rice paddy, not in
+report, this hantavirus is commonest in agroforest and rice paddy, not in
 houses.
 
 The model differs from the two stratum fits above in two ways that the
@@ -1042,14 +1042,14 @@ is in the set so that this is visible rather than argued.
 Two limits travel with it, and one of them is sharper than anything the other
 deposits impose. The assay is a targeted nested PCR for one hantavirus
 lineage, not a metatranscriptome, so each negative cell means negative *for
-that lineage* and is silent about every other — one lineage is below the
+that lineage* and is silent about every other, one lineage is below the
 threshold at which a lineage model is identified at all, which is why this
 deposit is fitted as a prevalence contrast and never pooled with the rest.
 And no covariate is adjusted for, because none can be: habitat, season,
 village, age and sex are published as separate marginals of the same 794
 animals, and no cell of habitat by season or habitat by village appears
 anywhere in the paper. The season adjustment that the Guillebaud fit carries
-is therefore unavailable here, and so is a village adjustment — which
+is therefore unavailable here, and so is a village adjustment, which
 matters, since prevalence by village runs from 6.5% to 20%, a spread as wide
 as the habitat spread. If the three villages differ in the habitats
 surrounding them, some of what this contrast attributes to habitat belongs to
@@ -1077,14 +1077,14 @@ validate the causal reading of any habitat difference.
 
 The result of this work is a measurement about the literature rather than
 about viruses. Two deposits that are, by the standards of the field,
-unusually complete — both publish explicit negatives, both publish
-per-library metadata — still cannot answer whether proximity to human
+unusually complete, both publish explicit negatives, both publish
+per-library metadata, still cannot answer whether proximity to human
 settlement is associated with virus detection. One lacks a settlement arm,
 the other a wild arm, and each independently fails a pre-specified gate on
 the contrast it can form. Three further deposits carry the non-built arm the
 others lack, but two publish it only as an aggregate stratum, and the one
-that resolves it properly — down to protected forest, with a denominator and
-an explicit third state behind every cell — screens a single viral lineage.
+that resolves it properly, down to protected forest, with a denominator and
+an explicit third state behind every cell, screens a single viral lineage.
 
 Read as a One Health diagnosis rather than as five separate disappointments,
 the pattern is consistent and specific. In every case the molecular layer is
@@ -1106,7 +1106,7 @@ the urban gradient therefore survives into every downstream analysis. Nothing
 about metatranscriptomics forces the loss we document; what differs is whether
 the exposure contrast was treated as a design variable at collection or as
 descriptive metadata attached to an animal and later pooled away. We note that
-such an atlas cannot substitute for the animal-host question — an environmental
+such an atlas cannot substitute for the animal-host question, an environmental
 sample has no host species, so the overlap condition that decides whether a
 habitat contrast is within-species or between-species is not even defined for
 it, and the estimand here is explicitly about animals. The point is narrower
@@ -1144,9 +1144,9 @@ porcupines.
 **Limitations.** Every posterior here was produced by overriding a stop, and
 none should be cited as an estimate of a habitat effect. He's effective depth
 is approximated from SRA post-QC spot counts rather than reproducing the
-authors' normalization. Xiang's detection matrix required a documented repair
-— 12 all-zero libraries reconstructed from the authors' own statement that 56
-of 68 libraries contained vertebrate-associated viruses — recorded in
+authors' normalization. Xiang's detection matrix required a documented repair:
+12 all-zero libraries reconstructed from the authors' own statement that 56
+of 68 libraries contained vertebrate-associated viruses: recorded in
 `config/screening_candidates.yaml` and reproducible. The family-level
 contrasts in Figure 3c are one habitat coefficient evaluated at each family's
 baseline, not independent tests, and share a single p_direction. Posterior
@@ -1168,7 +1168,7 @@ with a refusal* than as a larger model: a statement of the estimand, the
 three-state response that makes a detection probability well defined, and a
 set of conditions checked before fitting, each reporting how far the data are
 from meeting it. The gates here are one instance. Their value in this study
-was not that they screened out bad data — it was that they said *where* each
+was not that they screened out bad data, it was that they said *where* each
 deposit broke, in units a depositor can act on: 29% against a 30% floor, 7
 libraries against 15, 66.2% labelled against 70%. A reviewer or a data
 generator can read those numbers and know what to change.
@@ -1191,8 +1191,8 @@ detection differs by habitat, and that the deposits available cannot tell us.
 Two of the five converged contrasts excluded zero, and a third did so only
 before its sampler had converged; none survives its own restriction. Sun's
 excluded zero on the strength of a single pathogen whose field reservoir is
-well described. Guillebaud's — the only positive one, and the only result here
-that points the way the literature expects — did so on the strength of two
+well described. Guillebaud's, the only positive one, and the only result here
+that points the way the literature expects, did so on the strength of two
 genera detected in the urban arm and in no other; restricted to the one
 genus present at both poles it is a null. Xiang's is the third: its
 converged contrast includes zero, and it excluded zero only in an ad hoc fit
@@ -1216,9 +1216,9 @@ absence either: at the larger deposit's own shape and its own estimated
 effect, this analysis recovers that effect in a quarter of replicates, so what we
 have are underpowered designs rather than informative negatives. We think
 this is worth publishing,
-because the alternative — overriding one gate, reporting 0.0590 with
+because the alternative, overriding one gate, reporting 0.0590 with
 p_direction 0.954 and framing it as suggestive evidence for an urbanisation
-effect — was available at every step and would have been wrong. Bridging
+effect: was available at every step and would have been wrong. Bridging
 viral ecology and human health will take better-joined data before it takes
 better models, and the gap is measurable today.
 
@@ -1236,13 +1236,13 @@ artifacts rather than written into the captions, so a figure cannot assert
 "neither deposit" while showing five. The same applies to the statement of
 which deposits hold both arms of the target contrast, which is computed from
 a property each deposit declares rather than inferred from the names of its
-habitat levels — the stratum deposits all label their reference arm
+habitat levels, the stratum deposits all label their reference arm
 `non_built`, and that arm is farmland in two of them and protected forest in
 the third.
 
 ![Figure 1](figures/inline/Figure1.png)
 
-**Figure 1 — The result.**
+**Figure 1, The result.**
 (a) Standardized habitat contrasts for all five deposits against zero. He,
 agricultural minus wild: 0.0045 (95% HDI −0.0082, 0.0157), p_direction 0.782.
 Xiang, settlement minus greenspace: 0.0590 (−0.0120, 0.1268), p_direction
@@ -1252,7 +1252,7 @@ p_direction 1.00. Guillebaud, settlement minus non-built: 0.0439 (0.0265,
 (−0.1270, 0.0518), p_direction 0.895. The two library-level intervals
 include zero, marked by the shaded band, and so does Dubrulle's; the
 remaining two stratum deposits exclude it, in opposite directions, and each
-is undone by its own restriction — Sun's by dropping one pathogen,
+is undone by its own restriction, Sun's by dropping one pathogen,
 Guillebaud's by keeping only the genus present at both poles.
 The effects differ by about two orders of magnitude, so on the shared linear
 axis Sun's interval is narrow enough to read from its printed value rather
@@ -1275,7 +1275,7 @@ across 206; Xiang from 2,380 across 68 to 1,575 across 45, and to 703 across
 
 ![Figure 2](figures/inline/Figure2.png)
 
-**Figure 2 — Is the comparison admissible?** Sun's deposit is named in every
+**Figure 2, Is the comparison admissible?** Sun's deposit is named in every
 caption rather than dropped: as a table of habitat strata it has no libraries,
 so it can populate no panel here.
 (a) Site geography for every deposit that published coordinates. Xiang's 68
@@ -1283,13 +1283,13 @@ sites are plotted; He publishes 239 sites with no usable longitude or
 latitude, which the panel states. (b) The quantity gate G5 tests: the share of
 each deposit's habitat-classified libraries belonging to host species present
 at both poles with at least two libraries each, against the 30% floor. He
-29.1% over two species (*Erinaceus amurensis*, *Hystrix brachyura*) — a fail;
-Xiang 95.6% over two (*Rattus norvegicus*, *R. tanezumi*) — a pass. He's
+29.1% over two species (*Erinaceus amurensis*, *Hystrix brachyura*), a fail;
+Xiang 95.6% over two (*Rattus norvegicus*, *R. tanezumi*): a pass. He's
 contrast is therefore substantially between species, Xiang's is not. The
 panel reads these from the gate's own stored metrics, so it cannot disagree
 with the gate it illustrates; per-species counts are in the source tables.
 (c) Effective sequencing depth at each deposit's two poles. He: agricultural
-18.07 M, wild 20.48 M. Xiang: settlement 4.13 M against greenspace 13.79 M —
+18.07 M, wild 20.48 M. Xiang: settlement 4.13 M against greenspace 13.79 M,
 the higher-detection arm is the shallower one, so depth cannot be generating
 the observed direction. (d) The exclusion waterfall for both deposits on a
 shared log axis, source records through to assessable cells, with libraries
@@ -1297,7 +1297,7 @@ bracketed.
 
 ![Figure 3](figures/inline/Figure3.png)
 
-**Figure 3 — How the estimate is built.**
+**Figure 3, How the estimate is built.**
 (a) Unadjusted per-library detection rates at each deposit's own poles.
 (b) The estimand itself: each deposit's posterior for its standardized
 habitat difference after g-computation to a common reference population at a
@@ -1313,11 +1313,11 @@ deposit scored against its own best rung, because ELPD is on a different
 scale for each and a shared axis would invite a comparison that means
 nothing. He: M0 −922.12, M1 −886.82, M2 −886.46, M3 −794.59; site alone buys
 0.4 ELPD, habitat plus host-by-family buys 91.9. Xiang: M0 −184.45, M3
-−182.10, a difference of 2.35 against dse 2.20 — not distinguishable.
+−182.10, a difference of 2.35 against dse 2.20: not distinguishable.
 
 ![Figure 4](figures/inline/Figure4.png)
 
-**Figure 4 — What could explain it away?**
+**Figure 4, What could explain it away?**
 (a) Every prior variant and restriction that could be fitted, in all five
 deposits: 29 rows over 5 deposits, grouped and coloured by deposit
 and separated by a rule. Each deposit is drawn against its own habitat poles,
@@ -1329,8 +1329,8 @@ exception is the one that drops hantavirus, which crosses zero from the other
 side (+0.000162, −0.000843 to +0.001233). That single row is why Sun's
 exclusion is attributed to one pathogen rather than to habitat. Guillebaud's
 six rows show the same shape more starkly: five of them sit right of zero and
-exclude it, and the sixth — the contrast restricted to arenavirus, the one
-genus detected at both poles — is −0.0036 (−0.0321, +0.0231) and crosses it.
+exclude it, and the sixth, the contrast restricted to arenavirus, the one
+genus detected at both poles, is −0.0036 (−0.0321, +0.0231) and crosses it.
 Hantavirus and HEV-C appear in that deposit's settlement arm and in no other,
 so they can contribute only a between-genus difference to a habitat
 contrast. Dubrulle's six rows invert the pattern: five sit left of zero and
@@ -1338,7 +1338,7 @@ all five cross it, across every reading of the wild pole from semi-intact
 forest alone (−0.0216, −0.1244 to +0.0651) to all human-modified habitat
 against forest (+0.0183, −0.1206 to +0.1551). The sixth excludes zero
 (−0.0460, −0.0858 to −0.0049) and is the one fit with the stratum random
-effect removed — the specification that treats a wild arm running 0 of 52,
+effect removed, the specification that treats a wild arm running 0 of 52,
 5 of 100 and 14 of 118 as a single homogeneous rate. (b) Overlap-only, the
 restriction that answers Figure 2b: He 0.0065 (−0.0087, 0.0202) over 4,851
 cells; Xiang 0.0583 (−0.0098, 0.1248) over 684 cells. Restricting to shared
@@ -1350,19 +1350,19 @@ so the rows above are not read as covering it.
 
 ![Figure 5](figures/inline/Figure5.png)
 
-**Figure 5 — Is the model itself trustworthy?**
+**Figure 5, Is the model itself trustworthy?**
 (a) Convergence at the configured settings, every model of every deposit:
 9 fits, grouped by deposit. He M0, M1 and M3 pass; He M2 fails on R̂
 1.0122 against the 1.01 threshold despite clearing ESS, and is drawn in the
 failure colour. Xiang M0 and M3 pass, Sun's single stratum model passes
 at R̂ 1.0000, and Guillebaud's passes at R̂ 1.0000 with bulk and tail ESS
-above 3,000 — but only after refitting at 4,000 draws and target_accept 0.97.
+above 3,000, but only after refitting at 4,000 draws and target_accept 0.97.
 At the Shandong settings it returned R̂ 1.02 and a tail ESS of 69 and failed
 these gates, which is recorded in `scripts/analyze_cambodia.py`. Dubrulle's
 passes at R̂ 1.0000 with bulk ESS 2,184 and 3 divergences in 12,000 draws,
 below the 0.5% ceiling. Bar colour is pass or fail; the label colour is the deposit. (b) Held-out calibration
 across five site-held-out folds for He, in ten bins: predicted
-0.0022–0.0888 against observed 0.0030–0.0921. (c) Posterior predictive check — the weakest claim in
+0.0022–0.0888 against observed 0.0030–0.0921. (c) Posterior predictive check, the weakest claim in
 the set, since it reproduces data the model was fitted to. (d) The Xiang
 contrast refitted at 250, 500, 1,000 and 2,000 post-warmup draws per chain,
 four chains, six sampler seeds at each length, 24 fits. Every interval
@@ -1407,7 +1407,7 @@ simulation grid, and Figure S4 by `PYTHONPATH=scripts python
 scripts/figure_shandong.py`. `python scripts/sync_manuscript_figures.py`
 then copies the whole set into `docs/figures/` under the names the text
 uses, records the source and a digest of each file, and refuses to copy a
-figure the manifest marks as not generated — which is why Figure S2 is
+figure the manifest marks as not generated, which is why Figure S2 is
 absent from that folder and listed there as missing rather than present as
 a placeholder. It also writes `docs/figures/inline/`, the page-width copies
 the documents embed; those are tracked, the 400 dpi originals are not, and
@@ -1492,7 +1492,7 @@ run on the author's own institutional hardware.
    library for exploratory analysis of Bayesian models in Python. *Journal of
    Open Source Software* 4(33):1143. doi:10.21105/joss.01143
 5. Robins J (1986). A new approach to causal inference in mortality studies
-   with a sustained exposure period — application to control of the healthy
+   with a sustained exposure period: application to control of the healthy
    worker survivor effect. *Mathematical Modelling* 7(9–12):1393–1512.
    doi:10.1016/0270-0255(86)90088-6
 6. Hernán MA, Robins JM (2020). *Causal Inference: What If.* Boca Raton:
@@ -1517,12 +1517,12 @@ run on the author's own institutional hardware.
     models using Pólya-Gamma latent variables. *Journal of the American
     Statistical Association* 108(504):1339–1349.
 12. Yu Y, Meng X-L (2011). To center or not to center: that is not the
-    question — an ancillarity-sufficiency interweaving strategy (ASIS) for
+    question: an ancillarity-sufficiency interweaving strategy (ASIS) for
     boosting MCMC efficiency. *Journal of Computational and Graphical
     Statistics* 20(3):531–570.
 13. Sun Q, Liu Y, Han Y, Liu W, Cao X, Li B, Wang X (2024). Rodent ecology and
     etiological investigation in China: results from vector biology
-    surveillance — Shandong Province, China, 2012–2022. *China CDC Weekly*
+    surveillance, Shandong Province, China, 2012–2022. *China CDC Weekly*
     6(36):911–917. doi:10.46234/ccdcw2024.193
 14. Gao Z, Wu J, Lucaci AG, Ouyang J, Wang L, Ryon KA, Elhaik E, Probst AJ,
     Rodó X, Velavan TP, Chasapi A, Ouzounis CA, Oliveira M, Dias-Neto E,

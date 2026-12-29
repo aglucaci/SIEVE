@@ -146,7 +146,7 @@ def test_the_historical_defect_is_caught_without_any_artifacts(
 
     Before the fix, section 2.9 said twenty-nine variants while the Figure 4A
     legend on the same page said thirty-five rows.  The two describe one set
-    of fits, so the manuscript contradicted itself with no artifacts needed —
+    of fits, so the manuscript contradicted itself with no artifacts needed,
     which is what lets this check run in CI, where ``results/`` never exists.
     """
     broken = manuscript_text.replace("thirty-five were fitted", "twenty-nine were fitted")

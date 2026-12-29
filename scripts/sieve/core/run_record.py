@@ -122,7 +122,7 @@ class RunRecord:
 
     def verdict(self, message: str,
                 reasons: list[str] | None = None) -> None:
-        """A gate's finding about the data — not a failure of the software.
+        """A gate's finding about the data: not a failure of the software.
 
         A QC gate that fails is the pipeline working: it has measured the
         deposit and found it wanting. Printing that as [ERROR] made a correct,

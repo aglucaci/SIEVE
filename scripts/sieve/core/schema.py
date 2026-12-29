@@ -147,7 +147,7 @@ CANONICAL_SCHEMAS: dict[str, TableSchema] = {
             Column("library_id", "string", nullable=False),
             Column("virus_id", "string", nullable=False),
             Column("detection", "category", allowed=DETECTION_LEVELS, nullable=False,
-                   description="positive / negative / unassessable — never silently zero"),
+                   description="positive / negative / unassessable, never silently zero"),
             Column("y", "float", required=False,
                    description="1.0, 0.0 or NaN mirroring `detection`"),
             Column("mapped_reads", "float", required=False),

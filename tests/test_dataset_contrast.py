@@ -239,7 +239,7 @@ def test_overlap_only_restriction_uses_the_frames_own_poles():
 
     An empty frame is reported as "not estimable", so the sensitivity analysis
     that asks whether the contrast rests on a within-species comparison
-    silently answered "cannot tell" for both real deposits — each of which
+    silently answered "cannot tell" for both real deposits: each of which
     does have host species at both poles.
     """
     import pandas as pd

@@ -8,7 +8,7 @@ things:
     unassessable  the lineage was never screened, or screened below the floor
 
 Most published virome supplements report only positives. A positives-only
-table is not a smaller version of what Sieve needs — it is a different object,
+table is not a smaller version of what Sieve needs, it is a different object,
 because the cells it omits are exactly the ones that carry the information
 about absence. Loading one and treating blanks as zeros would manufacture
 negatives that nobody observed.
@@ -69,7 +69,7 @@ _TESTED_HINTS = ("tested", "screened", "examined", "samples", "total", "nrats",
 
 # Values that mean "recorded as absent" rather than "not recorded".
 _EXPLICIT_ABSENT = {"0", "0.0", "no", "n", "neg", "negative", "absent", "false", "-"}
-# Values that mean "we have nothing here" — the cell carries no observation.
+# Values that mean "we have nothing here": the cell carries no observation.
 _BLANK = {"", "na", "n/a", "nan", "none", "null", "nd", "n.d.", ".", "?", "unknown"}
 
 
@@ -122,7 +122,7 @@ def classify_layout(df: pd.DataFrame) -> tuple[str, dict[str, Any]]:
     """Decide whether a frame is a wide matrix, long detections, or neither.
 
     A *wide matrix* has one row per viral lineage (or per sample) and a large
-    block of numeric columns — the detection cells. A *long detections* table
+    block of numeric columns: the detection cells. A *long detections* table
     has one row per observed sample-virus pair, with a value column. Anything
     else is annotation: useful metadata, but it carries no detection cells and
     so cannot establish absence.
@@ -143,7 +143,7 @@ def classify_layout(df: pd.DataFrame) -> tuple[str, dict[str, Any]]:
     # A prevalence table carries its own denominator: one column counting the
     # positives and another counting how many were tested. That is checked
     # before the long/wide tests because such a table also looks "long", and
-    # the denominator is the stronger signal — it makes the negatives
+    # the denominator is the stronger signal: it makes the negatives
     # arithmetic rather than inferred.
     pos_cols = _matching_columns(df.columns, _POSITIVE_HINTS)
     tested_cols = _matching_columns(df.columns, _TESTED_HINTS)
@@ -267,7 +267,7 @@ def screen_dataframe(df: pd.DataFrame, path: str = "<frame>") -> ScreenResult:
             res.notes.append(
                 "GRAIN WARNING: a denominator table is aggregate. Each row is a "
                 "published study or stratum, not a library x lineage cell, so these "
-                "rows belong in a prior or an external check — never stacked into "
+                "rows belong in a prior or an external check, never stacked into "
                 "the same likelihood as library-level rows."
             )
         return res
@@ -310,7 +310,7 @@ def screen_dataframe(df: pd.DataFrame, path: str = "<frame>") -> ScreenResult:
                     f"{res.zero_fraction:.1%} of cells are zero, but no row and no "
                     "column is entirely zero. A screened panel normally leaves some "
                     "samples with no detection at all, so this looks like a matrix "
-                    "restricted to samples that had at least one hit — which makes "
+                    "restricted to samples that had at least one hit, which makes "
                     "the zeros conditional on the outcome. Check the row set against "
                     "the full library list before using it"
                 )
@@ -331,7 +331,7 @@ def screen_dataframe(df: pd.DataFrame, path: str = "<frame>") -> ScreenResult:
             res.reasons.append(
                 f"only {res.zero_fraction:.1%} of cells are zero, which is low for a "
                 "screened panel; the table may be a filtered subset rather than a "
-                "full matrix — check how it was built before relying on its zeros"
+                "full matrix: check how it was built before relying on its zeros"
             )
 
     elif layout == "long_detections":
@@ -372,7 +372,7 @@ def _read_jats_tables(path: Path) -> dict[str, pd.DataFrame]:
     """Pull the tables out of a JATS XML full text, keyed by table number.
 
     Some of the most useful evidence is published in an article's own tables
-    rather than in a supplementary file — a systematic review's prevalence
+    rather than in a supplementary file, a systematic review's prevalence
     tables, for instance, where Europe PMC reports no supplement at all. The
     XML is parsed rather than scraped so that a markup change breaks loudly.
     """
@@ -493,7 +493,7 @@ def screen_report_markdown(results: list[ScreenResult]) -> str:
         "| --- | --- | --- | --- | --- |",
     ]
     for r in ranked:
-        zf = "—" if r.zero_fraction is None else f"{r.zero_fraction:.1%}"
+        zf = "n/a" if r.zero_fraction is None else f"{r.zero_fraction:.1%}"
         name = Path(r.path).name if "::" not in r.path else r.path.split("/")[-1]
         lines.append(
             f"| `{name}` | {r.layout} | {r.n_rows:,} x {r.n_cols:,} | {zf} | "
@@ -503,7 +503,7 @@ def screen_report_markdown(results: list[ScreenResult]) -> str:
     lines += ["", "## Why", ""]
     for r in ranked:
         name = Path(r.path).name if "::" not in r.path else r.path.split("/")[-1]
-        lines.append(f"### `{name}` — {r.verdict}")
+        lines.append(f"### `{name}`, {r.verdict}")
         for reason in r.reasons:
             lines.append(f"- {reason}")
         flags = []
@@ -530,7 +530,7 @@ def screen_report_markdown(results: list[ScreenResult]) -> str:
         "",
         "`unsuitable` is a statement about this file only. A positives-only table",
         "becomes usable when paired with a separate, explicit record of what was",
-        "screened — which is why the registry keeps rejected sources rather than",
+        "screened, which is why the registry keeps rejected sources rather than",
         "deleting them.",
     ]
     return "\n".join(lines)
@@ -541,7 +541,7 @@ def screen_report_markdown(results: list[ScreenResult]) -> str:
 # ---------------------------------------------------------------------------
 
 #: Statuses whose artifacts the scan will try to retrieve. Everything else is
-#: reported from the registry without a network call — `blocked` in particular,
+#: reported from the registry without a network call, `blocked` in particular,
 #: because those hosts refuse automated retrieval and that is to be respected
 #: rather than worked around.
 #: `unsuitable_as_retrieved` belongs here precisely because it means part of
@@ -549,7 +549,7 @@ def screen_report_markdown(results: list[ScreenResult]) -> str:
 #: whole purpose is "try again when the tooling allows" the one status the scan
 #: refuses to retry.
 #: `suitable_after_repair` is likewise fetchable: the screener will still call
-#: the published file unsuitable, which is correct — the suitability lives in
+#: the published file unsuitable, which is correct, the suitability lives in
 #: the repair recorded beside it, not in the file as deposited.
 _FETCHABLE = {"reachable", "verified_suitable", "verified_unsuitable",
               "unsuitable_as_retrieved", "suitable_after_repair"}
@@ -743,7 +743,7 @@ def scan_report_markdown(summary: dict[str, Any], cfg: dict[str, Any]) -> str:
         "# Urban rodent dataset scan",
         "",
         "Which published rodent virome datasets can supply a **three-state**",
-        "detection response — detected, tested-and-absent, never-tested?",
+        "detection response, detected, tested-and-absent, never-tested?",
         "",
         "## Candidates",
         "",
@@ -752,10 +752,10 @@ def scan_report_markdown(summary: dict[str, Any], cfg: dict[str, Any]) -> str:
     ]
 
     def _arm(v):
-        return {True: "yes", False: "no", None: "—"}.get(v, str(v))
+        return {True: "yes", False: "no", None: "n/a"}.get(v, str(v))
 
     for name, e in summary.get("candidates", {}).items():
-        verdicts = ", ".join(e.get("verdicts", [])) or "—"
+        verdicts = ", ".join(e.get("verdicts", [])) or "n/a"
         lines.append(
             f"| `{name}` | {_arm(e.get('urban_arm'))} | {_arm(e.get('wild_arm'))} | "
             f"{e.get('status')} | {verdicts} |"
@@ -766,7 +766,7 @@ def scan_report_markdown(summary: dict[str, Any], cfg: dict[str, Any]) -> str:
     for name, e in summary.get("candidates", {}).items():
         if e.get("action") == "not retrieved":
             any_skipped = True
-            lines.append(f"- **{name}** — {e.get('reason')}")
+            lines.append(f"- **{name}**, {e.get('reason')}")
             if e.get("rejected_because"):
                 lines.append(f"  - {e['rejected_because']}")
     if not any_skipped:
@@ -792,5 +792,5 @@ def scan_report_markdown(summary: dict[str, Any], cfg: dict[str, Any]) -> str:
         ]
         for role, c in controls.items():
             lines.append(f"- **{role}**: `{c.get('name')}` expects "
-                         f"`{c.get('expect')}` — {c.get('note', '')}")
+                         f"`{c.get('expect')}`, {c.get('note', '')}")
     return "\n".join(lines)

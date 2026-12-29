@@ -20,7 +20,7 @@ That second defect was also visible without any artifacts at all: section
 2.9 said twenty-nine variants while the Figure 4A legend on the same page
 said thirty-five rows, and the two describe one set of fits.
 ``check_prose_is_internally_consistent`` asks only whether the manuscript
-agrees with itself, so unlike the artifact checks it runs anywhere — in CI,
+agrees with itself, so unlike the artifact checks it runs anywhere, in CI,
 where ``results/`` is gitignored and only a synthetic tree is ever built,
 it is the one of the three that can still catch a drifted count.
 
@@ -196,7 +196,7 @@ def check_unimplemented_dimensions_are_disclosed() -> list[str]:
 
     Naming the dimension is not enough.  "lineage resolution" also occurs in
     a figure legend in its ordinary sense, so a bare substring test passes
-    even with the disclosure deleted — which is how this check first failed
+    even with the disclosure deleted, which is how this check first failed
     its own replay.  Require the phrase and a disclaimer close together.
     """
     if not MANUSCRIPT.exists():  # pragma: no cover
