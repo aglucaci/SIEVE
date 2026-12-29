@@ -42,6 +42,8 @@ from typing import Any
 
 import yaml
 
+from sieve.acquire.tiers import TIER_ORDER as _TIER_ORDER
+
 CROSSREF = "https://api.crossref.org/works"
 EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 
@@ -550,8 +552,6 @@ def write_docx(
 
 
 #: Tier order and headings, mirroring sieve.acquire.suitability.
-_TIER_ORDER = ("tier1_primary", "tier1_pending_label", "tier2_aggregate",
-               "blocked", "undetermined", "unusable")
 
 _TIER_LABEL = {
     "tier1_primary": "Tier 1, usable for the primary contrast",

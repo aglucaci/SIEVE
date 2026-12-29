@@ -10,28 +10,18 @@ from pathlib import Path
 
 import matplotlib
 
+from sieve.core.config import load_config
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import yaml
 from matplotlib.gridspec import GridSpec
 
 OUT = Path("results/shandong_vector_surveillance")
 
 
-def _config(name: str) -> dict:
-    """Read a config file, anchored to the repository, not the caller's cwd.
-
-    These constants are built at import, so a bare relative path made the
-    module importable only from the repository root and silently left the
-    handle open. The path is resolved from this file's own location so the
-    script works from anywhere, and the file is closed.
-    """
-    with (Path(__file__).resolve().parent.parent / "config" / name).open() as fh:
-        return yaml.safe_load(fh)
-
-STYLE = _config("figures.yaml")["style"]
+STYLE = load_config("figures.yaml")["style"]
 PAL = STYLE["palette"]
 # Industrial sits between the built and non-built arms, so it takes the
 # palette's intermediate colour rather than a third arbitrary hue.

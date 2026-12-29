@@ -39,18 +39,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUT = Path("results/cross_deposit")
+from sieve.deposits import CONTRAST_SOURCES, ESTIMAND, contrast_path
 
-#: Where each fitted deposit keeps its contrast posterior. The two
-#: library-level deposits store it under `bayesian/`, the three stratum
-#: deposits under `analysis/`, and all five name the column `difference`.
-SOURCES = {
-    "he2022_game_animals": "bayesian/habitat_contrast_draws.parquet",
-    "wuhan_shenzhen_megacities": "bayesian/habitat_contrast_draws.parquet",
-    "shandong_vector_surveillance": "analysis/contrast_draws.parquet",
-    "cambodia_rodent_interfaces": "analysis/contrast_draws.parquet",
-    "madagascar_marojejy_landuse": "analysis/contrast_draws.parquet",
-}
+OUT = Path("results/cross_deposit")
 
 #: Reference widths, on the probability-difference scale the contrasts use.
 #: These are not thresholds the analysis depends on -- the equivalence
@@ -87,6 +78,10 @@ def summarise(name: str, draws: np.ndarray) -> dict:
     mean = float(draws.mean())
     return {
         "deposit": name,
+        # Carried on every row, because these five bounds are bounds on
+        # five different quantities and a reader meeting them in one table
+        # will otherwise take them for one.
+        "estimand": ESTIMAND[name],
         "n_draws": len(draws),
         "posterior_mean": mean,
         "hdi_95": [lo, hi],
@@ -103,8 +98,8 @@ def summarise(name: str, draws: np.ndarray) -> dict:
 
 def collect() -> list[dict]:
     rows = []
-    for name, rel in SOURCES.items():
-        path = Path("results") / name / rel
+    for name in CONTRAST_SOURCES:
+        path = contrast_path(name)
         if not path.exists():
             print(f"  {name}: no draws at {path}, skipped", file=sys.stderr)
             continue

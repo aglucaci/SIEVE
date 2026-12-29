@@ -15,7 +15,7 @@ and the one contrast that looks positive is not distinguishable from zero.*
 
 ---
 
-## Figure 1, The result
+## Figure 1. The result
 
 > **Neither deposit answers the question, and neither contrast excludes zero.**
 
@@ -31,7 +31,7 @@ believable or to explain why it is not more than it is.
 
 ---
 
-## Figure 2, Is the comparison admissible?
+## Figure 2. Is the comparison admissible?
 
 > **The sampling design decides this before any model is fitted.**
 
@@ -47,7 +47,7 @@ either contrast is a within-species comparison, is no longer third.
 
 ---
 
-## Figure 3, How the estimate is built
+## Figure 3. How the estimate is built
 
 > **From raw detections to a standardised contrast.**
 
@@ -63,7 +63,7 @@ than habitat?" with a number, immediately after showing the estimate.
 
 ---
 
-## Figure 4, What could explain it away?
+## Figure 4. What could explain it away?
 
 > **Every restriction that removes one explanation.**
 
@@ -79,7 +79,7 @@ analyses it could not run overstates the ones it could.
 
 ---
 
-## Figure 5, Is the model itself trustworthy?
+## Figure 5. Is the model itself trustworthy?
 
 > **Convergence, calibration, and predictive check.**
 
@@ -100,7 +100,7 @@ held-out folds and the instability is reported in the text instead.
 
 ---
 
-## Figure 6, Cross-host connectivity *(optional, demoted)*
+## Figure 6. Cross-host connectivity *(optional, demoted)*
 
 Was Figure 3. Kept because it generates, but with 2–3 host species per deposit
 after the contrast restriction it is a thin result and should probably be

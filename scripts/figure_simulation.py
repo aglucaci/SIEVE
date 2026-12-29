@@ -15,31 +15,21 @@ from pathlib import Path
 
 import matplotlib
 
+from sieve.core.config import load_config
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import yaml
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.gridspec import GridSpec
 
 OUT = Path("results/simulation")
 
 
-def _config(name: str) -> dict:
-    """Read a config file, anchored to the repository, not the caller's cwd.
-
-    These constants are built at import, so a bare relative path made the
-    module importable only from the repository root and silently left the
-    handle open. The path is resolved from this file's own location so the
-    script works from anywhere, and the file is closed.
-    """
-    with (Path(__file__).resolve().parent.parent / "config" / name).open() as fh:
-        return yaml.safe_load(fh)
-
-STYLE = _config("figures.yaml")["style"]
+STYLE = load_config("figures.yaml")["style"]
 PAL = STYLE["palette"]
-CFG = _config("simulation.yaml")
+CFG = load_config("simulation.yaml")
 # Three design conditions, drawn as lines. The palette's intermediate amber
 # separates better from its neighbours but measures 1.67:1 against white,
 # which is too faint for a thin line, so teal takes the middle: worst adjacent

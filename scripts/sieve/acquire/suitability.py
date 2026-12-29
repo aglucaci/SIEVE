@@ -56,6 +56,8 @@ from typing import Any
 
 import yaml
 
+from sieve.acquire.tiers import TIER_ORDER as _TIER_ORDER
+
 #: Response shapes a source can have, ordered from most to least useful.
 RESPONSE_SHAPES = (
     "three_state",     # positive / negative / unassessable, per cell
@@ -514,8 +516,6 @@ def assess_registry(path: str | Path) -> list[Assessment]:
 # Reporting
 # ---------------------------------------------------------------------------
 
-_TIER_ORDER = ("tier1_primary", "tier1_pending_label", "tier2_aggregate",
-               "blocked", "undetermined", "unusable")
 
 _TIER_LABEL = {
     "tier1_primary": "Tier 1, enters the library-level likelihood",

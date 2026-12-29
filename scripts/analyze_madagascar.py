@@ -47,11 +47,12 @@ Run:  PYTHONPATH=scripts python scripts/analyze_madagascar.py
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from sieve.deposits import run_stratum_analysis
 
 SEED = 20250101
 OUT = Path("results/madagascar_marojejy_landuse")
@@ -220,34 +221,9 @@ def variants(frame: pd.DataFrame) -> list[tuple[str, pd.DataFrame, dict]]:
 
 
 def main() -> int:
-    frame = load()
-    res = fit(frame)
-    (OUT / "analysis").mkdir(parents=True, exist_ok=True)
-    draws = res.pop("draws")
-    beta, levels = res.pop("beta"), res["levels"]
-    pd.DataFrame(draws).to_parquet(OUT / "analysis" / "contrast_draws.parquet")
-    pd.DataFrame(beta, columns=levels).to_parquet(
-        OUT / "analysis" / "habitat_log_odds_draws.parquet")
-    (OUT / "analysis" / "contrast.json").write_text(json.dumps(res, indent=2))
-
-    rows = []
-    for name, sub, kwargs in variants(frame):
-        r = fit(sub, seed=SEED, **kwargs)
-        rows.append({
-            "variant": name, "n_cells": len(sub),
-            "difference": r["difference_mean"],
-            "low": r["hdi_95_low"], "high": r["hdi_95_high"],
-            "p_direction": r["p_direction"],
-            "converged": r["convergence"]["passes"],
-            "crosses_zero": bool(r["hdi_95_low"] <= 0.0 <= r["hdi_95_high"]),
-        })
-        print(f"  {name:44} {r['difference_mean']:+.4f} "
-              f"[{r['hdi_95_low']:+.4f}, {r['hdi_95_high']:+.4f}]"
-              f"{'' if r['convergence']['passes'] else '  NOT CONVERGED'}")
-    pd.DataFrame(rows).to_parquet(OUT / "analysis" / "sensitivity.parquet",
-                                  index=False)
-    print(json.dumps(res, indent=2))
-    return 0
+    return run_stratum_analysis(load, fit, variants, OUT, SEED,
+                                width=44,
+                                flag_unconverged=True)
 
 
 if __name__ == "__main__":

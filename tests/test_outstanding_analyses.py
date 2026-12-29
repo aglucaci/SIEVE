@@ -121,12 +121,15 @@ def test_heterogeneity_names_an_estimand_for_every_deposit() -> None:
 
     The pooled mean averages five different questions. It is only safe to
     publish beside the statement of what each deposit actually contrasts,
-    so a deposit added to SOURCES without an ESTIMAND entry fails here.
+    so a deposit added without an ESTIMAND entry fails here.
+
+    Both maps moved into sieve.deposits once a second script needed them,
+    so this now guards every consumer rather than one of them.
     """
-    m = _module("analyze_heterogeneity")
-    assert set(m.SOURCES) == set(m.ESTIMAND), (
-        set(m.SOURCES) ^ set(m.ESTIMAND))
-    for key, text in m.ESTIMAND.items():
+    from sieve.deposits import CONTRAST_SOURCES, ESTIMAND
+    assert set(CONTRAST_SOURCES) == set(ESTIMAND), (
+        set(CONTRAST_SOURCES) ^ set(ESTIMAND))
+    for key, text in ESTIMAND.items():
         assert "minus" in text, (key, text)
         assert ("library carries a lineage" in text
                 or "animal positive" in text), (key, text)

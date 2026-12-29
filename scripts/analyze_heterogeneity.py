@@ -41,43 +41,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from sieve.deposits import CONTRAST_SOURCES, ESTIMAND, contrast_path
+
 SEED = 20250101
 OUT = Path("results/cross_deposit")
 
-#: Where each fitted deposit keeps its contrast posterior. The two
-#: library-level deposits store it under `bayesian/`, the three stratum
-#: deposits under `analysis/`, and all five name the column `difference`.
-SOURCES = {
-    "he2022_game_animals":
-        "bayesian/habitat_contrast_draws.parquet",
-    "wuhan_shenzhen_megacities":
-        "bayesian/habitat_contrast_draws.parquet",
-    "shandong_vector_surveillance": "analysis/contrast_draws.parquet",
-    "cambodia_rodent_interfaces": "analysis/contrast_draws.parquet",
-    "madagascar_marojejy_landuse": "analysis/contrast_draws.parquet",
-}
-
-#: What each deposit's contrast actually compares, carried through to the
-#: output so the pooled number can never be quoted without it.
-ESTIMAND = {
-    "he2022_game_animals":
-        "settlement minus agricultural, library carries a lineage",
-    "wuhan_shenzhen_megacities":
-        "settlement minus greenspace, library carries a lineage",
-    "shandong_vector_surveillance":
-        "settlement minus non-built (farmland), animal positive",
-    "cambodia_rodent_interfaces":
-        "settlement minus non-built (farmland), animal positive",
-    "madagascar_marojejy_landuse":
-        "settlement minus non-built (includes protected forest), "
-        "animal positive",
-}
-
-
 def collect() -> pd.DataFrame:
     rows = []
-    for key, rel in SOURCES.items():
-        path = Path("results") / key / rel
+    for key in CONTRAST_SOURCES:
+        path = contrast_path(key)
         if not path.exists():
             print(f"  {key}: no posterior at {path}", file=sys.stderr)
             continue
