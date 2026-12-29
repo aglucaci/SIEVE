@@ -6,6 +6,47 @@ All notable changes to Sieve are recorded here. The format follows
 
 ## [Unreleased]
 
+### The nulls are given a bound, and the designs an exaggeration ratio
+
+A null that says only "we did not find an effect" is a statement about the
+study. Two analyses turn it into statements about the world, and both read
+posteriors and sweeps already on disk rather than refitting anything, so
+neither can disagree with Figure 1.
+
+`scripts/analyze_equivalence.py` reports, per deposit, the smallest
+symmetric interval holding 95% of the contrast posterior: the largest effect
+still compatible with the data. The spread is the finding. Sun's stratum
+deposit bounds its contrast at 0.6 percentage points and He's at 1.4, while
+Xiang's is 11.8 and Dubrulle's 11.0 against detection probabilities of about
+2%. Bounds of that width exclude nothing anyone would propose, so those two
+nulls are uninformative in the strict sense rather than merely negative.
+Dubrulle's is the instructive case: it is the one deposit holding both poles
+of the estimand in a single frame, and it is still too small to bound the
+contrast usefully.
+
+`scripts/analyze_design_errors.py` asks what an exclusion from these designs
+would have been worth, as Type M and Type S errors. At the effect the
+deposits themselves estimate, a design of He's shape has 8% power and a Type
+M of 2.96: conditional on clearing the bar it is judged by, it reports three
+times the truth. At 15 libraries per arm the one replicate that excluded
+zero had the wrong sign.
+
+Both are written into the manuscript, closing section 3.4 and as a new
+section 3.12, which moves Model adequacy to 3.13. The declared word count
+moves to 11,651 of the 12,000 allowed.
+
+A tenth verifier check pins every number in those sentences to the artifact
+it came from. They were written in from a single run, and a refit or another
+deposit reaching a model moves them without anything about the prose looking
+wrong: "bounded at 0.0136" reads the same whether or not it is still true.
+
+### One Unreleased section, not two
+
+`CHANGELOG.md` carried two `## [Unreleased]` headings, so every entry under
+the second was filed under a heading a reader never reaches and the file
+looked, from its table of contents, like it had one set of pending changes
+when it had two. They are now one section.
+
 ### The submission documents are Word files only
 
 The Markdown behind the four documents that go to the journal —
@@ -68,8 +109,6 @@ One more mislabelled pole: the sampler's console note was formatted as
 `standardized difference (settlement - wild)` regardless of the pair fitted.
 It now prints the row's own label. That is the sixth such site; the pattern
 throughout was correct arithmetic under a hard-coded name.
-
-## [Unreleased]
 
 ### Added
 - **Per-dataset habitat contrasts, and the first real-data runs.** The
