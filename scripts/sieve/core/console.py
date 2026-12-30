@@ -46,11 +46,11 @@ _STATE = {"color": None, "verbose": False, "quiet": False}
 # Pure ASCII on purpose: the banner is the first thing printed, often into a
 # log or a terminal whose encoding we do not control.
 LOGO: tuple[tuple[str, str, tuple[str, ...]], ...] = (
-    ("   .   o   .   o   .  ", "    ___ _",                        ("grey",)),
-    ("     o   .   o   .    ", "   / __(_)_____   _____",          ("grey",)),
-    ("  ===  ===  ===  ===  ", "   \\__ \\ |/ _ \\ \\ / / _ \\",       ("cyan",)),
-    ("      o   .   o       ", "   ___) | |  __/\\ V /  __/",       ("grey",)),
-    ("    ===  ===  ===     ", "  |____/_|\\___| \\_/ \\___|",       ("cyan",)),
+    ("   .   o   .   o   .  ", "    ____  _",                      ("grey",)),
+    ("     o   .   o   .    ", "   / ___|(_) _____   _____",       ("grey",)),
+    ("  ===  ===  ===  ===  ", "   \\___ \\| |/ _ \\ \\ / / _ \\",     ("cyan",)),
+    ("      o   .   o       ", "    ___) | |  __/\\ V /  __/",      ("grey",)),
+    ("    ===  ===  ===     ", "   |____/|_|\\___| \\_/ \\___|",      ("cyan",)),
     ("        .   o         ", "",                                 ("grey",)),
     ("       ===  ===       ", "",                                 ("cyan",)),
     ("         (*)          ", "",                                 ("yellow", "bold")),
@@ -58,11 +58,11 @@ LOGO: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 
 # Kept for anything that still wants the plain wordmark.
 BANNER = r"""
-   ___ _
-  / __(_)_____   _____
-  \__ \ |/ _ \ \ / / _ \
+  ____  _
+ / ___|(_) _____   _____
+ \___ \| |/ _ \ \ / / _ \
   ___) | |  __/\ V /  __/
- |____/_|\___| \_/ \___|
+ |____/|_|\___| \_/ \___|
 """
 
 
@@ -109,7 +109,7 @@ def banner(command: str | None = None, inputs: dict[str, Any] | None = None) -> 
     if _STATE["quiet"]:
         return
     for mark, word, styles in LOGO:
-        line = paint(mark, *styles)
+        line = paint(mark if word else mark.rstrip(), *styles)
         if word:
             line += paint(word, "cyan", "bold")
         _emit(line)
