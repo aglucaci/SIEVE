@@ -68,12 +68,14 @@ def variants(frame: pd.DataFrame) -> list[tuple[str, pd.DataFrame]]:
     # the whole panel is a pathogen-detection association, not a virome one,
     # so the virus-only restriction is not an afterthought among the
     # sensitivity rows: it is the only row of this deposit that answers the
-    # question the rest of the manuscript asks. It is reported as such.
+    # question the rest of the manuscript asks, and it is the primary fit.
+    # The whole panel is kept as a sensitivity row rather than dropped,
+    # because the difference between the two is itself the finding.
     viruses = frame[frame.pathogen_kind == "virus"]
     assert viruses.pathogen.nunique() == 2, sorted(viruses.pathogen.unique())
     return [
-        ("all pathogens (primary)", frame),
-        ("viruses only", viruses),
+        ("viruses only (primary)", viruses),
+        ("all pathogens", frame),
         ("bacteria only", frame[frame.pathogen_kind == "bacterium"]),
         ("drop Hantavirus", frame[frame.pathogen != "Hantavirus"]),
         ("drop the two all-zero pathogens",
@@ -160,10 +162,16 @@ def fit(frame: pd.DataFrame, seed: int = SEED) -> dict:
     }
 
 
+def primary(frame: pd.DataFrame) -> pd.DataFrame:
+    """The headline fit is the two viral pathogens, not the whole panel."""
+    return frame[frame.pathogen_kind == "virus"]
+
+
 def main() -> int:
     return run_stratum_analysis(load, fit, variants, OUT, SEED,
                                 width=36,
-                                flag_unconverged=False)
+                                flag_unconverged=False,
+                                primary=primary)
 
 
 if __name__ == "__main__":

@@ -66,15 +66,23 @@ def run_stratum_analysis(
     seed: int,
     width: int = 36,
     flag_unconverged: bool = False,
+    primary: Callable[[pd.DataFrame], pd.DataFrame] | None = None,
 ) -> int:
     """Fit a stratum deposit, then refit it once per sensitivity variant.
 
     `variants` yields either (name, frame) or (name, frame, kwargs); the
     third form is what the Madagascar analysis needs, because its variants
     change the quadrature as well as the rows.
+
+    `primary` restricts the rows the headline fit is estimated on. Without
+    it the headline is the whole loaded frame, which is what every deposit
+    but Shandong wants. Shandong publishes a mixed bacterial and viral
+    panel, and a contrast fitted over the whole of it is a pathogen
+    association rather than a virome one, so its headline is the viral
+    rows alone.
     """
     frame = load()
-    res = fit(frame)
+    res = fit(primary(frame) if primary is not None else frame)
     (out / "analysis").mkdir(parents=True, exist_ok=True)
     draws = res.pop("draws")
     beta, levels = res.pop("beta"), res["levels"]

@@ -131,7 +131,7 @@ def main() -> int:
     # (b) the contrast, and the sensitivity that undoes it
     ax = fig.add_subplot(gs[0, 1])
     ax.text(-0.18, 1.06, "b", transform=ax.transAxes, fontsize=9, fontweight="bold")
-    rows = sens.sort_values("variant", key=lambda s: s != "all pathogens (primary)")
+    rows = sens.sort_values("variant", key=lambda s: s != "viruses only (primary)")
     yy = np.arange(len(rows))
     span = max(abs(rows.low.min()), abs(rows.high.max())) or 1.0
     ax.axvspan(-span * 0.012, span * 0.012, color="#9AA7AD", alpha=0.25, zorder=0)
@@ -147,7 +147,7 @@ def main() -> int:
                     annotation_clip=False)
     ax.set_yticks(yy)
     SHORT = {
-        "all pathogens (primary)": "all pathogens\n(primary)",
+        "viruses only (primary)": "viruses only\n(primary)",
         "drop Hantavirus": "drop\nhantavirus",
         "drop the two all-zero pathogens": "drop the two\nall-zero pathogens",
         "urban residential only as settlement": "urban residential\nas settlement",
