@@ -172,13 +172,13 @@ def test_the_check_needs_no_results_tree(monkeypatch):
 
 def test_broken_registry_arithmetic_is_caught(manuscript_text, swapped_manuscript):
     broken = manuscript_text.replace(
-        "Five reached a fitted model; twenty did not",
+        "Five reached a fitted model; twenty-four did not",
         "Five reached a fitted model; nineteen did not",
     )
     assert broken != manuscript_text, "the sentence this test injects into has moved"
     swapped_manuscript(broken)
     failures = vm.check_prose_is_internally_consistent()
-    assert any("candidates_screened=25" in f for f in failures), failures
+    assert any("candidates_screened=29" in f for f in failures), failures
 
 
 def test_rewording_a_pinned_claim_is_caught(manuscript_text, swapped_manuscript):
@@ -194,7 +194,7 @@ def test_rewording_a_pinned_claim_is_caught(manuscript_text, swapped_manuscript)
 
 
 def test_a_wrong_registry_count_is_caught(manuscript_text, swapped_manuscript):
-    wrong = re.sub(r"Twenty-five(\s+)candidates were screened",
+    wrong = re.sub(r"Twenty-nine(\s+)candidates were screened",
                    r"Twenty-four\1candidates were screened", manuscript_text)
     assert wrong != manuscript_text, "the sentence this test injects into has moved"
     swapped_manuscript(wrong)

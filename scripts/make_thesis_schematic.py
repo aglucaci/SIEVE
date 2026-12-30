@@ -8,7 +8,7 @@ that what stops them is how they were deposited rather than how deeply
 they were sequenced. A forest plot alone does not say that. A schematic
 does, which is why one belongs beside the result.
 
-Nothing here is drawn by hand. The twenty-five candidates and their
+Nothing here is drawn by hand. The candidates and their
 verdicts come from config/screening_candidates.yaml, the five contrasts
 and their intervals from results/cross_deposit/equivalence.json, and the
 colours from config/palette.yaml. If the screen or the fits change, so

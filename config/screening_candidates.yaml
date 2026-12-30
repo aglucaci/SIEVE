@@ -58,8 +58,11 @@ schema_version: 1
 # and no original investigator was contacted for unpublished metadata -- all
 # three are recoverable, and the last would likely change several verdicts.
 #
-# The survey ran in four passes, each starting where the previous one ran
-# out. Each pass is recorded so a fifth does not re-find what is already here.
+# The survey ran in six passes, each starting where the previous one ran
+# out. Each pass is recorded so a seventh does not re-find what is already
+# here. Passes 1 to 4 looked for the habitat contrast; 5 and 6 were added
+# during revision and are not part of that search, so a count of what passes
+# 1 to 4 found is not the same as the size of this file.
 #
 #   1. Virome literature with an explicit habitat or urbanisation axis,
 #      searched through Europe PMC and PubMed and followed by citation
@@ -72,6 +75,16 @@ schema_version: 1
 #   4. 2026-12-18: the land-use ecology literature rather than the virome
 #      literature, searched because the virome literature's habitat axes kept
 #      turning out to be captivity rather than settlement.
+#   5. 2026-12-25: not a habitat search at all. Directed at a reviewer's
+#      request for an independent validation deposit, and reported in the
+#      manuscript's section 4 rather than its survey. It found
+#      predict_eptp_consortium.
+#   6. 2026-12-30: a reviewer's list of the datasets most worth adding, taken
+#      up in full. Half of it was already here, which is the pass's main
+#      result: a list built from published descriptions and a list built from
+#      archived files disagree, and they disagree in the direction that
+#      flatters the literature. The four genuinely new ones were retrieved and
+#      screened the same day; none reached a model.
 #
 # Eligibility, applied in this order: a mammal host; a habitat or land-use
 # contrast that is published, not inferred; a response that distinguishes
@@ -1471,3 +1484,208 @@ candidates:
       in. That is why it is recorded here rather than pursued, and it is worth recording,
       because a reader could easily mistake "protected vs unprotected" for an urbanisation
       contrast. One viral lineage besides.
+
+  # -------------------------------------------------------------------------
+  # Pass 6, 2026-12-30: the datasets a reviewer proposed as the highest-value
+  # additions to this survey. Four of the eight were already here -- btcn_virome,
+  # guangzhou_rodent_shrew, predict_eptp_consortium and suburban_city_rodents --
+  # which is itself the finding: a list assembled from published descriptions
+  # and a list assembled from archived files do not agree. These are the four
+  # that were genuinely new. Every one was retrieved and screened, not judged
+  # from its abstract.
+  # -------------------------------------------------------------------------
+
+  central_china_hubei_smallmammals:
+    status: verified_unsuitable
+    assessment:
+      country: China
+      region: East Asia
+      unit: library
+      response: positives_only
+      habitat_arms: []
+      depth_source: none
+      lineages: 217
+      lineage_type: viral
+      evidence: >-
+        Retrieved and screened 2026-12-30. Table S1 (MOESM1) is 103 rows by
+        seven columns -- Year, Bioproject, Biosample, Accession,
+        Geographic_location, HostSpecies, Location -- and carries no habitat
+        column at all; Geographic_location reads "China: Hubei" and Location
+        reads "Hubei", so the published grain of place is the province. The
+        paper states that samples were pooled "based on geographic location,
+        species, and tissue type, resulting in 30 grouped samples", with 7 to
+        110 animals per library, so habitat is not a pooling key and a pool
+        cannot carry one habitat label. Table S3 (MOESM3) is a long-format
+        coverage table: 11,403 rows over 136 biosamples and 2,837 reference
+        sequences, a density of 2.96%. Only hits are recorded. The lineage
+        count is the 217 viral contigs deposited in GenBase, C_AA087507.1 to
+        C_AA087723.1.
+    artifacts:
+      - url: "https://static-content.springer.com/esm/art%3A10.1186%2Fs40168-025-02059-0/MediaObjects/40168_2025_2059_MOESM1_ESM.xlsx"
+        name: central_china_TableS1.xlsx
+        approx_bytes: 9533
+      - url: "https://static-content.springer.com/esm/art%3A10.1186%2Fs40168-025-02059-0/MediaObjects/40168_2025_2059_MOESM3_ESM.xlsx"
+        name: central_china_TableS3.xlsx
+        approx_bytes: 2684497
+    sample_size: >-
+      1,113 small mammals from 97 townships across seven cities of Hubei
+      Province in 2021, pooled into 30 libraries, plus public data from 2014
+      and 2016-2017 (PRJNA375958, PRJNA953205).
+    grain: library
+    title: "Virome landscape of wild rodents and shrews in Central China"
+    citation: "Zhang N, et al. (2025) Microbiome 13"
+    doi: "10.1186/s40168-025-02059-0"
+    pmcid: PMC11874709
+    habitat_axis: "forests, fields, caves, villages and urban areas, named in prose only"
+    urban_arm: false
+    wild_arm: true
+    rejected_because: >-
+      The prose names a habitat axis -- "sampling sites included diverse
+      habitats such as forests, fields, caves, villages, and urban areas" --
+      and no published file carries it. This is the registry's cleanest
+      instance of constraint 1 failing: the exposure exists in the field and
+      is lost at the sequencing unit, because pooling was keyed on location,
+      species and tissue rather than habitat, and because a township-sized
+      pool of up to 110 animals spans more than one habitat anyway. Even with
+      habitat restored, the response would still fail: the coverage table
+      records hits only.
+
+  french_guiana_bat_virome:
+    status: verified_unsuitable
+    assessment:
+      country: French Guiana
+      region: South America
+      unit: library
+      response: positives_only
+      habitat_arms:
+      - settlement
+      - wild
+      host_overlap_species: 1
+      depth_source: none
+      lineages: 9
+      lineage_type: viral
+      evidence: >-
+        Retrieved and screened 2026-12-30 from the article, which states that
+        all relevant data are within it and its supporting information. Table 1
+        publishes habitat per site: Desmodus rotundus in forest only (Cave F,
+        75 feces; Cave M, 50 saliva and 66 feces), Molossus molossus in forest
+        (Paracou and Saut Athanase, 58 saliva and 14 feces) and urban (Cacao
+        and La Chaumiere, 30 saliva and 5 feces). Seven sequencing libraries
+        are deposited, SAMN05725475 to SAMN05725481. The lineage count is the
+        nine virus sequences deposited in GenBank: KX812440-KX812444, KX812446,
+        KX812447, KX821677 and KX954092.
+    sample_size: >-
+      Two bat species over two years; 138 saliva swabs and 160 feces, pooled
+      into seven sequencing libraries.
+    grain: library
+    title: >-
+      Virome analysis of two sympatric bat species (Desmodus rotundus and
+      Molossus molossus) in French Guiana
+    citation: "Dacheux L, et al. (2017) PLOS ONE 12(11):e0186943"
+    doi: "10.1371/journal.pone.0186943"
+    pmcid: PMC5695591
+    habitat_axis: "forest and urban, for Molossus molossus only"
+    urban_arm: true
+    wild_arm: true
+    rejected_because: >-
+      The habitat axis is real and published at the site, which most of this
+      registry cannot say, and it still fails twice. The response is
+      discovery metagenomics: 10,991 viral sequences are reported and nine are
+      deposited, with no library by lineage grid, so a lineage absent from a
+      library cannot be told from one never looked for. And only Molossus
+      molossus occurs in both arms -- Desmodus rotundus was trapped in forest
+      caves alone -- so the host overlap is one species against the two that
+      gate G5 requires. At seven libraries it would be the smallest deposit in
+      the survey by an order of magnitude.
+
+  global_bat_rna_virome:
+    status: verified_unsuitable
+    assessment:
+      country: multiple
+      region: Global
+      unit: none
+      response: none
+      habitat_arms: []
+      depth_source: none
+      lineages: 0
+      lineage_type: none
+      evidence: >-
+        Retrieved and screened 2026-12-30. Supplementary Data 1, inside
+        MOESM3_ESM.zip, is "Overview of the bat virome samples": 143 rows by
+        nine columns -- Bat species, Bat genus, Bat family, Feeding guild,
+        Sample type, Sample site, Number of libraries, Data source, Project
+        accession. It is an aggregate, one row per species and sample type
+        rather than one per library, and it carries no habitat or land-use
+        column; Sample site resolves to a country, such as "China". The
+        methods confirm it: "For each library, we recorded metadata, including
+        library ID, bat taxonomy (family, genus, and species), sample type,
+        sampling site, and the raw data size" -- habitat is not among them.
+        No detection grid is published, so no lineage set is available.
+    artifacts:
+      - url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-79059-7/MediaObjects/41467_2026_79059_MOESM3_ESM.zip"
+        name: global_bat_supplementary_data.zip
+        approx_bytes: 3134627
+    sample_size: >-
+      1,627 RNA virome libraries reassembled from 19 studies, 78 bat species in
+      10 families and 29 genera, across 13 countries.
+    grain: aggregate
+    title: >-
+      Host diet may shape bat RNA viromes within geographic and phylogenetic
+      constraints at a global-scale
+    citation: "Nature Communications (2026) 17"
+    doi: "10.1038/s41467-026-79059-7"
+    pmcid: PMC13820677
+    habitat_axis: none
+    urban_arm: false
+    wild_arm: true
+    rejected_because: >-
+      The largest bat library set in the survey and the wrong axis. The
+      exposures the authors curated are feeding guild, host phylogeny and
+      locality; habitat enters the paper only as something locality is said to
+      proxy for, and no habitat variable is recorded per library. Scale does
+      not substitute for an exposure: 1,627 libraries with no habitat label
+      support the same habitat contrast as zero libraries do.
+
+  gao_urban_periurban_atlas:
+    status: verified_unsuitable
+    assessment:
+      country: multiple
+      region: Global
+      unit: none
+      response: none
+      habitat_arms:
+      - settlement
+      depth_source: none
+      lineages: 0
+      lineage_type: none
+      evidence: >-
+        Screened 2026-12-30 on host type, which decides it before any file is
+        needed. The deposit is 2,922 metatranscriptomes of urban and
+        peri-urban environments -- surfaces, air and water -- across 102
+        cities in 31 countries, yielding over 40,000 RNA viral OTUs. There is
+        no mammal host, and this project's likelihood is defined over a
+        library by viral-lineage detection in a mammal host.
+    artifacts:
+      - url: "https://zenodo.org/records/17823213"
+        name: upvatlas_zenodo_record
+      - url: "https://github.com/MetaSUB/Urban-RNA-Virome"
+        name: upvatlas_code
+    sample_size: >-
+      2,922 metatranscriptomes across 102 cities in 31 countries.
+    grain: environmental
+    title: >-
+      Diversity and distinctive characteristics of the global RNA virome in
+      urban and peri-urban environments
+    citation: "Gao Z, Wu J, Lucaci AG, et al. (2026) Nat Commun 17(1):6397"
+    doi: "10.1038/s41467-026-73605-z"
+    habitat_axis: "urban and peri-urban environments, no host"
+    urban_arm: true
+    wild_arm: false
+    rejected_because: >-
+      Fails the first eligibility criterion, a mammal host, and is recorded
+      rather than dropped because the failure is instructive and because it is
+      this project's own prior work, so the exclusion cannot be read as
+      selective. An environmental virome measures what is present on a surface,
+      not whether a host carries a lineage; using it here would mean a
+      different estimand, a different denominator and a different likelihood,
+      which is a separate study rather than a sixth deposit for this one.
