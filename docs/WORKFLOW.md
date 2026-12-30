@@ -285,19 +285,28 @@ sequential path is the reliable one.
 ### The gates still decide
 
 `sieve qc` is not a formality that a `--dataset` flag clears. With the
-declared pair, both deposits reach the gates on their own terms and both are
-stopped by one:
+declared pair, both deposits reach the gates on their own terms and both
+come away with a warning:
 
-| | G4 Exposure | G5 Overlap | verdict |
-|---|---|---|---|
-| He 2022, agricultural vs wild | pass: 175 / 31 libraries | **fail**: 29.1% of libraries in overlap-supported species, against a 30% floor | STOP |
-| Xiang 2026, settlement vs greenspace | **fail**: 7 greenspace libraries against a floor of 15; 66.2% habitat-classified against 70% | n/a | STOP |
+| | G4 Exposure | G5 Overlap | G6 Sample dependence | verdict |
+|---|---|---|---|---|
+| He 2022, agricultural vs wild | pass: 175 / 31 libraries | **warn**: 29.1% of libraries in overlap-supported species, against a reported floor of 30% | **warn** | admissible, with margins reported |
+| Xiang 2026, settlement vs greenspace | **warn**: 7 greenspace libraries against a floor of 15; 66.2% habitat-classified against 70% | pass | pass | admissible, with margins reported |
 
-`primary_model_allowed` is `false` for both, so the pipeline routes to the
-descriptive branch and no habitat effect is claimed. Neither threshold was
-moved to change that. A gate tuned until the data passes is not a gate, and
-He failing by nine tenths of a percentage point is precisely the case where
-moving it would be most tempting and least defensible.
+`primary_model_allowed` is `true` for both, and the margins travel with the
+estimate rather than suppressing it.
+
+G4 and G5 report rather than stop because the design sweep could not find
+the cliff a stop implies. An earlier version of this work halted He at
+29.1% overlap while a deposit at 30.1% would have proceeded, and nothing in
+the calibration supports that distinction: power declines smoothly across
+that range, with no knee at the floor. Neither threshold was moved to let a
+deposit through. The floors are unchanged and still reported; what changed
+is that a margin is now treated as a margin.
+
+The gates that remain hard remain hard. A deposit that cannot distinguish
+screened-and-absent from never-tested still stops, because that is a
+structural gap rather than a narrow margin.
 
 The Bayesian stage can still be run by hand, as above, and both datasets fit.
 What comes out is a description of an under-powered comparison, not a

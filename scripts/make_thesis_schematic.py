@@ -154,8 +154,8 @@ def main() -> int:
         my += 86
 
     add(f'<text x="{x0}" y="{my + 6}" font-size="13" font-weight="bold" '
-        f'fill="{ink}">{n_survive} deposits clear all three, and both are '
-        f'then stopped at the gates</text>')
+        f'fill="{ink}">{n_survive} deposits clear all three, and both '
+        f'carry a gate warning into the estimate</text>')
     for i in range(n_survive):
         add(f'<circle cx="{x0 + 8 + i * 23}" cy="{my + 28}" r="6" '
             f'fill="{hit}"/>')

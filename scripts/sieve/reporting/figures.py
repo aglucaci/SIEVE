@@ -736,7 +736,7 @@ def figure1(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
              f"{'holds' if len(both_arms) == 1 else 'hold'} both arms of the "
              "settlement-versus-wild question.")
 
-    fig.suptitle("Figure 1 \u00b7 The result", fontsize=9, y=0.975)
+    fig.suptitle("Figure 1 \u00b7 Neither library-level deposit separates habitat from zero", fontsize=9, y=0.975)
     _takeaway(fig, f"{first}. {second} {third}")
     gated_note = gate_footer_note(n, n_gated, n_blocked, n_warned)
     fig.text(0.5, 0.012, gated_note, ha="center", fontsize=5.5,
@@ -1027,7 +1027,7 @@ def figure2(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
                  "treated as unknown, never as absences." + _absent_note())
 
     n_cells = len(frame) if frame is not None else None
-    fig.suptitle("Figure 2 \u00b7 Is the comparison admissible?", fontsize=9, y=0.975)
+    fig.suptitle("Figure 2 \u00b7 The comparison is limited by design, not by sequencing depth", fontsize=9, y=0.975)
     _takeaway(fig, (
         "Whether a habitat contrast can be estimated is settled by the sampling "
         "design, before any model is fitted: enough libraries at both poles, and "
@@ -1261,7 +1261,7 @@ def figure3(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
         "were sampled. Standardization re-asks the question for one common "
         "population, and the model ladder shows whether habitat earns its place "
         "once geography is already accounted for."))
-    fig.suptitle("Figure 3 \u00b7 How the estimate is built",
+    fig.suptitle("Figure 3 \u00b7 Host and viral family carry the structure that habitat does not",
                  fontsize=9, y=0.98)
     # At y=0.022 this printed across the last line of panel c's caption.
     fig.text(0.5, 0.008,
@@ -1438,7 +1438,7 @@ def figure4(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
                  "panels above are not read as covering them: a restriction that\n"
                  "leaves no data cannot rule anything in or out.")
 
-    fig.suptitle("Figure 4 \u00b7 What could explain it away?", fontsize=9, y=0.975)
+    fig.suptitle("Figure 4 \u00b7 No restriction that can be fitted changes the result", fontsize=9, y=0.975)
     _takeaway(fig, (
         "Each row re-fits the same contrast with one rival explanation removed. "
         "An estimate that moves little is not explained by the thing that was "
@@ -1967,7 +1967,7 @@ def figure5(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
                      "sites were withheld.")
         sources["Figure5d_heldout"] = folds
 
-    fig.suptitle("Figure 5 \u00b7 Is the model itself trustworthy?", fontsize=9, y=0.975)
+    fig.suptitle("Figure 5 \u00b7 The result does not depend on the sampler or its settings", fontsize=9, y=0.975)
     _takeaway(fig, (
         "Two separate questions: did the sampler explore the posterior properly, "
         "and does the fitted model predict data it has not seen? A model can pass "

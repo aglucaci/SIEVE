@@ -631,3 +631,42 @@ def test_the_gate_sentences_match_the_recorded_artifacts():
     assert claims_stop == (blocked > 0), (
         f"footer claims a stop={claims_stop} but {blocked} of "
         f"{len(deposits)} deposits have a failing gate")
+
+
+def test_the_embedded_figures_are_the_ones_on_disk() -> None:
+    """A figure in the manuscript must be the figure that was rendered.
+
+    The images live inside the .docx and are put there by hand. Nothing
+    rebuilds them, so re-rendering the figures leaves the manuscript
+    showing the previous ones, identical in every respect a reader could
+    check except the pixels. That happened: the figure titles were made
+    declarative, every file on disk was regenerated, and the manuscript
+    carried the old pictures with the old titles until this test was
+    written.
+
+    Each main figure is matched by content, not by filename, because
+    word/media/imageN.png has no reliable relationship to FigureN.
+    """
+    docs = Path(__file__).resolve().parent.parent / "docs"
+    inline = docs / "figures" / "inline"
+
+    import hashlib
+    import zipfile
+
+    wanted = {}
+    for n in range(1, 6):
+        path = inline / f"Figure{n}.png"
+        assert path.exists(), f"missing {path}; run sync_manuscript_figures.py"
+        wanted[hashlib.sha256(path.read_bytes()).hexdigest()] = path.name
+
+    with zipfile.ZipFile(docs / "FRONTIERS_MANUSCRIPT.docx") as doc:
+        embedded = {hashlib.sha256(doc.read(name)).hexdigest()
+                    for name in doc.namelist()
+                    if name.startswith("word/media/")}
+
+    missing = sorted(name for digest, name in wanted.items()
+                     if digest not in embedded)
+    assert not missing, (
+        "the manuscript embeds an older copy of: " + ", ".join(missing)
+        + ". Re-embed them after rendering, or the printed figure and the "
+          "file on disk disagree.")

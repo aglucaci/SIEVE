@@ -51,7 +51,7 @@ figures:
   # order a sceptical reader asks for them. See docs/archive/FIGURE_PLAN.md.
 
   Figure1:
-    title: "The result"
+    title: "Neither library-level deposit separates habitat from zero"
     question: "Can either deposit estimate the habitat contrast, and does either exclude zero?"
     panels:
       - {id: a, name: "Posterior habitat contrast per dataset against zero"}
@@ -62,7 +62,7 @@ figures:
     source_tables: [Figure1a_result, Figure1b_gates, Figure1c_arms, Figure1d_exclusions]
 
   Figure2:
-    title: "Is the comparison admissible?"
+    title: "The comparison is limited by design, not by sequencing depth"
     question: "Does the sampling design support a habitat contrast at all?"
     panels:
       - {id: a, name: "Libraries per habitat, unknown fraction retained"}
@@ -73,7 +73,7 @@ figures:
     source_tables: [Figure2a_exposure, Figure2b_overlap, Figure2c_depth, Figure2d_sites]
 
   Figure3:
-    title: "How the estimate is built"
+    title: "Host and viral family carry the structure that habitat does not"
     question: "What turns raw detections into a standardized contrast, and is it place rather than habitat?"
     panels:
       - {id: a, name: "Raw per-library detection rates by habitat"}
@@ -84,7 +84,7 @@ figures:
     source_tables: [Figure3a_raw, Figure3b_standardized, Figure3c_contrast, Figure3d_ladder]
 
   Figure4:
-    title: "What could explain it away?"
+    title: "No restriction that can be fitted changes the result"
     question: "Does the contrast survive the restrictions that each remove one explanation?"
     panels:
       - {id: a, name: "Sensitivity across priors and restrictions"}
@@ -95,7 +95,7 @@ figures:
     source_tables: [Figure4a_sensitivity, Figure4b_overlap, Figure4c_depth, Figure4d_absent]
 
   Figure5:
-    title: "Is the model itself trustworthy?"
+    title: "The result does not depend on the sampler or its settings"
     question: "Did the sampler converge, is the model calibrated, and how much did the answer depend on settings?"
     panels:
       - {id: a, name: "Convergence diagnostics against their thresholds"}
