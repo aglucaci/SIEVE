@@ -881,6 +881,66 @@ def check_extended_power_figures() -> list[str]:
     return failures
 
 
+# --------------------------------------------------------------------------
+# Check 12: the contrasts quoted in Figure 1's legend.
+# --------------------------------------------------------------------------
+
+FIGURE1_TABLE = (ROOT / "results" / "report" / "tables"
+                 / "Figure1a_result.parquet")
+
+#: The legend names deposits by first author; the artifact by display name.
+LEGEND_NAMES = {"He": "He 2022", "Xiang": "Xiang 2026", "Sun": "Sun 2024",
+                "Guillebaud": "Guillebaud 2026", "Dubrulle": "Dubrulle 2025"}
+
+
+def figure1_available() -> bool:
+    return FIGURE1_TABLE.exists()
+
+
+def check_figure1_legend_matches_the_plot() -> list[str]:
+    """Every number in Figure 1's legend must be the number plotted.
+
+    A legend is retyped prose sitting beside a generated picture, so it is
+    the one place where a refit can leave the text behind. That happened:
+    the Xiang contrast was quoted from a report built ten days before the
+    model was refitted, and the figure and the legend disagreed in the
+    third decimal place while both looked entirely plausible.
+    """
+    failures: list[str] = []
+    text = " ".join(manuscript_text().split())
+    frame = pd.read_parquet(FIGURE1_TABLE)
+
+    found = re.search(r"FIGURE 1 \|.*?(?=FIGURE 2 \|)", text)
+    if found is None:
+        failures.append("Figure 1's legend is no longer findable")
+        return failures
+    legend = found.group(0)
+
+    for short, display in LEGEND_NAMES.items():
+        quoted = re.search(
+            rf"{short}, [a-z ]+ minus [a-z\- ]+: "
+            rf"(−?[\d.]+) \((?:95% HDI )?(−?[\d.]+), (−?[\d.]+)\)",
+            legend)
+        if quoted is None:
+            failures.append(f"Figure 1's legend no longer quotes {short}")
+            continue
+        row = frame[frame["dataset"].str.startswith(display)]
+        if row.empty:
+            failures.append(f"{display} is quoted but not in the plot table")
+            continue
+        row = row.iloc[0]
+        for value, column, label in zip(quoted.groups(),
+                                        ("mean", "low", "high"),
+                                        ("mean", "HDI low", "HDI high")):
+            said = float(value.replace("\u2212", "-"))
+            drawn = float(row[column])
+            if abs(said - drawn) > 0.00006:
+                failures.append(
+                    f"Figure 1's legend gives {short} {label} as {said}; "
+                    f"the plotted table holds {drawn:.6f}")
+    return failures
+
+
 STATIC_CHECKS = (
     ("declared dimensions are delivered", check_declared_dimensions_are_delivered),
     ("unimplemented dimensions are disclosed", check_unimplemented_dimensions_are_disclosed),
@@ -915,6 +975,11 @@ EQUIVALENCE_CHECKS = (
 EXTENDED_CHECKS = (
     ("the continued power grid traces to its sweep",
      check_extended_power_figures),
+)
+
+FIGURE1_CHECKS = (
+    ("Figure 1's legend matches what Figure 1 plots",
+     check_figure1_legend_matches_the_plot),
 )
 
 
@@ -973,6 +1038,14 @@ def main() -> int:
             failures += found
     else:
         print("SKIP  extended-sweep check (continuation grid not built here)")
+
+    if figure1_available():
+        for label, check in FIGURE1_CHECKS:
+            found = check()
+            print(f"{'FAIL' if found else 'PASS'}  {label}")
+            failures += found
+    else:
+        print("SKIP  Figure 1 legend check (report tables not built here)")
 
     if failures:
         print(f"\n{len(failures)} failure(s):")
