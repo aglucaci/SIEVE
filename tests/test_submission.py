@@ -50,17 +50,29 @@ def test_every_recorded_hash_matches_the_file_on_disk() -> None:
         + "\n".join(stale))
 
 
-def test_the_declared_word_count_is_under_the_limit() -> None:
-    """Frontiers Original Research allows 12,000 words of main body."""
+def test_the_measured_word_count_is_under_the_limit() -> None:
+    """Frontiers Original Research allows 12,000 words of main body.
+
+    The manuscript no longer declares this on its first page, so the
+    manifest measures it. A measured number that stops parsing means the
+    generator stopped finding the body, which is itself worth failing on.
+    """
     found = re.search(r"Word count ([\d,]+)", MANIFEST.read_text())
-    assert found is not None, "the manifest no longer declares a word count"
+    assert found is not None, (
+        "the manifest no longer carries a word count; regenerate it with "
+        "scripts/make_submission_manifest.py")
     assert int(found.group(1).replace(",", "")) <= 12000, found.group(1)
 
 
 def test_every_figure_the_manifest_lists_has_its_tracked_pdf() -> None:
-    """The PNGs are untracked on purpose; the PDFs are the tracked copy."""
+    """The PNGs are untracked on purpose; the PDFs are the tracked copy.
+
+    The figures are uploaded inside the manuscript, not beside it, so these
+    files are what production asks for later rather than what goes to the
+    submission form. They still have to exist and be listed correctly.
+    """
     text = MANIFEST.read_text()
-    table = text.split("## Figures, uploaded separately", 1)[1].split("##", 1)[0]
+    table = text.split("\n## Figures\n", 1)[1].split("\n## ", 1)[0]
     figures = re.findall(r"^\| (Figure\S+) \| (\S+) \|", table, re.M)
     assert len(figures) == 8, figures
     for name, tracked in figures:

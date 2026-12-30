@@ -299,7 +299,7 @@ def test_a_shallow_clone_skips_rather_than_lies(monkeypatch):
 # The submission manuscript is a Word file: the Markdown it was built
 # from has been removed, so this guard reads the document a reviewer
 # receives. The draft beside it is still Markdown.
-_RESULT_DOCS = ("docs/RESULTS_DRAFT.md", "docs/FRONTIERS_MANUSCRIPT.docx")
+_RESULT_DOCS = ("docs/archive/RESULTS_DRAFT.md", "docs/FRONTIERS_MANUSCRIPT.docx")
 
 # Phrases that assert an override happened. A document may mention the flag --
 # naming it, or denying it was used -- without claiming to have used it, so

@@ -45,7 +45,7 @@ the shipped estimand.
 
 > **Figure order changed on 2026-12-18.** The set now states the conclusion
 > first and spends the remaining figures supporting it. See
-> `docs/FIGURE_PLAN.md` for the skeleton and for the one panel that departs
+> `docs/archive/FIGURE_PLAN.md` for the skeleton and for the one panel that departs
 > from it.
 
 ## Figure 1. The result

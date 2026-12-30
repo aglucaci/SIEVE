@@ -48,7 +48,7 @@ style:
 figures:
 
   # Conclusions first. Figure1 states the finding; Figures 2-5 earn it, in the
-  # order a sceptical reader asks for them. See docs/FIGURE_PLAN.md.
+  # order a sceptical reader asks for them. See docs/archive/FIGURE_PLAN.md.
 
   Figure1:
     title: "The result"

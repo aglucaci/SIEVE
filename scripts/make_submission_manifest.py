@@ -26,6 +26,7 @@ import hashlib
 import json
 import re
 import sys
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -77,15 +78,55 @@ def png_facts(path: Path) -> tuple[str, str]:
     return f"{w}x{h}", dpi
 
 
-def declared_counts(path: Path) -> dict:
-    """What the manuscript's own first page declares, read back from it."""
-    text = " ".join(docx_text(path).split())
-    m = re.search(r"Word count: ([\d,]+).*?Figures: (\d+)\. Tables: (\d+)",
-                  text)
-    if m is None:
+def measured_counts(path: Path) -> dict:
+    """Count the main body, the way the journal's limit is defined.
+
+    The manuscript used to declare this on its first page and the count was
+    read back from there. That line is gone, because the submission form
+    asks for the number separately and it is not part of the article, so
+    the count is measured here instead. Measuring is the better of the two
+    anyway: a declared number can be stale, and this one cannot.
+
+    Frontiers counts the main body and excludes the abstract, section
+    titles, figure and table captions, and the reference list. Tables are
+    excluded with their captions.
+    """
+    import html
+    xml = zipfile.ZipFile(path).read("word/document.xml").decode()
+    body = xml[xml.index("<w:body"):]
+
+    paragraphs, depth = [], 0
+    for m in re.finditer(r"<w:tbl>|</w:tbl>|<w:p\b.*?</w:p>", body, re.S):
+        chunk = m.group(0)
+        if chunk == "<w:tbl>":
+            depth += 1
+            continue
+        if chunk == "</w:tbl>":
+            depth -= 1
+            continue
+        if depth:                       # inside a table: not body text
+            continue
+        text = html.unescape(re.sub(r"<[^>]+>", "",
+                                    re.sub(r"<w:tab/>", " ", chunk))).strip()
+        heading = bool(re.search(r'w:val="(Heading\d|Title)"', chunk))
+        paragraphs.append((text, heading))
+
+    def find(pattern):
+        for i, (text, _) in enumerate(paragraphs):
+            if re.match(pattern, text):
+                return i
+        return None
+
+    start, stop = find(r"^1\s+Introduction"), find(r"^5\s+Data availability")
+    if start is None or stop is None:
         return {}
-    return {"words": m.group(1), "figures": int(m.group(2)),
-            "tables": int(m.group(3))}
+    words = sum(len(text.split()) for text, heading in paragraphs[start:stop]
+                if not heading and not re.match(r"^(FIGURE|TABLE)\s+S?\d",
+                                                text))
+    whole = " ".join(docx_text(path).split())
+    return {"words": f"{words:,}",
+            "figures": len(set(re.findall(r"FIGURE (\d+) \|", whole))),
+            "tables": len(set(re.findall(r"TABLE (\d+) \|", whole)))}
 
 
 def main() -> int:
@@ -116,7 +157,7 @@ def main() -> int:
              "png_pixels": dim, "png_resolution": dpi})
 
     manuscript = ROOT / "docs" / "FRONTIERS_MANUSCRIPT.docx"
-    counts = declared_counts(manuscript)
+    counts = measured_counts(manuscript)
     dashes = sum(docx_text(ROOT / rel).count("\u2014")
                  for rel, _, _ in DOCUMENTS)
     payload["declared"] = counts
@@ -126,7 +167,8 @@ def main() -> int:
     declared_line = (
         f"Word count {counts.get('words', 'unknown')}, figures "
         f"{counts.get('figures', 'unknown')}, tables "
-        f"{counts.get('tables', 'unknown')}, as printed on its first page.")
+        f"{counts.get('tables', 'unknown')}, measured from the document "
+        f"rather than declared in it.")
     dash_line = (
         f"Em dashes remaining across the four documents: {dashes}."
         + (" Both are inside the title of a cited reference, where the"
@@ -151,15 +193,22 @@ were run looks exactly like one that was not, so if a hash here does not
 match the file you are about to upload, the checks have not been run
 against that file.
 
-## Figures, uploaded separately
+## Figures
 
-Frontiers wants figures as separate files at 300 dpi or better. The PDFs
-are tracked in git; the PNGs are rendered at 400 dpi and are deliberately
-untracked, so a fresh clone has to re-render them with `sieve report`
-followed by `scripts/sync_manuscript_figures.py`. Both are in
-`docs/figures/`.
+The figures are in the manuscript. All eight are embedded in
+`FRONTIERS_MANUSCRIPT.docx` beside their legends, each byte-identical to
+its copy in `docs/figures/inline/`, which `tests/test_figures.py` checks.
+Uploading the manuscript uploads the figures.
 
-| Figure | PDF tracked | PNG |
+Separate files exist and do not need to be uploaded with it. Frontiers
+asks for them at production rather than at submission, so they are listed
+here to be found when that request comes, not to be sent now. The PDFs are
+tracked in git; the PNGs are rendered at 400 dpi, above the 300 dpi floor,
+and are deliberately untracked, so a fresh clone re-renders them with
+`sieve report` followed by `scripts/sync_manuscript_figures.py`. Both sit
+in `docs/figures/`.
+
+| Figure | PDF tracked | PNG if production asks |
 | --- | --- | --- |
 {chr(10).join(figs)}
 
