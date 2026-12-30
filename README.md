@@ -474,13 +474,19 @@ assess_design(libraries_per_arm=60, host_overlap=0.5, effect_logit=0.35)
 
 ## Outputs and the manuscript
 
-| Figure | File | Content |
-| --- | --- | --- |
-| 1 | `results/*/figures/Figure1.*` | Sampling structure, host × habitat overlap, effort, exclusions |
-| 2 | `results/*/figures/Figure2.*` | Raw rates, standardized predictions, posterior contrast, sensitivity |
-| 3 | `results/*/figures/Figure3.*` | Host–virus structure, connectivity, nulls, host relatedness |
-| 4 | `results/*/figures/Figure4.*` | Phylogenies, divergence, selection, host breadth |
-| 5 | `results/*/figures/Figure5.*` | Model comparison, calibration, posterior checks, held-out scores |
+The figures are ordered conclusions first. Figure 1 states the finding and
+Figures 2 to 5 earn it, in the order a sceptical reader asks for them, which
+is why the titles are questions. [config/figures.yaml](config/figures.yaml)
+is where that order is declared, and the legends are generated from the
+analysis outputs rather than written by hand.
+
+| Figure | File | Asks | Content |
+| --- | --- | --- | --- |
+| 1 | `results/*/figures/Figure1.*` | **The result** | Posterior habitat contrast per deposit against zero, gate outcomes with failing margins, estimand against the arms each deposit holds, exclusion waterfall |
+| 2 | `results/*/figures/Figure2.*` | Is the comparison admissible? | Libraries per habitat, host × habitat overlap, effective depth, geographic spread |
+| 3 | `results/*/figures/Figure3.*` | How the estimate is built | Raw rates, standardized predictions, contrast overall and by viral family, model ladder |
+| 4 | `results/*/figures/Figure4.*` | What could explain it away? | Sensitivity across priors and restrictions, overlap-only and depth-matched contrasts, what is not estimable and why |
+| 5 | `results/*/figures/Figure5.*` | Is the model itself trustworthy? | Convergence against thresholds, held-out calibration, posterior predictive checks, sampler settings |
 
 Each figure writes its source tables and a `FigureN_legend.md` generated from
 the analysis outputs. Tables 1–4 and Supplementary 1–5 are emitted as both
