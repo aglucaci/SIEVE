@@ -73,10 +73,18 @@ def test_every_figure_the_manifest_lists_has_its_tracked_pdf() -> None:
     """
     text = MANIFEST.read_text()
     table = text.split("\n## Figures\n", 1)[1].split("\n## ", 1)[0]
-    figures = re.findall(r"^\| (Figure\S+) \| (\S+) \|", table, re.M)
+    figures = re.findall(r"^\| (Figure\S+) \| (\S+) \| (\S+) \|", table, re.M)
     assert len(figures) == 8, figures
-    for name, tracked in figures:
+    for name, where, tracked in figures:
         assert tracked == "yes", (name, tracked)
         assert (ROOT / "docs" / "figures" / f"{name}.pdf").exists(), name
+        # The main figures ride in the manuscript, the rest in the
+        # supplementary document. Saying so wrongly sends somebody
+        # looking for a figure in a file that does not hold it.
+        document = ("FRONTIERS_MANUSCRIPT.docx" if where == "manuscript"
+                    else "SUPPLEMENTARY.docx")
+        assert name.startswith("FigureS") == (where == "supplementary"), (
+            name, where)
+        assert (ROOT / "docs" / document).exists(), document
     # S2 was never generated, and must not quietly appear in this list.
-    assert "FigureS2" not in [n for n, _ in figures]
+    assert "FigureS2" not in [n for n, _, _ in figures]

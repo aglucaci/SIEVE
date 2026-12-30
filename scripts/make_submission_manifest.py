@@ -149,7 +149,9 @@ def main() -> int:
         pdf = ROOT / "docs" / "figures" / f"{name}.pdf"
         png = ROOT / "docs" / "figures" / f"{name}.png"
         dim, dpi = png_facts(png) if png.exists() else ("", "")
-        figs.append(f"| {name} | "
+        where = ("manuscript" if name in MAIN_FIGURES
+                 else "supplementary")
+        figs.append(f"| {name} | {where} | "
                     f"{'yes' if pdf.exists() else 'MISSING'} | "
                     f"{(dim + ', ' + dpi) if png.exists() else 'not rendered'} |")
         payload["figures"].append(
@@ -195,10 +197,11 @@ against that file.
 
 ## Figures
 
-The figures are in the manuscript. All eight are embedded in
-`FRONTIERS_MANUSCRIPT.docx` beside their legends, each byte-identical to
+The figures are in the documents. The five main figures are embedded in
+`FRONTIERS_MANUSCRIPT.docx` and the three supplementary ones in
+`SUPPLEMENTARY.docx`, each beside its legend and each byte-identical to
 its copy in `docs/figures/inline/`, which `tests/test_figures.py` checks.
-Uploading the manuscript uploads the figures.
+Uploading the documents uploads the figures.
 
 Separate files exist and do not need to be uploaded with it. Frontiers
 asks for them at production rather than at submission, so they are listed
@@ -208,8 +211,8 @@ and are deliberately untracked, so a fresh clone re-renders them with
 `sieve report` followed by `scripts/sync_manuscript_figures.py`. Both sit
 in `docs/figures/`.
 
-| Figure | PDF tracked | PNG if production asks |
-| --- | --- | --- |
+| Figure | In | PDF tracked | PNG if production asks |
+| --- | --- | --- | --- |
 {chr(10).join(figs)}
 
 Figure S2 is not here and that is not an omission. It was never generated,
