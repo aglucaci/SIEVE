@@ -1372,13 +1372,21 @@ candidates:
     # still embargoed on 2026-12-27 (embargo_date 2026-12-31, no files
     # listed), so the original reason has not expired -- only the deadline
     # moved, and it moved to leave two weeks for the screening itself.
-    undetermined_until: 2027-01-16
+    #
+    # Checked again on 2027-01-01, the day after the embargo was due to
+    # lift. It did not: the record still reports access_right embargoed
+    # with no files, and embargo_date now reads 2027-01-31. The depositor
+    # moved it by a month. This date moves with it, again leaving two
+    # weeks to screen, and the lesson is recorded rather than smoothed
+    # over: an embargo date is a statement of intent, not a schedule, so
+    # a validation that waits on one is not a validation that is planned.
+    undetermined_until: 2027-02-14
     undetermined_reason: >-
       Host overlap across arms cannot be counted until the consortium's site
       table publishes the interface label; the two mirrored tables carry
       coordinates rounded to 1-2 decimal places (1-11 km), which is too
       coarse to assign the arm locally. The deciding deposit (Zenodo
-      19476382) is embargoed until 2026-12-31; this date allows two weeks
+      19476382) is embargoed until 2027-01-31; this date allows two weeks
       after that to retrieve it, confirm the site table really does carry
       the interface column -- which so far is only what the deposit
       description claims -- and count the species present in both arms.
