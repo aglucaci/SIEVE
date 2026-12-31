@@ -518,17 +518,30 @@ candidates:
       unit: none
       response: none
       habitat_arms:
-      - settlement
-      - agricultural
-      depth_source: none
+      - wild
+      depth_source: published_column
       lineages: 0
       lineage_type: none
-      evidence: Seven supplementary sheets retrieved; every one is annotation.
+      evidence: >-
+        Corrected 2027-01-01 against the retrieved file, having been recorded
+        on 2026-12-17 as carrying settlement and agricultural arms. It carries
+        neither. Supplementary Table 2, "RNA libraries constructed in this
+        study", is 21 rows with a column headed "Natural habitats" whose only
+        values are Grassland, Bushland and Woodland; the library names carry
+        the same letter, Pool_54G, Pool_39W, Pool_186B. The words settlement,
+        village, residential, farmland and cropland do not appear anywhere in
+        the article, and agricultural appears once, in a sentence about human
+        activity in general rather than about a sampling arm. All three
+        published habitats are wild, so this records one arm.
+
+        The same table publishes raw and clean reads per library, so
+        `depth_source` is a published column rather than nothing; that was
+        recorded wrongly too and is corrected here.
     title: "Virome characterization of field-collected rodents in a suburban city"
     citation: "npj Biofilms Microbiomes (2025) s41522-025-00740-8"
     doi: "10.1038/s41522-025-00740-8"
-    urban_arm: true
-    wild_arm: unknown
+    urban_arm: false
+    wild_arm: true
     artifacts:
       - url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41522-025-00740-8/MediaObjects/41522_2025_740_MOESM2_ESM.xlsx"
         name: supplementary_tables.xlsx
