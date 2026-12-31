@@ -66,3 +66,11 @@ docs/figures/*.png
 
 # Word lock files, written while a document is open
 ~$*
+
+# The author's renamed copies for submission, made from the tracked
+# documents on 2026-12-31. Ignored at the author's request on 2027-01-01:
+# they are working files, and tracking them would put a second copy of the
+# manuscript in the repository, which is what docs/archive/ exists to avoid.
+# Untracked is not backed up: `git clean -fd` would delete both.
+docs/LUCACI_FRONTIERS_SIEVE_MANUSCRIPT.docx
+docs/LUCACI_SUPPLEMENTARY.docx
