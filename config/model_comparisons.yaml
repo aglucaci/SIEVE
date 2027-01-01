@@ -55,6 +55,22 @@ models:
     terms: [intercept, virus_family, virus_lineage, depth, pool_size, time, batch,
             host, tissue, site, habitat]
 
+  M2I:
+    label: "Host x family alone"
+    purpose: >-
+      M2 plus the host x family interaction and nothing else, which
+      completes a 2x2 over the two terms M3 adds: M2 has neither, M2H has
+      habitat only, M2I has the interaction only, M3 has both. Without this
+      rung each term's contribution could be read along one path only, and
+      a reader had to take on trust that the two are additive. With it both
+      paths are available -- M2 -> M2H and M2I -> M3 for habitat, M2 -> M2I
+      and M2H -> M3 for the interaction -- so whether habitat's value
+      depends on the interaction being present is a measured quantity
+      rather than an assumption. Added 2027-01-01 at a reviewer's request;
+      the ladder had been nested rather than factorial.
+    terms: [intercept, virus_family, virus_lineage, depth, pool_size, time, batch,
+            host, tissue, site, host_family_ix]
+
   M3:
     label: "Primary habitat comparison"
     purpose: "Adds the settlement-vs-wild term and the host x family interaction."

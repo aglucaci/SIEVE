@@ -977,9 +977,75 @@ EXTENDED_CHECKS = (
      check_extended_power_figures),
 )
 
+
+# --------------------------------------------------------------------------
+# Check 13: Figure 3's ladder legend quotes ELPD per rung, so those numbers
+# must be the ones plotted.
+# --------------------------------------------------------------------------
+
+LADDER_TABLE = (ROOT / "results" / "report" / "tables"
+                / "Figure3d_ladder.parquet")
+
+LADDER_NAMES = {"He": "He 2022", "Xiang": "Xiang 2026"}
+
+
+def ladder_available() -> bool:
+    return LADDER_TABLE.exists()
+
+
+def check_figure3_legend_matches_the_ladder() -> list[str]:
+    """Every rung ELPD in Figure 3's legend must be the one plotted.
+
+    Written after the legend was found quoting Xiang at M0 -184.45 and M3
+    -182.10 when the panel plotted -184.72 and -182.14, and naming two of
+    the six rungs it drew.  The deposit had been refitted and the legend
+    had not, which is the same failure Check 12 was written for on Figure
+    1 and the same one the review caught on the Xiang contrast row.  Two
+    instances make it a pattern worth a test rather than a fixed typo.
+    """
+    failures: list[str] = []
+    text = " ".join(manuscript_text().split())
+    table = pd.read_parquet(LADDER_TABLE)
+
+    for short, prefix in LADDER_NAMES.items():
+        m = re.search(rf"{short}: (M0 .+?)\.(?: |$)", text)
+        if m is None:
+            failures.append(
+                f"Figure 3's legend no longer lists {short}'s rungs in the "
+                "form this check reads; update the check with the prose")
+            continue
+        quoted = dict(re.findall(r"(M\w+) (\u2212?[\d.]+)", m.group(1)))
+        rows = table[table.dataset.str.startswith(prefix)]
+        plotted = {r.model: r.elpd_loo for r in rows.itertuples()}
+
+        missing = sorted(set(plotted) - set(quoted))
+        if missing:
+            failures.append(
+                f"Figure 3 plots {short} rungs the legend does not name: "
+                + ", ".join(missing))
+        for model, shown in quoted.items():
+            if model not in plotted:
+                failures.append(
+                    f"Figure 3's legend names {short} {model}, which the "
+                    "panel does not plot")
+                continue
+            want = round(plotted[model], 2)
+            got = float(shown.replace("\u2212", "-"))
+            if abs(got - want) > 0.005:
+                failures.append(
+                    f"Figure 3's legend gives {short} {model} as {got}, "
+                    f"but the panel plots {want}")
+    return failures
+
+
 FIGURE1_CHECKS = (
     ("Figure 1's legend matches what Figure 1 plots",
      check_figure1_legend_matches_the_plot),
+)
+
+LADDER_CHECKS = (
+    ("Figure 3's legend matches the ladder it plots",
+     check_figure3_legend_matches_the_ladder),
 )
 
 
@@ -1038,6 +1104,12 @@ def main() -> int:
             failures += found
     else:
         print("SKIP  extended-sweep check (continuation grid not built here)")
+
+    if ladder_available():
+        for label, check in LADDER_CHECKS:
+            found = check()
+            print(f"{'FAIL' if found else 'PASS'}  {label}")
+            failures += found
 
     if figure1_available():
         for label, check in FIGURE1_CHECKS:

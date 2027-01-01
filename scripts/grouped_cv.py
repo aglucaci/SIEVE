@@ -44,7 +44,6 @@ inside the functions that use it.
 from __future__ import annotations
 
 import json
-from itertools import pairwise
 from pathlib import Path
 
 import arviz as az
@@ -54,12 +53,34 @@ import xarray as xr
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Which ELPD differences are meaningful.
+#
+# Consecutive rungs are NOT all nested once M2I exists.  M2H is M2 plus
+# habitat and M2I is M2 plus the host x family interaction, so M2H -> M2I
+# swaps one term for another and its difference is not "what a term buys";
+# printing it as a step, which an earlier version of this script did by
+# walking the ladder pairwise, invites exactly the reading it cannot
+# support.  Each pair below differs by one term, named in the third field.
+STEPS = {
+    "he2022_game_animals": [
+        ("M0", "M1", "host, tissue"),
+        ("M1", "M2", "site"),
+        ("M2", "M2H", "habitat"),
+        ("M2H", "M3", "host x viral family"),
+        ("M2", "M2I", "host x viral family, habitat absent"),
+        ("M2I", "M3", "habitat, interaction present"),
+    ],
+    "wuhan_shenzhen_megacities": [
+        ("M0", "M3", "everything above the baseline"),
+    ],
+}
+
 # Deposit directory -> (label, frame stem, ladder rungs in order)
 DEPOSITS = {
     "he2022_game_animals": (
         "He 2022 - game animals",
         "analysis_frame_lineage",
-        ["M0", "M1", "M2", "M2H", "M3"],
+        ["M0", "M1", "M2", "M2H", "M2I", "M3"],
     ),
     "wuhan_shenzhen_megacities": (
         "Xiang 2026 - Wuhan-Shenzhen",
@@ -165,6 +186,7 @@ def run_deposit(deposit: str, label: str, stem: str, rungs: list[str]) -> dict |
             }
         )
 
+    by = {r["model"]: r for r in rows}
     out = {
         "deposit": deposit,
         "label": label,
@@ -172,6 +194,16 @@ def run_deposit(deposit: str, label: str, stem: str, rungs: list[str]) -> dict |
         "n_cells": len(frame),
         "n_groups": int(pd.Series(groups).nunique()),
         "models": rows,
+        "steps": [
+            {
+                "from": a, "to": b, "term": term,
+                "cell_delta_elpd": by[b]["cell_elpd"] - by[a]["cell_elpd"],
+                "library_delta_elpd": (by[b]["library_elpd"]
+                                       - by[a]["library_elpd"]),
+            }
+            for a, b, term in STEPS.get(deposit, [])
+            if a in by and b in by
+        ],
         "note": (
             "library_elpd is PSIS-LOO on the within-library sum of the "
             "pointwise log-likelihood: leave-one-library-out rather than "
@@ -194,16 +226,17 @@ def _print(result: dict) -> None:
               f"{row['cell_pareto_k']['above_0.7']:11d} "
               f"{row['library_pareto_k']['above_0.7']:10d}")
 
-    rows = result["models"]
-    if len(rows) < 2:
+    steps = result["steps"]
+    if not steps:
         return
-    print(f"\n  {'step':18s} {'cell dELPD':>12s} {'library dELPD':>14s}")
-    for before, after in pairwise(rows):
-        step = f"{before['model']} -> {after['model']}"
-        d_cell = after["cell_elpd"] - before["cell_elpd"]
-        d_lib = after["library_elpd"] - before["library_elpd"]
+    print(f"\n  {'step':18s} {'term':38s} "
+          f"{'cell dELPD':>12s} {'library dELPD':>14s}")
+    for s in steps:
+        step = f"{s['from']} -> {s['to']}"
+        d_cell, d_lib = s["cell_delta_elpd"], s["library_delta_elpd"]
         flag = "" if (d_cell > 0) == (d_lib > 0) else "   <- SIGN CHANGES"
-        print(f"  {step:18s} {d_cell:+12.2f} {d_lib:+14.2f}{flag}")
+        print(f"  {step:18s} {s['term']:38s} "
+              f"{d_cell:+12.2f} {d_lib:+14.2f}{flag}")
 
 
 def main() -> int:
