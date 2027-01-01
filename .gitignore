@@ -75,12 +75,14 @@ docs/figures/*.png
 docs/LUCACI_FRONTIERS_SIEVE_MANUSCRIPT.docx
 docs/LUCACI_SUPPLEMENTARY.docx
 
-# Renders of the manuscript, made from the tracked .docx on 2027-01-01 with
-# pandoc and headless Chrome. Ignored for the reason the PNGs above are: one
-# command regenerates them, and together they are 2.5 MB added on every
-# re-render. They are also a second and third copy of the manuscript, and a
-# tracked copy goes stale the moment the .docx changes, where
-# verify_manuscript.py cannot see it.
-# Untracked is not backed up: `git clean -fd` would delete both.
+# Renders of the submission documents, made from the tracked .docx files with
+# pandoc and headless Chrome. Ignored for the reason the PNGs above are:
+# `python scripts/render_manuscript.py <docx>` regenerates any of them, and
+# together they are about 4 MB added on every re-render. Each is also a second
+# copy of a document whose .docx is the original, and a tracked copy goes stale
+# the moment that .docx changes, where verify_manuscript.py cannot see it.
+# Untracked is not backed up: `git clean -fd` would delete all four.
 docs/FRONTIERS_MANUSCRIPT.pdf
 docs/FRONTIERS_MANUSCRIPT.html
+docs/SUPPLEMENTARY.pdf
+docs/SUPPLEMENTARY.html
