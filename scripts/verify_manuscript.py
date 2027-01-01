@@ -51,6 +51,7 @@ ROOT = Path(__file__).resolve().parents[1]
 #: file -- the artifact a reviewer actually receives. ``read_docx_text``
 #: needs only the standard library, so this still runs in CI.
 MANUSCRIPT = ROOT / "docs" / "FRONTIERS_MANUSCRIPT.docx"
+SUPPLEMENT = ROOT / "docs" / "SUPPLEMENTARY.docx"
 
 
 def manuscript_text() -> str:
@@ -65,6 +66,23 @@ def manuscript_text() -> str:
     if MANUSCRIPT.suffix == ".docx":
         return read_docx_text(MANUSCRIPT)
     return MANUSCRIPT.read_text(encoding="utf-8")
+def submission_text() -> str:
+    """The manuscript's prose plus the supplement's.
+
+    Some claims this file checks are made in the supplementary notes rather
+    than in the article, because detail was moved there to meet the 12,000
+    word limit. A check anchored on the manuscript alone would have started
+    reporting that the prose "no longer matches the pattern this check
+    reads" the moment a passage moved, which is indistinguishable from the
+    prose being wrong. The submission is both documents, so checks on prose
+    that may live in either read both. Nothing is duplicated between them:
+    passages were moved, not copied, so a pattern still matches once.
+    """
+    if not SUPPLEMENT.exists():
+        return manuscript_text()
+    return manuscript_text() + "\n" + read_docx_text(SUPPLEMENT)
+
+
 SOURCE_DIR = ROOT / "scripts" / "sieve"
 
 # Config mappings whose keys each declare an analysis dimension.  A key here
@@ -848,7 +866,7 @@ def check_extended_power_figures() -> list[str]:
     are pinned the same way the first grid's are.
     """
     failures: list[str] = []
-    text = " ".join(manuscript_text().split())
+    text = " ".join(submission_text().split())
     sweep = pd.read_parquet(EXTENDED_SWEEP)
 
     for band, overlap in ((r"At 29% overlap the share of replicates excluding "
