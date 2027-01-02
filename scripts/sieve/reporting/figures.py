@@ -594,7 +594,7 @@ def figure1(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
     n_warned = sum(1 for r in rows if "warn" in r.values())
     stop_note = gate_stop_note(n_blocked, n_warned)
     _caption(ax, "Seven checks run before any model is fitted. A failing cell carries\n"
-                 "the value it reached and the bound it had to clear \u2014 where a gate\n"
+                 "the value it reached and the bound it had to clear, and where a gate\n"
                  "fails on several counts, the one it misses by most. A near miss can\n"
                  "then be told from a structural gap. " + stop_note)
 
@@ -1540,7 +1540,7 @@ def figure6(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
                            style="italic")
         fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02).set_label(
             "expected shared lineages", fontsize=5)
-        ax.set_title(f"{d['label']} \u2014 {d['habitat']}", fontsize=6.5,
+        ax.set_title(f"{d['label']}: {d['habitat']}", fontsize=6.5,
                      color=d["colour"])
         sources["Figure6_matrix_" + d["label"].split(" ")[0]] = pd.DataFrame(
             C, index=hosts, columns=hosts).reset_index()
@@ -1600,7 +1600,7 @@ def figure6(store: ArtifactStore, style: dict[str, Any], out_dir: Path,
     # Three lines: a fourth runs into the figure footnote.
     _caption(ax, "Each point is a host pair, every deposit together, on log axes.\n"
                  "Distance above the dashed equality line is what the host \u00d7 family\n"
-                 "term adds over host and family alone \u2014 not transmission.", lead=lead,
+                 "term adds over host and family alone, not transmission.", lead=lead,
              lead_color=palette.get("accent", "#2A9D8F"))
     if null_parts:
         sources["Figure6c_null"] = pd.concat(null_parts, ignore_index=True)

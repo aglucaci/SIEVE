@@ -60,9 +60,9 @@ def main() -> int:
     fig.suptitle("Figure S4 \u00b7 Shandong: a non-built arm, and what carries it",
                  fontsize=9, fontweight="bold", y=0.955)
     fig.text(0.5, 0.905,
-             "A third deposit, published as habitat strata rather than libraries, is the only one "
-             "with a non-built arm. Its habitat\ndifference excludes zero \u2014 and disappears when "
-             "hantavirus alone is removed.",
+             "A third deposit, published as habitat strata rather than libraries, was the first "
+             "with a non-built arm;\nGuillebaud and Dubrulle followed. Its habitat difference "
+             "excludes zero, and disappears when\nhantavirus alone is removed.",
              ha="center", va="center", fontsize=7.6, color="#1F3A44", wrap=True,
              bbox={"boxstyle": "round,pad=0.55", "facecolor": "#EEF3F5",
                    "edgecolor": "#BBD0D6", "linewidth": 0.7})
