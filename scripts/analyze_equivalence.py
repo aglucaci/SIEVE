@@ -21,7 +21,7 @@ that could not have detected its own estimated effect produces a wide
 bound, and a wide bound rules out nothing of interest. The design sweep
 (results/simulation/design.parquet) is what says which of these are worth
 quoting. Second, the bound is on the deposit's OWN declared contrast, and
-section 3.11 of the manuscript is explicit that those contrasts are not
+section 2.11 of the manuscript is explicit that those contrasts are not
 the same quantity. They are not pooled here, and should not be.
 
 Nothing is refitted. This reads the posterior draws the Bayesian stage

@@ -43,7 +43,7 @@ from sieve.core.io import read_table  # noqa: E402
 from sieve.core.run_record import record_environment  # noqa: E402
 
 DRAWS_GRID = [250, 500, 1000, 2000]
-# Six, not four. The published table and section 3.6 both describe 24 fits --
+# Six, not four. The published table and section 2.6 both describe 24 fits --
 # four chain lengths by six seeds -- but this default held four seeds, so the
 # artifact had been produced by passing the six explicitly and the default
 # silently disagreed with the paper. Running the script the obvious way then
@@ -59,7 +59,7 @@ def _refuse_to_shrink(root: Path, n_fits: int, overwrite: bool) -> None:
     overwrote a shorter one and the manuscript carried the stale figure. The
     same thing happened here in the other direction: run with the defaults of
     the day, this script replaced a 24-fit table with a 16-fit one, and
-    nothing said so. Section 3.6 counts those fits out loud.
+    nothing said so. Section 2.6 counts those fits out loud.
     """
     record_path = root / "bayesian" / "run_record_draw_sensitivity.json"
     if not record_path.exists() or overwrite:
@@ -144,7 +144,7 @@ def main() -> int:
     out = root / "bayesian" / "draw_sensitivity.parquet"
     _refuse_to_shrink(root, len(table), args.overwrite)
     table.to_parquet(out, index=False)
-    # This table is the whole evidence for section 3.6 -- that the one
+    # This table is the whole evidence for section 2.6 -- that the one
     # apparent positive was a property of the sampler and not of the data --
     # and it is read by Figure 5D. It built its record by hand and recorded no
     # provenance, so nothing beside it could say which code produced it.

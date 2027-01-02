@@ -98,7 +98,7 @@ plainly rather than leaving to be discovered:
 The regeneration was worth more than the tidiness it bought. It found that
 the pass was skipping the transcription steps the stratum analyses depend on,
 and that the published design sweep had been run under a configuration this
-repository does not declare, which moved every power figure in section 3.5.
+repository does not declare, which moved every power figure in section 2.5.
 Neither was visible from the artifacts, and neither would have been caught by
 recomputing a published number, because the prose and the artifact agreed
 with each other. Rebuilding everything from one commit and comparing is the

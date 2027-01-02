@@ -17,7 +17,7 @@ than by running the pipeline, and neither visible to the existing checks:
    the analysis as a whole.
 
 That second defect was also visible without any artifacts at all: section
-2.9 said twenty-nine variants while the Figure 4A legend on the same page
+3.9 said twenty-nine variants while the Figure 4A legend on the same page
 said thirty-five rows, and the two describe one set of fits.
 ``check_prose_is_internally_consistent`` asks only whether the manuscript
 agrees with itself, so unlike the artifact checks it runs anywhere, in CI,
@@ -98,7 +98,7 @@ DECLARED_DIMENSION_BLOCKS: tuple[tuple[str, str], ...] = (
 NOT_IMPLEMENTED: dict[str, str] = {
     "lineage_resolutions": (
         "Declared for a planned resolution sweep that was never fitted. "
-        "No code path reads the key; section 2.9 of the manuscript states "
+        "No code path reads the key; section 3.9 of the manuscript states "
         "that these variants were not fitted."
     ),
 }
@@ -294,7 +294,7 @@ def check_prose_is_internally_consistent() -> list[str]:
     """The manuscript's own numbers must add up, with no artifacts needed.
 
     This is the check that would have caught the defect these files exist
-    for.  Before the fix, section 2.9 said twenty-nine variants while the
+    for.  Before the fix, section 3.9 said twenty-nine variants while the
     Figure 4A legend in the same file said thirty-five rows: the two describe
     the same set, so the manuscript contradicted itself on its own page.  No
     ``results/`` tree is required to see that, which is why this check runs
@@ -318,21 +318,21 @@ def check_prose_is_internally_consistent() -> list[str]:
 
     compare(
         "attempted", ("fitted", "not_estimable"),
-        "Section 2.9 states a total and its two parts; they must agree.",
+        "Section 3.9 states a total and its two parts; they must agree.",
     )
     compare(
         "candidates_screened", ("deposits_fitted", "candidates_unfitted"),
-        "Section 2.1 splits the registry into the deposits that reached a "
+        "Section 3.1 splits the registry into the deposits that reached a "
         "model and those that did not.",
     )
 
-    # The assertion that matters most: section 2.9's fitted count and the
+    # The assertion that matters most: section 3.9's fitted count and the
     # Figure 4A legend's row count describe the same set of fits, and these
     # two are exactly what drifted apart before.
     if "fitted" in values and "figure4a_rows" in values:
         if values["fitted"] != values["figure4a_rows"]:
             failures.append(
-                f"section 2.9 says {values['fitted']} variants were fitted but "
+                f"section 3.9 says {values['fitted']} variants were fitted but "
                 f"the Figure 4A legend says {values['figure4a_rows']} rows; the "
                 "two describe the same set of fits. This is the disagreement "
                 "that stood in the submitted draft (twenty-nine against 35)."
@@ -341,7 +341,7 @@ def check_prose_is_internally_consistent() -> list[str]:
     if "deposits_fitted" in values and "figure4a_deposits" in values:
         if values["deposits_fitted"] != values["figure4a_deposits"]:
             failures.append(
-                f"section 2.1 says {values['deposits_fitted']} deposits reached "
+                f"section 3.1 says {values['deposits_fitted']} deposits reached "
                 f"a model but the Figure 4A legend groups "
                 f"{values['figure4a_deposits']}"
             )
@@ -408,7 +408,7 @@ def check_prose_counts_trace_to_artifacts() -> list[str]:
             )
 
     # Figure 4A's legend counts the estimable rows and the deposits.  Whether
-    # that row count agrees with section 2.9 is a question about the prose
+    # that row count agrees with section 3.9 is a question about the prose
     # alone, and is asked by check_prose_is_internally_consistent.
     frame = _figure4a()
     if frame is not None:
@@ -623,7 +623,7 @@ def _cell_rate(sweep: pd.DataFrame, n_arm: int, overlap: float, effect: float) -
 
 
 def check_power_figures_trace_to_the_sweep() -> list[str]:
-    """Every percentage section 3.5 quotes must be recomputable from the sweep.
+    """Every percentage section 2.5 quotes must be recomputable from the sweep.
 
     The manuscript has twice carried power figures across a re-run of the
     sweep, which is the specific way this project has got a number wrong more
@@ -645,7 +645,7 @@ def check_power_figures_trace_to_the_sweep() -> list[str]:
     )
     if bands is None:
         failures.append(
-            "section 3.5's overlap-band sentence no longer matches the pattern "
+            "section 2.5's overlap-band sentence no longer matches the pattern "
             "this check reads; update the check with the prose"
         )
     else:
@@ -669,7 +669,7 @@ def check_power_figures_trace_to_the_sweep() -> list[str]:
     )
     if best is None:
         failures.append(
-            "section 3.5's best-cell sentence no longer matches the pattern "
+            "section 2.5's best-cell sentence no longer matches the pattern "
             "this check reads; update the check with the prose"
         )
     else:
@@ -709,7 +709,7 @@ def check_power_figures_trace_to_the_sweep() -> list[str]:
 
 
 # --------------------------------------------------------------------------
-# Check 9: section 3.6 counts its fits, so the table must hold that many.
+# Check 9: section 2.6 counts its fits, so the table must hold that many.
 # --------------------------------------------------------------------------
 
 DRAW_SENSITIVITY = (ROOT / "results" / "wuhan_shenzhen_megacities" /
@@ -736,12 +736,12 @@ def check_draw_sensitivity_grid() -> list[str]:
     claimed = re.search(r"four chains, six seeds each, (\d+) fits", text)
     if claimed is None:
         failures.append(
-            "section 3.6's fit-count sentence no longer matches the pattern "
+            "section 2.6's fit-count sentence no longer matches the pattern "
             "this check reads; update the check with the prose"
         )
     elif int(claimed.group(1)) != len(table):
         failures.append(
-            f"section 3.6 says {claimed.group(1)} fits; "
+            f"section 2.6 says {claimed.group(1)} fits; "
             f"draw_sensitivity.parquet holds {len(table)}"
         )
 
@@ -750,7 +750,7 @@ def check_draw_sensitivity_grid() -> list[str]:
         n_excluding = int(table["excludes_zero"].sum())
         if int(none_exclude.group(1)) != len(table) or n_excluding:
             failures.append(
-                f"section 3.6 says none of {none_exclude.group(1)} fits "
+                f"section 2.6 says none of {none_exclude.group(1)} fits "
                 f"excludes zero; the table holds {len(table)} fits of which "
                 f"{n_excluding} exclude zero"
             )
@@ -758,14 +758,14 @@ def check_draw_sensitivity_grid() -> list[str]:
 
 
 # --------------------------------------------------------------------------
-# Check 10: section 3.12 quotes an equivalence bound per deposit, and
-# section 3.4 quotes exaggeration ratios. Both are read off artifacts.
+# Check 10: section 2.12 quotes an equivalence bound per deposit, and
+# section 2.4 quotes exaggeration ratios. Both are read off artifacts.
 # --------------------------------------------------------------------------
 
 EQUIVALENCE = ROOT / "results" / "cross_deposit" / "equivalence.json"
 DESIGN_ERRORS = ROOT / "results" / "simulation" / "design_errors.json"
 
-#: The deposit each name in section 3.12 stands for. The prose names first
+#: The deposit each name in section 2.12 stands for. The prose names first
 #: authors and the artifacts name directories, and nothing else in the
 #: repository carries that mapping, so it is written down here rather than
 #: inferred from a substring that would silently match the wrong row.
@@ -804,20 +804,20 @@ def check_equivalence_bounds() -> list[str]:
         r"([\d.]+) for Dubrulle", text)
     if claimed is None:
         failures.append(
-            "section 3.12's list of equivalence bounds no longer matches the "
+            "section 2.12's list of equivalence bounds no longer matches the "
             "pattern this check reads; update the check with the prose")
     else:
         for value, name in zip(claimed.groups(), BOUND_NAMES):
             key = BOUND_NAMES[name]
             if key not in bounds:
                 failures.append(
-                    f"section 3.12 quotes a bound for {name}, but "
+                    f"section 2.12 quotes a bound for {name}, but "
                     f"equivalence.json holds no {key}")
                 continue
             want = round(bounds[key], len(value.split(".")[1]))
             if abs(float(value) - want) > 1e-9:
                 failures.append(
-                    f"section 3.12 says {name} is bounded at {value}; "
+                    f"section 2.12 says {name} is bounded at {value}; "
                     f"equivalence.json gives {want}")
 
     cells = {(c["beta_U_true"], c["libraries_per_arm"],
@@ -827,25 +827,25 @@ def check_equivalence_bounds() -> list[str]:
         r"mean absolute effect ([\d.]+) times the truth", text)
     if ratios is None:
         failures.append(
-            "section 3.4's exaggeration sentence no longer matches the "
+            "section 2.4's exaggeration sentence no longer matches the "
             "pattern this check reads; update the check with the prose")
     else:
         cell = cells.get((0.35, 30, 0.29))
         if cell is None or cell.get("type_m") is None:
             failures.append(
-                "section 3.4 quotes an exaggeration ratio at 30 libraries "
+                "section 2.4 quotes an exaggeration ratio at 30 libraries "
                 "per arm and 29% overlap; design_errors.json has no such cell")
         else:
             want = round(cell["type_m"], 2)
             if abs(float(ratios.group(1)) - want) > 1e-9:
                 failures.append(
-                    f"section 3.4 says the exaggeration is "
+                    f"section 2.4 says the exaggeration is "
                     f"{ratios.group(1)}; design_errors.json gives {want}")
     return failures
 
 
 # --------------------------------------------------------------------------
-# Check 11: section 3.5's continuation past 120 libraries per arm.
+# Check 11: section 2.5's continuation past 120 libraries per arm.
 # --------------------------------------------------------------------------
 
 EXTENDED_SWEEP = (ROOT / "results" / "simulation" / "extended"
@@ -877,7 +877,7 @@ def check_extended_power_figures() -> list[str]:
         found = re.search(band, text)
         if found is None:
             failures.append(
-                f"section 3.5's {overlap:.0%}-overlap continuation sentence no "
+                f"section 2.5's {overlap:.0%}-overlap continuation sentence no "
                 f"longer matches the pattern this check reads; update the "
                 f"check with the prose")
             continue
@@ -982,7 +982,7 @@ SWEEP_CHECKS = (
 )
 
 DRAW_CHECKS = (
-    ("section 3.6's fit count matches its table", check_draw_sensitivity_grid),
+    ("section 2.6's fit count matches its table", check_draw_sensitivity_grid),
 )
 
 EQUIVALENCE_CHECKS = (

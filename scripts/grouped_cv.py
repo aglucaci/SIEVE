@@ -1,7 +1,7 @@
 """Leave-one-library-out model comparison, from the stored posterior draws.
 
-The ladder in section 3.8 is scored by PSIS-LOO over library x lineage
-*cells*.  Cells from one library are not independent, section 2.8 says so
+The ladder in section 2.8 is scored by PSIS-LOO over library x lineage
+*cells*.  Cells from one library are not independent, section 3.8 says so
 directly, so cell-level LOO leaves out one cell while its 48 neighbours
 stay in the training set, and a term that captures within-library structure
 is scored on an easier task than the one the paper's claim implies.  The

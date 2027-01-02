@@ -8,8 +8,7 @@ repository rather than only in the git history.
 |---|---|
 | `MANUSCRIPT.md` | The superseded earlier draft, banner-marked "do not cite". Peer review found errors in it that changed two reported conclusions, including a wrong dismissal of Guillebaud's positive habitat association. The corrections are traced in `REVIEW_RESPONSE.md`. |
 | `MANUSCRIPT.docx` | The Word build of that draft, produced by `scripts/make_manuscript_docx.py`. |
-| `METHODS_DRAFT.md` | The methods prose as it was drafted, before it was rewritten into section 2 of the Word manuscript. |
-| `RESULTS_DRAFT.md` | The results prose, likewise, before section 3. Still read by `tests/test_manuscript_claims.py`, which uses it to pin stale assertions that must not come back. |
+| `RESULTS_DRAFT.md` | The results prose as it was drafted, before it was rewritten into the Word manuscript. Still read by `tests/test_manuscript_claims.py`, which uses it to pin stale assertions that must not come back. |
 | `FIGURE_PLAN.md` | What each figure was meant to show, and the one panel that departs from the plan. `config/figures.yaml` points here for the reasoning behind the figure order. |
 | `PRE_SPECIFICATION.md` | What was fixed in advance of looking at the data: the gates, the model ladder, the estimands. The record that the analysis was not tuned after the fact. |
 | `REVIEW_RESPONSE.md` | The response to peer review, item by item, including the two items that remain outstanding and why. |

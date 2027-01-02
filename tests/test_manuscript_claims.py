@@ -84,7 +84,7 @@ def test_every_pinned_claim_is_still_parseable(manuscript_text):
 # --------------------------------------------------------------------------
 
 def test_a_stale_variant_count_is_caught(manuscript_text, swapped_manuscript):
-    """The defect: section 2.9 said twenty-nine; the artifacts held more."""
+    """The defect: section 3.9 said twenty-nine; the artifacts held more."""
     if not vm.artifacts_available():  # pragma: no cover
         pytest.skip("results/ not built in this checkout")
     stale = re.sub(r"Thirty-seven(\s+)variants", r"Twenty-nine\1variants",
@@ -144,7 +144,7 @@ def test_the_historical_defect_is_caught_without_any_artifacts(
 ):
     """The defect that motivated these files, caught from the prose alone.
 
-    Before the fix, section 2.9 said twenty-nine variants while the Figure 4A
+    Before the fix, section 3.9 said twenty-nine variants while the Figure 4A
     legend on the same page said thirty-five rows.  The two describe one set
     of fits, so the manuscript contradicted itself with no artifacts needed,
     which is what lets this check run in CI, where ``results/`` never exists.
@@ -509,7 +509,7 @@ def test_a_sweep_run_under_the_wrong_config_is_caught(monkeypatch):
 
 
 def test_a_stale_power_figure_is_caught(manuscript_text, swapped_manuscript):
-    """The defect: section 3.5 quoted the previous sweep's percentages."""
+    """The defect: section 2.5 quoted the previous sweep's percentages."""
     _needs_sweep()
     stale = manuscript_text.replace(
         "exclude zero in 25.0% of replicates", "exclude zero in 62.5% of replicates")
