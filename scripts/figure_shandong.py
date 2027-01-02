@@ -202,9 +202,10 @@ def main() -> int:
     ax.set_ylabel("Hantavirus positive (%)")
     ax.set_title("Hantavirus is the whole signal", fontsize=7)
     caption(ax, "9.6% in farmland and forest against 0 of 90 in urban housing.\n"
-                "Field-dwelling Apodemus agrarius is the known HFRS reservoir, so\n"
-                "this is a statement about one reservoir's habitat, not about\n"
-                "urbanisation across pathogens.")
+                "The deposit reports captures and screening by habitat but no\n"
+                "host by pathogen cross-tab, so this is a statement about one\n"
+                "pathogen in one stratified survey, not about urbanisation\n"
+                "across pathogens.")
 
     figs = OUT / "report" / "figures"
     figs.mkdir(parents=True, exist_ok=True)
